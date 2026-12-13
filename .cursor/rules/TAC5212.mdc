@@ -12,14 +12,14 @@ MCU 側のピン割り当ての正は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の
 
 | 信号 | 接続先 | 備考 |
 |------|--------|------|
-| FSYNC | MCU PB12 (I2S2_WS) | R16 22Ω 経由。I2S/TDM フレーム同期 (LRCK) |
-| BCLK | MCU PB13 (I2S2_CK) | R19 22Ω 経由。I2S ビットクロック |
-| DOUT | MCU PB14 (I2S2ext_SD) | R17 22Ω 経由。ADC データ (MCU 入力) |
-| DIN | MCU PB15 (I2S2_SD) | R20 22Ω 経由。DAC データ (MCU 出力) |
+| FSYNC | MCU PB12 (I2S2_WS) | R37 22Ω 経由。I2S/TDM フレーム同期 (LRCK) |
+| BCLK | MCU PB13 (I2S2_CK) | R41 22Ω 経由。I2S ビットクロック |
+| DOUT | MCU PB15 (I2S2_SD) | R38 22Ω 経由。ADC データ。回路図は送信ピン PB15 に繋いでいる |
+| DIN | MCU PB14 (I2S2ext_SD) | R42 22Ω 経由。DAC データ。回路図は受信ピン PB14 に繋いでいる |
 | SCL / SDA | MCU PB8 / PB9 (I2C1、リマップ) | MCP4651 と共通。4.7kΩ で +D3.3V にプルアップ。I2C1 は TAC5212 の IOVDD (3.3V) と同電位にする |
 | GPI1 | Y1 (SiT8008) の OUT | CCLK 入力。R36 22Ω 経由。後述 |
 | GPIO1 | IOVDD (+D3.3V) | R39 10kΩ でプルアップ。MCU には出さない |
-| GPIO2 | IOVDD (+D3.3V) | R33 10kΩ でプルアップ。MCU には出さない |
+| GPIO2 | IOVDD (+D3.3V) | R34 10kΩ でプルアップ。MCU には出さない |
 | GPO1 | MCU PB0 | R40 22Ω 経由。MCU 側は入力 |
 | ADDR | GND 直結 (推奨) | I2C アドレス 0x50 |
 
@@ -67,7 +67,7 @@ MEMS、LVCMOS。データシート: [SiT8008B-datasheet.pdf](./UsedChips/SiT8008
 回路図 U9 の接続。
 
 - GPI1: CCLK 入力 (24.576MHz)。`CCLK_SEL` (INTF_CFG0 bit6:5) = 11b (3 = GPI1)。`GPI1_CFG` (P0_R13 bit1) = 1 にして入力機能を有効にする。
-- GPIO1 / GPIO2: 10kΩ で IOVDD にプルアップし、Hi-Z のとき High に保つ。MCU には出さない。
+- GPIO1 / GPIO2: R39 / R34（各 10kΩ）で +D3.3V（IOVDD と同じネット）にプルアップし、Hi-Z のとき High に保つ。MCU には出さない。
 - GPO1: R40 22Ω を経由して MCU の PB0 へ出す。機能は `GPO1_CFG` (P0_R12 bit7:4) で選ぶ。外付けプルアップは無いので、GPO1 が Hi-Z の間は PB0 を内蔵プルアップ入力にする。
 
 ### 割り込み (IRQ)

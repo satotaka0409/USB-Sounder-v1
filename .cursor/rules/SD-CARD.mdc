@@ -17,10 +17,10 @@ CH32V305CCT6 が SPI マスタ、カードがスレーブ。SPI1 のデフォル
 | 3 | CMD | MOSI | PA7 (SPI1_MOSI) | 17 | Flash の DI と共有。10kΩ で +3.3V にプルアップ |
 | 4 | VDD | 電源 | +3.3V | | MCU の VDD と同じデジタル 3.3V。5V は加えない |
 | 5 | CLK | SCK | PA5 (SPI1_SCK) | 15 | Flash の CLK と共有 |
-| 6 | VSS | GND | DGND | | |
+| 6 | VSS | GND | AGND | | |
 | 7 | DAT0 | MISO | PA6 (SPI1_MISO) | 16 | Flash の DO と共有。10kΩ で +3.3V にプルアップ |
 | 8 | DAT1 | 未使用 | 未接続 | | 10kΩ で +3.3V にプルアップ |
-| SH | SHIELD | シールド | DGND | | |
+| SH | SHIELD | シールド | AGND | | |
 
 - SPI は Mode 0 (CPOL=0, CPHA=0)、MSB first、8bit。
 - CS を Low にするのは SD か Flash のどちらか一方のみ。SD を選ぶ前に Flash の CS (PB2) を High にし、切り替え前に SCK を Mode 0 のアイドル (Low) にする。

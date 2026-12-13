@@ -17,7 +17,7 @@ CH32V305CCT6 が SPI マスタ、W25Q16JV がスレーブ。SPI1 のデフォル
 | 1 | /CS | PB2 (GPIO) | 22 | FLASH_CS。10kΩ で +3.3V にプルアップ。BOOT1 兼用だが BOOT0 は内部 GND のため起動には影響しない |
 | 2 | DO (IO1) | PA6 (SPI1_MISO) | 16 | SD の DAT0 と共有。10kΩ で +3.3V にプルアップ |
 | 3 | /WP (IO2) | 未接続 | | 10kΩ で VCC にプルアップし High 固定。標準 SPI のみ使うため Quad は使わない |
-| 4 | GND | DGND | | |
+| 4 | GND | AGND | | |
 | 5 | DI (IO0) | PA7 (SPI1_MOSI) | 17 | SD の CMD と共有。10kΩ で +3.3V にプルアップ |
 | 6 | CLK | PA5 (SPI1_SCK) | 15 | SD の CLK と共有 |
 | 7 | /HOLD (IO3) | 未接続 | | 10kΩ で VCC にプルアップし High 固定 |
