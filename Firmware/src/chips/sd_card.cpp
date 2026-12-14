@@ -2,6 +2,7 @@
 
 #include "../board.hpp"
 #include "../io/pins.hpp"
+#include "../io/sd_detect.hpp"
 #include "../io/spi1.hpp"
 
 namespace chips::sd_card {
@@ -11,6 +12,7 @@ namespace {
 void select() {
     io::hw::gpio_write(io::pins::kFlashCsPort, io::pins::kFlashCsPin, true);  // Flash は必ず非選択
     io::hw::gpio_write(io::pins::kSdCsPort, io::pins::kSdCsPin, false);
+    io::sd_detect::pulse_led(io::sd_detect::kAccessLedMs);  // 消灯は TIM2 が行う
 }
 
 void deselect() {
@@ -73,9 +75,15 @@ bool wait_not_busy() {
 
 }  // namespace
 
-// SPI モードでカードを初期化し、種別 (SDv1 / SDv2 / SDHC) を判定する。失敗時は type が未検出のまま
+bool card_present() { return io::sd_detect::present(); }
+
+bool take_removed() { return io::sd_detect::take_removed(); }
+
+// SD_DET で未挿入なら SPI に触れず kNone。挿入なら SPI モードでカードを初期化し、種別 (SDv1 / SDv2 / SDHC) を判定する。失敗時は type が未検出のまま
 Result init() {
     Result res;
+    g_type = CardType::kNone;
+    if (!card_present()) return res;
 
     io::spi1_init(io::Spi1Clock::kPclkDiv32);  // 初期化中は 400kHz 以下
 
@@ -134,7 +142,7 @@ Result init() {
 
 // 1 セクタ読み出し (CMD17)
 bool read_block(std::uint32_t lba, std::uint8_t *buf) {
-    if (g_type == CardType::kNone) return false;
+    if (g_type == CardType::kNone || !card_present()) return false;
     select();
     bool ok = false;
     if (send_cmd(kCmd17ReadSingle, block_arg(lba), kCrcDummy) == kR1Ready && wait_token()) {
@@ -149,7 +157,7 @@ bool read_block(std::uint32_t lba, std::uint8_t *buf) {
 
 // 1 セクタ書き込み (CMD24)
 bool write_block(std::uint32_t lba, const std::uint8_t *buf) {
-    if (g_type == CardType::kNone) return false;
+    if (g_type == CardType::kNone || !card_present()) return false;
     select();
     bool ok = false;
     if (send_cmd(kCmd24WriteSingle, block_arg(lba), kCrcDummy) == kR1Ready) {

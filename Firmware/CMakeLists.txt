@@ -60,6 +60,7 @@ add_library(usb_sounder_chips STATIC
     src/io/i2s_out.cpp
     src/io/usb_hs.cpp
     src/io/ch32v305.cpp
+    src/io/sd_detect.cpp
     src/chips/chips.cpp
     src/chips/tac5212.cpp
     src/chips/mcp4651.cpp
@@ -73,6 +74,7 @@ add_library(usb_sounder_chips STATIC
     src/display/scroll_text.cpp
     src/file_sys/sd_block_device.cpp
     src/file_sys/fat32.cpp
+    src/file_sys/track_list.cpp
     src/sound/sound.cpp
     src/sound/usb_playback.cpp
     src/labo/signal_generator.cpp
@@ -86,6 +88,7 @@ add_library(usb_sounder_chips STATIC
     src/app/boot_request.cpp
     src/app/game_mode.cpp
     src/app/menu.cpp
+    src/app/sd_player_mode.cpp
     src/app/flash_mode.cpp
     src/flash_store/flash_store.cpp
     src/flash_store/settings_log.cpp

@@ -102,6 +102,8 @@ public:
     // FAT32 をマウントする (MBR 付き / 無し両対応)
     Error mount(BlockDevice &dev);
     Error unmount();
+    // カードが抜かれたとき用。キャッシュを書き戻さず、作業領域を未マウント状態に戻す (カードには触れない)
+    void abandon() { dev_ = nullptr; drop_cache(); }
     bool mounted() const { return dev_ != nullptr; }
 
     Error open(const char *path, std::uint8_t flags, File &file);

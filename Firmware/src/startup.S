@@ -4,17 +4,30 @@
 
     /* ベクタテーブル (mtvec = 0x0 | 3: 絶対アドレス方式)。
        エントリ 0 はリセット時に実行される命令、1〜31 は各割り込みのハンドラアドレス。
-       IRQ 番号は CH32V30x の割り込みベクタ表に従う (DMA1_Channel5 = 31、USBHS = 85) */
+       IRQ 番号は CH32V30x の割り込みベクタ表に従う
+       (EXTI4 = 26、DMA1_Channel5 = 31、TIM2 = 44、USART1 = 53、USBHS = 85) */
 _start:
     .option push
     .option norvc
     j reset_handler
     .option pop
-    .rept 30
+    .rept 25
+    .word trap_handler
+    .endr
+    .word EXTI4_IRQEntry
+    .rept 4
     .word trap_handler
     .endr
     .word DMA1_Channel5_IRQEntry
-    .rept 53
+    .rept 12
+    .word trap_handler
+    .endr
+    .word TIM2_IRQEntry
+    .rept 8
+    .word trap_handler
+    .endr
+    .word USART1_IRQEntry
+    .rept 31
     .word trap_handler
     .endr
     .word USBHS_IRQEntry
@@ -32,7 +45,10 @@ _start:
     mret
     .endm
 
+    IRQ_ENTRY EXTI4
     IRQ_ENTRY DMA1_Channel5
+    IRQ_ENTRY TIM2
+    IRQ_ENTRY USART1
     IRQ_ENTRY USBHS
 
     .balign 4

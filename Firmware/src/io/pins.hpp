@@ -18,6 +18,15 @@ constexpr unsigned kSdCsPin = 4;
 constexpr hw::Port kFlashCsPort = hw::kPortB;
 constexpr unsigned kFlashCsPin = 2;
 
+// SD カード検出 (SD_DET)。内蔵プルアップ入力。Low アクティブ (挿入で Low、抜くと High)
+constexpr hw::Port kSdDetPort = hw::kPortC;
+constexpr unsigned kSdDetPin = 4;
+constexpr bool kSdDetActiveLow = true;
+
+// SD アクセス LED (オレンジ、High 点灯)。アクセス時と挿入時の点灯・消灯は io/sd_detect が行う
+constexpr hw::Port kSdLedPort = hw::kPortC;
+constexpr unsigned kSdLedPin = 5;
+
 // WS2812B データ (TIM1_CH1)
 constexpr hw::Port kLedDataPort = hw::kPortA;
 constexpr unsigned kLedDataPin = 8;

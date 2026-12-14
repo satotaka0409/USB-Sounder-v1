@@ -2,9 +2,9 @@
 
 #include <cstdint>
 
-// Micro SD (検出スイッチなし。CH32V305CCT6.mdc の SDカードスロット節)。
+// Micro SD (検出スイッチ付き。SD-CARD.mdc 参照)。
 // SPI: CS=PA4 (pin2 DAT3)、CLK=PA5 (pin5)、MISO=PA6 (pin7 DAT0)、MOSI=PA7 (pin3 CMD)。
-// 挿入の有無は init() の成否。PB1 は使わない。
+// 挿入の有無は PC4 (SD_DET) の割り込みで検出する。PB1 は使わない。
 namespace chips::sd_card {
 
 // コマンド番号 (送信時は 0x40 を加える)
@@ -51,6 +51,13 @@ struct Result {
     CardType type = CardType::kNone;
     bool ok() const { return type != CardType::kNone; }
 };
+
+// SD_DET (PC4) でカードが挿入されているか。抜き差しは割り込み (io/sd_detect) で受ける
+bool card_present();
+
+// 取り外しがあったら true を返してフラグを下ろす。true のとき、呼び出し側は FAT の作業領域を
+// Fat32::abandon() で初期化し、カードを読まずに挿入を待つ
+bool take_removed();
 
 // SPI モードで初期化 (CMD0 → CMD8 → ACMD41 → CMD58) する。
 // 初期化後は SPI1 を高速クロックに切り替える。カードが無い/失敗なら type=kNone。

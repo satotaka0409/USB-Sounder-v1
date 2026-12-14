@@ -15,6 +15,11 @@ struct Env {
 // モード選択へ戻るときはリセットする (戻らない)。chips::init_all() の後で呼ぶこと
 [[noreturn]] void run_game_mode(Env &env);
 
+// SD プレイヤーモード: 入ったときにカードの FAT 情報を読み、曲の一覧 (降順) を作る。
+// 抜かれたら一覧と作業領域を捨てるだけでカードは読まず、挿入されたら読み直す。
+// 一覧のバッファは 8KB。モード選択へ戻るときはリセットする (戻らない)
+[[noreturn]] void run_sd_player_mode(Env &env);
+
 // モード選択: UP/DOWN で選び、メインで決定してそのモードへリセットする (戻らない)。
 // ゲームが Flash に書かれていないときは「ゲーム」を選択肢に出さない
 [[noreturn]] void run_menu(Env &env);

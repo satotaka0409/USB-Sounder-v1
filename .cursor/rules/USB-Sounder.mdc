@@ -49,12 +49,13 @@ alwaysApply: true
 - SDカードの曲を再生することが可能
 - 再生中は、表示装置にファイル名を表示する
 - 書き込みは、現在のところ未対応
-- スロットは検出スイッチ無しの Micro SD (KiCad `Connector:Micro_SD_Card`、8ピン+シールド)。接続、SPI アクセス、抜き差し検出は [SD-CARD.mdc](./SD-CARD.mdc)。ピン番号の正は `CH32V305CCT6.mdc`
+- スロットは検出スイッチ付き (PC4 で検出) の Micro SD (KiCad `Connector:Micro_SD_Card`、8ピン+シールド)。接続、SPI アクセス、抜き差し検出は [SD-CARD.mdc](./SD-CARD.mdc)。ピン番号の正は `CH32V305CCT6.mdc`
 - ファイルシステム (`Firmware/src/file_sys/`)
   - `BlockDevice` (512B セクタの抽象) → `SdBlockDevice` (SPI モードの SD) → `Fat32` (FAT32 + VFAT 長いファイル名)
   - `Fat32::format()` で MBR + FAT32 パーティションを作成 (約 33MB 以上のカード。クラスタサイズは容量で自動選択)
   - `Fat32::mount()` は MBR 付き / 無しの両方を読める
   - `File` (open/read/write/seek/flush/close)、`Dir` (一覧)、`mkdir`、`remove`、`stat`、`free_bytes`
+  - `TrackList` (`track_list.{hpp,cpp}`): ルートから MP3 / FLAC / WAV を再帰的に探し (深さ 4 まで)、「ディレクトリ/ファイル名」(UTF-8、先頭に '/' なし) を、パス全体 (ディレクトリ名を含む) の降順に並べた一覧を作る (ASCII の大文字小文字は区別しない)。SD プレイヤーモードに入ったときに読み込み、カードが抜かれたら一覧と FAT の作業領域を捨てる (カードは読まない)。挿入されたら読み直す。呼び出し側のバッファ (目安 8KB = `kRecommendedBufferSize`、約 230 曲) だけを使う。入らなければ `truncated()` が true。ドット始まりの名前と "System Volume Information" は除く。`scan(fs)` で作り直し、`path(i)` で取り出す
   - パスは UTF-8 ('/' 区切り)。時刻は RTC が無いため固定値。ヒープは使わない (512B のセクタキャッシュ 1 面)
   - 制限: rename 未対応、FSInfo は更新しない、ファイルは 4GB 未満
 

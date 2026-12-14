@@ -42,6 +42,8 @@ int main() {
     switch (mode) {
         case app::ModeId::kGame:
             app::run_game_mode(env);
+        case app::ModeId::kSdPlayer:
+            app::run_sd_player_mode(env);
         case app::ModeId::kMenu:
         default:
             app::run_menu(env);

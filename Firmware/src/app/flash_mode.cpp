@@ -1,6 +1,7 @@
 #include <cstdio>
 
 #include "../board.hpp"
+#include "../chips/sd_card.hpp"
 #include "../chips/w25q16.hpp"
 #include "../chips/ws2812.hpp"
 #include "../file_sys/fat32.hpp"
@@ -27,9 +28,14 @@ struct FlashMem {
     file_sys::Fat32 fs;
 };
 
-// SD カードを (再) 初期化してマウントする。カードの抜き差しの後でも呼べる
+// SD_DET で挿入を検出してから呼ぶ。取り外しがあったら作業領域を初期化するだけで、カードは読まない
 bool mount(FlashMem &m) {
-    m.fs.unmount();
+    if (chips::sd_card::take_removed() || !chips::sd_card::card_present()) {
+        m.fs.abandon();
+        if (!chips::sd_card::card_present()) return false;
+    } else {
+        m.fs.unmount();
+    }
     return m.dev.init() && m.fs.mount(m.dev) == file_sys::Error::kOk;
 }
 

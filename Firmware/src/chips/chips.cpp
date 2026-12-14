@@ -3,6 +3,7 @@
 #include "../board.hpp"
 #include "../flash_store/settings_log.hpp"
 #include "../io/ch32v305.hpp"
+#include "../io/sd_detect.hpp"
 #include "../sound/sound.hpp"
 #include "ssd1306.hpp"
 
@@ -29,6 +30,7 @@ Result init_all() {
     }
     r.ssd1306 = ssd1306::init();
     r.sd = sd_card::init();  // 初期化後に SPI を高速化するため Flash の後に行う
+    io::sd_detect::init();   // 以後の抜き差しは割り込みで受ける
     return r;
 }
 

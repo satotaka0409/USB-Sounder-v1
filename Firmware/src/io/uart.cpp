@@ -32,6 +32,37 @@ constexpr std::uint32_t kCtlr1Ue = 1u << 13;
 constexpr unsigned kTxPin = 9;
 constexpr unsigned kRxPin = 10;
 
+constexpr std::uint32_t kCtlr1Rxneie = 1u << 5;
+
+// PFIC: IENR2 は IRQ 32〜63、IRER2 は禁止用。USART1 = 53
+constexpr std::uintptr_t kPficIenr2 = 0xE000E104;
+constexpr std::uintptr_t kPficIrer2 = 0xE000E184;
+constexpr unsigned kIrqUsart1 = 53;
+
+// 受信リングバッファ。ハンドラが head を、メインが tail を進める (1 生産者・1 消費者)
+std::uint8_t g_rx[Uart::kRxBufferSize];
+volatile std::size_t g_head = 0;
+volatile std::size_t g_tail = 0;
+volatile bool g_rx_irq = false;
+volatile bool g_rx_overflow = false;
+
+void on_rx_irq() {
+    const std::uint32_t sts = reg(kStatr);
+    if (!(sts & (kStatrRxne | kStatrOre))) return;
+    const std::uint8_t byte = static_cast<std::uint8_t>(reg(kDatar));  // 読み出しでフラグがクリアされる
+    if (sts & kStatrErrors) {
+        g_rx_overflow = true;
+        return;
+    }
+    const std::size_t next = (g_head + 1) % Uart::kRxBufferSize;
+    if (next == g_tail) {
+        g_rx_overflow = true;
+        return;
+    }
+    g_rx[g_head] = byte;
+    g_head = next;
+}
+
 }  // namespace
 
 void Uart::init(std::uint32_t baud) {
@@ -63,10 +94,17 @@ void Uart::write_string(const char *str) {
 }
 
 bool Uart::available() const {
+    if (g_rx_irq) return g_head != g_tail;
     return reg(kStatr) & kStatrRxne;
 }
 
 bool Uart::try_read(std::uint8_t &byte) {
+    if (g_rx_irq) {
+        if (g_head == g_tail) return false;
+        byte = g_rx[g_tail];
+        g_tail = (g_tail + 1) % kRxBufferSize;
+        return true;
+    }
     if (!available()) return false;
     byte = static_cast<std::uint8_t>(reg(kDatar));
     return true;
@@ -89,6 +127,11 @@ std::size_t Uart::read(std::uint8_t *data, std::size_t len, std::uint32_t timeou
 }
 
 bool Uart::take_error() {
+    if (g_rx_irq) {
+        const bool e = g_rx_overflow;
+        g_rx_overflow = false;
+        return e;
+    }
     const std::uint32_t sts = reg(kStatr);
     if (!(sts & kStatrErrors)) return false;
     // STATR の読み出し後に DATAR を読むとエラーフラグがクリアされる。
@@ -98,4 +141,22 @@ bool Uart::take_error() {
     return true;
 }
 
+void Uart::enable_rx_interrupt(bool enable) {
+    if (enable) {
+        g_head = 0;
+        g_tail = 0;
+        g_rx_overflow = false;
+        g_rx_irq = true;
+        reg(kCtlr1) |= kCtlr1Rxneie;
+        reg(kPficIenr2) = 1u << (kIrqUsart1 - 32);
+    } else {
+        reg(kPficIrer2) = 1u << (kIrqUsart1 - 32);
+        reg(kCtlr1) &= ~kCtlr1Rxneie;
+        g_rx_irq = false;
+    }
+}
+
 }  // namespace io
+
+// startup.S の入口 (HPE + mret) から呼ばれる。interrupt 属性は付けない
+extern "C" void USART1_IRQHandler() { io::on_rx_irq(); }

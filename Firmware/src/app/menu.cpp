@@ -18,7 +18,7 @@ struct Item {
 constexpr Item kItems[] = {
     {"BYPASS", false, false, ModeId::kMenu},
     {"DAC/ADC", false, false, ModeId::kMenu},
-    {"SD PLAYER", false, false, ModeId::kMenu},
+    {"SD PLAYER", true, false, ModeId::kSdPlayer},
     {"GAME", true, true, ModeId::kGame},
     {"LABO", false, false, ModeId::kMenu},
 };

@@ -13,6 +13,10 @@
 			"path": "./Application"
 		},
 		{
+			"name": "Qiita",
+			"path": "./Qiita"
+		},
+		{
 			"name": "root",
 			"path": "./"
 		}

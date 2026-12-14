@@ -4,7 +4,7 @@ alwaysApply: true
 
 # SDカード (Micro SD、SPI モード)
 
-検出スイッチ無しの Micro SD。シンボルは KiCad `Connector:Micro_SD_Card` (8ピン + シールド)。CH32V305CCT6 は 48 ピン品で SDIO が無いため、SPI1 でアクセスする。ドライバは `Firmware/src/chips/sd_card.cpp`。ファイルシステムは `Firmware/src/file_sys/` (`SdBlockDevice` → `Fat32`)。曲再生とファイルシステムの制限は [USB-Sounder.mdc](./USB-Sounder.mdc) の「SDカードスロット」。SPI バスの共有は [W25Q16JV.mdc](./W25Q16JV.mdc)。ピン番号の正は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の確定ピン表。
+検出スイッチ付き (PC4 で検出) の Micro SD。シンボルは KiCad `Connector:Micro_SD_Card` (8ピン + シールド)。CH32V305CCT6 は 48 ピン品で SDIO が無いため、SPI1 でアクセスする。ドライバは `Firmware/src/chips/sd_card.cpp`。ファイルシステムは `Firmware/src/file_sys/` (`SdBlockDevice` → `Fat32`)。曲再生とファイルシステムの制限は [USB-Sounder.mdc](./USB-Sounder.mdc) の「SDカードスロット」。SPI バスの共有は [W25Q16JV.mdc](./W25Q16JV.mdc)。ピン番号の正は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の確定ピン表。
 
 ## CH32V305 との接続
 
@@ -42,8 +42,17 @@ CH32V305CCT6 が SPI マスタ、カードがスレーブ。SPI1 のデフォル
 
 ## 抜き差し検出
 
-機械式のカード検出スイッチは無い。スロット pin2 の "/CD" は SD 仕様で DAT3 をカード検出に使う呼び名で、別ピンではない。DAT3 には 10kΩ のプルアップがあるため、電圧を見ても挿入の有無は分からない。PB1 は検出に使わない。
+カードの抜き差しは PC4 (SD_DET、48 ピンの 18 番) の入力で検出する。スロットの検出スイッチを PC4 に接続する。スロット pin2 の "/CD" は SD 仕様で DAT3 をカード検出に使う呼び名で、別ピンではない。DAT3 には 10kΩ のプルアップがあるため、DAT3 の電圧では挿入の有無は分からない。PB1 は検出に使わない。
 
-- 有無は `chips::sd_card::init()` の成否で判定する。CMD0 がアイドルを返さなければ未挿入または通信失敗。
-- 検出ピンによる割り込みはしない。抜いたあとは `Fat32::unmount()` し、次に使う前に init からやり直す。
+- 挿入の有無は PC4 の論理レベルで判定する。Low アクティブ: カード挿入で Low、抜くと High。内蔵プルアップ入力にする。極性は `io/pins.hpp` の `kSdDetActiveLow` (true)。
+- `chips::sd_card::card_present()` が PC4 を読む。`chips::sd_card::init()` は未挿入なら SPI に触れず `kNone` を返し、挿入済みなら初期化する。CMD0 がアイドルを返さなければ通信失敗として扱う。
+- 検出ピンによる割り込みはしない。ポーリングで見る。抜けを検出したら `Fat32::unmount()` し、次に使う前に init からやり直す。
 - フォント書き込みモードは、マウントに失敗すると黄色の点滅で挿入を待ち、成功するまで再試行する (`app/flash_mode.cpp`)。書き込み中に読めなくなった場合はエラー (赤の点滅) にする。
+
+## アクセス LED
+
+オレンジのチップ LED を PC5 (SD_LED、19 番) で点灯する。MCU の電流を約 0.5mA に抑えるため、NPN トランジスタ (MMBT3904 等のスイッチング用 SOT-23) を挟んで +12V で駆動する。
+
+- +12V → R 2kΩ → LED アノード、LED カソード → Q のコレクタ、Q のエミッタ → DGND。LED の Vf を約 2.0V として電流は (12 − 2.0 − Vce(sat)) / 2kΩ ≒ 5mA。R の損失は約 50mW。
+- PC5 → R 4.7kΩ → Q のベース。ベース電流は (3.3 − 0.7) / 4.7kΩ ≒ 0.55mA で、5mA に対して十分飽和する。ベースと DGND の間に 100kΩ を入れ、リセット中や起動中の誤点灯を防ぐ。
+- PC5 が High で点灯 (`io/pins.hpp` の `kSdLedPort` / `kSdLedPin`)。`sd_card.cpp` の `select()` が `io::sd_detect::pulse_led(kAccessLedMs)` を呼び、点灯して TIM2 を 40ms に設定し直す。消灯は TIM2 の割り込みが行う。1 ブロックのアクセスは数百 µs で短すぎて見えないため、最後のアクセスから 40ms は点灯を保つ。連続アクセス中は点きっぱなしになり、アクセスが途切れると消える。挿入時は同じ仕組みで 200ms 点灯する (`kInsertLedMs`)。

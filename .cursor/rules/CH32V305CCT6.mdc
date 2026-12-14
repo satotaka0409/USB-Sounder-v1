@@ -21,7 +21,7 @@ CH32V305CCT6 に存在しないピン: PC13/PC14/PC15 (LSE 用含む)、VBAT、B
 - I2C1 は PB8 (SCL) / PB9 (SDA)。プルアップは R31 / R33 (各 4.7kΩ、+D3.3V)。TAC5212 と MCP4651 で共有。
 - I2C2 は PB10 (SCL) / PB11 (SDA)。OLED (SSD1306) へ。プルアップは R65 / R69 (各 4.7kΩ)。
 - 24.576MHz 発振器 (SiTime SiT8008BI-22-33E-24.576000) は回路図の Y1。OUT は R36 22Ω を経由して TAC5212 の GPI1 (CCLK)。MCU には出さない。詳細は [TAC5212.mdc](./TAC5212.mdc)。
-- 表で「未接続」としたピン (PC2、PC3、PC4、PC5、PB1、PC6、PA11、PA12、PA15、PB3、PB4) は回路図上も未接続。
+- 表で「未接続」としたピン (PC2、PC3、PB1、PC6、PA11、PA12、PA15、PB3、PB4) は回路図上も未接続。
 
 番号順。48 ピンすべて。電源ピンを含む。
 
@@ -44,10 +44,10 @@ CH32V305CCT6 に存在しないピン: PC13/PC14/PC15 (LSE 用含む)、VBAT、B
 | 15   | PA5      | SPI1_SCK。Micro SD の pin5 CLK と W25Q16JV の CLK (ピン 6) で共有                                                                                            |
 | 16   | PA6      | SPI1_MISO。Micro SD の pin7 DAT0 と W25Q16JV の DO (ピン 2) で共有。10kΩ で +3.3V にプルアップ                                                               |
 | 17   | PA7      | SPI1_MOSI。Micro SD の pin3 CMD と W25Q16JV の DI (ピン 5) で共有。10kΩ で +3.3V にプルアップ                                                                |
-| 18   | PC4      | 未接続。テストパッドに出してよい                                                                                                                             |
-| 19   | PC5      | 未接続。テストパッドに出してよい                                                                                                                             |
+| 18   | PC4      | SD_DET。Micro SD の抜き差し検出入力。詳細は [SD-CARD.mdc](./SD-CARD.mdc) の「抜き差し検出」                                                                  |
+| 19   | PC5      | SD_LED。SD アクセス表示のオレンジ チップ LED を NPN トランジスタ経由で +12V 駆動する。PC5 → R 4.7kΩ → Q のベース (ベースと DGND の間に 100kΩ)。+12V → R 2kΩ → LED → Q のコレクタ、エミッタは DGND (High 点灯、LED 約 5mA)。SD へのアクセス中と、最後のアクセスから 40ms 点灯。詳細は [SD-CARD.mdc](./SD-CARD.mdc) |
 | 20   | PB0      | TAC5212 の GPO1。R40 22Ω 経由。MCU は入力。外付けプルアップは無いので、GPO1 が Hi-Z の間は内蔵プルアップにする。詳細は [TAC5212.mdc](./TAC5212.mdc)          |
-| 21   | PB1      | 未接続。SD のカード検出には使わない。テストパッドに出してよい                                                                                                |
+| 21   | PB1      | 未接続。SD のカード検出には使わない (検出は PC4)。テストパッドに出してよい                                                                                   |
 | 22   | PB2      | FLASH_CS。W25Q16JV の /CS (ピン 1) へ GPIO で出す。10kΩ で +3.3V にプルアップ。BOOT1 兼用。BOOT0 は内部 GND なので起動モードは変わらない                     |
 | 23   | PB10     | I2C2_SCL。OLED (SSD1306、0x3C) へ。プルアップはモジュール内蔵分を確認し、不足時のみ基板側に追加する                                                          |
 | 24   | PB11     | I2C2_SDA。OLED へ。プルアップは PB10 と同じ                                                                                                                  |
@@ -102,6 +102,33 @@ CH32V305CCT6 に存在しないピン: PC13/PC14/PC15 (LSE 用含む)、VBAT、B
 - 割り込みは HPE (ハードウェア自動退避/復帰、`INTSYSCR`(CSR 0x804) の `HWSTKEN`=1) を使う。ネストは使わない。ベクタ表の入口は `call <ハンドラ>; mret` のスタブ (`startup.S`)。ハンドラは通常の C 関数にし、`__attribute__((interrupt))` は付けない (二重退避になる)。
 - HPE は整数レジスタ 16 本しか退避せず FPU レジスタは退避しない。**割り込みハンドラ (呼び出し先を含む) では float/double を使わない。**
 
+### 割り込みの使い方
+
+IRQ 番号は WCH 公式 EVT の `ch32v30x.h` (`IRQn_Type`、CH32V30x_D8C) で確認済み (EXTI4=26、DMA1_Channel5=31、TIM2=44、USART1=53、USBHS=85)。同じヘッダで、EXTI (0x40010400)・AFIO (0x40010000、EXTICR は +0x08 から 4 本)・TIM2 (0x40000000、各レジスタは 4 バイト間隔) のレジスタ配置も確認済み。PFIC のレジスタは IENR が 0xE000E100 から、IRER が 0xE000E180 から (IRQ 32〜63 は各 +4)。
+
+| IRQ | 割り込み         | 用途                                                                                               | 実装                |
+| --- | ---------------- | -------------------------------------------------------------------------------------------------- | ------------------- |
+| 26  | EXTI4 (PC4)      | SD_DET の両エッジ。挿入で LED 点灯と TIM2 起動、取り外しでフラグを立てるだけ。SD と FAT には触れない | `io/sd_detect.cpp`  |
+| 31  | DMA1_Channel5    | I2S2 TX の DMA ダブルバッファ (HT/TC)。送り終えた半面を書き換えて TAC5212 への出力を供給する        | `io/i2s_out.cpp`    |
+| 44  | TIM2             | SD LED の消灯タイマー (ワンショット。アクセス後 40ms、挿入時 200ms)                                   | `io/sd_detect.cpp`  |
+| 53  | USART1           | RX 受信割り込み (RXNE)。`Uart::enable_rx_interrupt(true)` を呼ぶまで無効。使うかは未定               | `io/uart.cpp`       |
+| 85  | USBHS            | USB 高速デバイス                                                                                   | `io/usb_hs.cpp`     |
+
+## 内蔵タイマーの使い方
+
+CH32V305 の内蔵タイマーは TIM1〜TIM8 (要確認。データシート参照) と SysTick。現在使っているのは TIM1・TIM2 と SysTick だけで、数は足りている。
+
+| タイマー | 状態 | 用途                                                                                          | 実装               |
+| -------- | ---- | --------------------------------------------------------------------------------------------- | ------------------ |
+| SysTick  | 使用 | 自走カウントで `board::millis()` / `delay_ms()` の時間計測。割り込みは使わない                  | `board.cpp`        |
+| TIM1     | 使用 | PA8 (TIM1_CH1) の PWM を DMA1 ch2 で更新して WS2812B を駆動。MOE 必須                          | `chips/ws2812.cpp` |
+| TIM2     | 使用 | SD LED の消灯タイマー (1kHz のワンショット)。アクセス後 40ms、挿入時 200ms で更新割り込みから消灯  | `io/sd_detect.cpp` |
+| TIM3     | 予約 | 内蔵 ADC (PA3、計測器モード) の変換トリガ (TRGO)。サンプルレートを決める                        | 未実装             |
+| TIM4〜8  | 空き | ゲームの Vsync タイマー ([GAME.mdc](./GAME.mdc)) などに使える                                    |                    |
+
+- I2S は MCU がスレーブで、サンプルクロックは TAC5212 から入るため、サンプルレート用のタイマーは不要。
+- 各タイマーの割り込みを足すときは、`startup.S` のベクタ表と IRQ_ENTRY に追加し、上の割り込み表も更新する。
+
 ## 通信バス/周辺ICのモード設定
 
 ### I2C
@@ -149,6 +176,8 @@ CH32V305CCT6 に存在しないピン: PC13/PC14/PC15 (LSE 用含む)、VBAT、B
 
 - USART1、リマップなし、APB2。115200bps、8N1、フロー制御なし。
 - PCLK2 が 144MHz のとき BRR = 1250 で誤差 0%。HSE から PLL を作る場合も分周が整数になるようにする (要確認)。
+- ドライバは `io::Uart` ([uart.hpp](../../Firmware/src/io/uart.hpp))。送信は `write_byte` / `write` / `write_string`。受信は `available` / `try_read` / `read_byte` / `read` / `take_error` を用意済みで、現状はポーリング。受信機能は未サポート (使う製品機能は無い)。
+- 受信割り込みの入り口は実装済みで、既定は無効 (使うかは未定)。`Uart::enable_rx_interrupt(true)` で USART1 (IRQ 53) の RXNE 割り込みを許可する。ハンドラ (`USART1_IRQHandler`) は受信バイトを 64 バイトのリングバッファへ積むだけ (float 禁止)。許可中は `available` / `try_read` / `read_byte` / `read` がバッファから取り出す。満杯・受信エラーのバイトは捨てて `take_error()` が true を返す。
 - 起動直後の送信はポーリング。オーディオ/USB の処理中はリングバッファと DMA (USART1_TX は DMA1)。
 - 受信は RXNE 割り込みまたは DMA。オーバーラン (ORE) は読み捨ててクリアする。
 - `_write` を USART1 へつなぐ。浮動小数点の printf は使わない。再生/録音中に大量のログは出さない。
@@ -164,7 +193,7 @@ WCH-LinkE の説明書にある TMS=PA13、TCK=PA14、TDI=PA15、TDO=PB3 は STM
 
 | J5 | 基板 | WCH-LinkE JP1 |
 | --- | --- | --- |
-| 1 | AGND | 6 GND |
+| 1 | DGND | 6 GND |
 | 2 | PA13 SWDIO 直結 | 4 SWDIO / TMS |
 | 3 | PA14 SWCLK 直結 | 2 SWCLK / TCK |
 | 4 | NRST。R58 330Ω 経由。SW5 は NRST に直結 | 9 RST |

@@ -15,6 +15,12 @@ void init() {
     gpio_config(pins::kSdCsPort, pins::kSdCsPin, kGpioOutPp);
     gpio_config(pins::kFlashCsPort, pins::kFlashCsPin, kGpioOutPp);
 
+    gpio_write(pins::kSdLedPort, pins::kSdLedPin, false);
+    gpio_config(pins::kSdLedPort, pins::kSdLedPin, kGpioOutPp);
+
+    gpio_config(pins::kSdDetPort, pins::kSdDetPin, kGpioInPull);
+    gpio_write(pins::kSdDetPort, pins::kSdDetPin, pins::kSdDetActiveLow);  // ODR=1 でプルアップ、0 でプルダウン
+
     // 出力にする前に Low を書いて、±9V をシャットダウンのままにする
     gpio_write(pins::kPwrEnPort, pins::kPwrEnPin, false);
     gpio_config(pins::kPwrEnPort, pins::kPwrEnPin, kGpioOutPp);

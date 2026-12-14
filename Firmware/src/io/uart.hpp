@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// USART1 (PA9=TX / PA10=RX)。ポーリング方式の送受信。
+// USART1 (PA9=TX / PA10=RX)。送受信はポーリング。受信は enable_rx_interrupt() で割り込み方式にもできる。
 namespace io {
 
 class Uart {
@@ -40,6 +40,15 @@ public:
     // 受信エラー (オーバーラン・フレーミング・ノイズ・パリティ) が発生していたら true。
     // 呼ぶとエラー状態をクリアする。
     bool take_error();
+
+    // --- 受信割り込み (未使用。呼ばなければ従来どおりポーリング) ---
+
+    // 受信割り込み (USART1 RXNE) を許可/禁止する。許可すると、ハンドラが受信バイトを内部のリングバッファ
+    // (kRxBufferSize バイト) へ積み、available / try_read / read_byte / read はそこから取り出す。
+    // バッファが満杯のときは新しいバイトを捨てて take_error() で true を返す。
+    void enable_rx_interrupt(bool enable);
+
+    static constexpr std::size_t kRxBufferSize = 64;
 };
 
 }  // namespace io
