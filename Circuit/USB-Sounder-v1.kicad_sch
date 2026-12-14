@@ -4750,2099 +4750,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Omakase:3296W"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "RV"
-				(at -4.445 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "3296W"
-				(at -2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/3296.pdf"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Bourns 3296W 25-turn cermet trimmer, vertical THT, 3/8 inch square (半固定抵抗)"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "Bourns"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Series" "3296W"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Device" "R"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Type" "POT"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Pins" "1=r0 2=wiper 3=r1"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "3296W Bourns trimmer potentiometer trimpot cermet THT 半固定"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Potentiometer*3296W*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "3296W_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.524 0.762) (xy 1.524 -0.762)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 0) (xy 1.524 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "3296W_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Omakase:OPA1642"
-			(pin_names
-				(offset 0.127)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "OPA1642"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa1642.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Dual SoundPlus High-Performance JFET-Input Audio Operational Amplifier, SOIC-8 / VSSOP-8"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "Texas Instruments"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "OPA1642AIDR"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Device" "SUBCKT"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Name" "hc_opa1642"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Library" "spice/headcircuit.lib"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Pins" "1=1 2=2 3=3 4=4 5=5 6=6 7=7 8=8"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "dual opamp OPA1642 JFET audio TI"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "OPA1642_1_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "OPA1642_2_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "OPA1642_3_1"
-				(pin power_in line
-					(at -2.54 -7.62 90)
-					(length 3.81)
-					(name "V-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 7.62 270)
-					(length 3.81)
-					(name "V+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Omakase:OPA1644"
-			(pin_names
-				(offset 0.127)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "OPA1644"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa1644.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Quad SoundPlus High-Performance JFET-Input Audio Operational Amplifier, SOIC-14 / TSSOP-14"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "Texas Instruments"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "OPA1644AIDR"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Device" "SUBCKT"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Name" "hc_opa1644"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Library" "spice/headcircuit.lib"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sim.Pins" "1=1 2=2 3=3 4=4 5=5 6=6 7=7 8=8 9=9 10=10 11=11 12=12 13=13 14=14"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "quad opamp OPA1644 JFET audio TI"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SOIC*3.9x8.7mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "OPA1644_1_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "OPA1644_2_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "OPA1644_3_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "OPA1644_4_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "OPA1644_5_1"
-				(pin power_in line
-					(at -2.54 7.62 270)
-					(length 3.81)
-					(name "V+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 -7.62 90)
-					(length 3.81)
-					(name "V-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Omakase:PESD12VL1BA"
-			(pin_names
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "PESD12VL1BA"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Diode_SMD:D_SOD-323"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD12VL1BA.pdf"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Nexperia low-capacitance bidirectional ESD protection for one line, VRWM 12 V, Cd 19 pF typ, SOD-323. Pin 1 is K1, pin 2 is K2. Either pin to the line, the other to ground. The marking bar is pin 1."
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "Nexperia"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "PESD12VL1BA,115"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "PESD12VL1BA ESD TVS bidirectional SOD-323 Nexperia"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*SOD-323*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "PESD12VL1BA_0_1"
-				(polyline
-					(pts
-						(xy -1.27 1.016) (xy -1.27 -1.016) (xy 1.27 1.016) (xy 1.27 -1.016) (xy -1.27 1.016)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 0) (xy 1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.508 1.016) (xy 0 1.016) (xy 0 -1.016) (xy -0.508 -1.016)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "PESD12VL1BA_1_1"
-				(pin passive line
-					(at -2.54 0 0)
-					(length 1.27)
-					(name "K1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 0 180)
-					(length 1.27)
-					(name "K2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Omakase:PESD3V3L1BA"
-			(pin_names
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "PESD3V3L1BA"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Diode_SMD:D_SOD-323"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD3V3L1BA.pdf"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Nexperia low-capacitance bidirectional ESD protection for one line, VRWM 3.3 V, Cd 101 pF typ, SOD-323. Pin 1 is K1, pin 2 is K2. Either pin to the line, the other to ground. The marking bar is pin 1."
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "Nexperia"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "PESD3V3L1BA,115"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "PESD3V3L1BA PESD3VL1BA ESD TVS bidirectional SOD-323 Nexperia"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*SOD-323*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "PESD3V3L1BA_0_1"
-				(polyline
-					(pts
-						(xy -1.27 1.016) (xy -1.27 -1.016) (xy 1.27 1.016) (xy 1.27 -1.016) (xy -1.27 1.016)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 0) (xy 1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.508 1.016) (xy 0 1.016) (xy 0 -1.016) (xy -0.508 -1.016)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "PESD3V3L1BA_1_1"
-				(pin passive line
-					(at -2.54 0 0)
-					(length 1.27)
-					(name "K1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 0 180)
-					(length 1.27)
-					(name "K2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Omakase:TAC5212"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -10.16 33.02 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "TAC5212"
-				(at -10.16 -20.32 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_DFN_QFN:Texas_RGE0024C_VQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm"
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tac5212.pdf"
-				(at 0 -9.525 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "TI high-performance stereo audio codec, 119 dB ADC, 120 dB DAC, VQFN-24 RGE 4x4 mm. Orderable TAC5212IRGER. SDA/SCL need pull-ups to IOVDD."
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "Texas Instruments"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "TAC5212IRGER"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC" "C44853694"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "TAC5212 audio codec ADC DAC I2C TDM I2S TI"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TAC5212_0_1"
-				(rectangle
-					(start -10.16 -15.24)
-					(end 10.16 27.94)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "TAC5212_1_1"
-				(text "I2C"
-					(at 0 17.78 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "ADC"
-					(at 0 13.97 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "GPIO"
-					(at 0 6.35 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "DAC"
-					(at 0 -2.54 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "ASI"
-					(at 0 -6.35 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "VSS"
-					(at 0 -14.22 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(pin power_out line
-					(at -2.54 30.48 270)
-					(length 2.54)
-					(name "DREG"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 -2.54 0)
-					(length 2.54)
-					(name "BCLK"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 -5.08 0)
-					(length 2.54)
-					(name "FSYNC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 -10.16 0)
-					(length 2.54)
-					(name "DOUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 -7.62 0)
-					(length 2.54)
-					(name "DIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -5.08 30.48 270)
-					(length 2.54)
-					(name "IOVDD"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 20.32 0)
-					(length 2.54)
-					(name "SCL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 17.78 0)
-					(length 2.54)
-					(name "SDA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 10.16 0)
-					(length 2.54)
-					(name "GPIO1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 7.62 0)
-					(length 2.54)
-					(name "GPIO2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at -12.7 2.54 0)
-					(length 2.54)
-					(name "GPO1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 5.08 0)
-					(length 2.54)
-					(name "GPI1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 15.24 0)
-					(length 2.54)
-					(name "ADDR"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 20.32 180)
-					(length 2.54)
-					(name "MICBIAS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 17.78 180)
-					(length 2.54)
-					(name "IN1P"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 15.24 180)
-					(length 2.54)
-					(name "IN1M"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 10.16 180)
-					(length 2.54)
-					(name "IN2P"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 7.62 180)
-					(length 2.54)
-					(name "IN2M"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 0 180)
-					(length 2.54)
-					(name "OUT1M"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 2.54 180)
-					(length 2.54)
-					(name "OUT1P"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "20"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 -5.08 180)
-					(length 2.54)
-					(name "OUT2P"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "21"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 -7.62 180)
-					(length 2.54)
-					(name "OUT2M"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "22"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 5.08 30.48 270)
-					(length 2.54)
-					(name "AVDD"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "23"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 12.7 -12.7 180)
-					(length 2.54)
-					(name "VREF"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "24"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 5.08 -17.78 90)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "25"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -5.08 -17.78 90)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 -17.78 90)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -17.78 90)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 2.54 -17.78 90)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Power_Protection:USBLC6-2SC6"
 			(pin_names
 				(hide yes)
@@ -9482,6 +7389,237 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "USB-Sounder:3296W"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "RV"
+				(at -4.445 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "3296W"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/3296.pdf"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Bourns 3296W 25-turn cermet trimmer, vertical THT, 3/8 inch square (半固定抵抗)"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Bourns"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Series" "3296W"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "R"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Type" "POT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=r0 2=wiper 3=r1"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "3296W Bourns trimmer potentiometer trimpot cermet THT 半固定"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Potentiometer*3296W*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "3296W_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.524 0.762) (xy 1.524 -0.762)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 1.524 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "3296W_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "USB-Sounder:APTD1608LSURCK"
 			(pin_numbers
 				(hide yes)
@@ -11740,6 +9878,808 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "USB-Sounder:OPA1642"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "OPA1642"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa1642.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Dual SoundPlus High-Performance JFET-Input Audio Operational Amplifier, SOIC-8 / VSSOP-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "OPA1642AIDR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "SUBCKT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Name" "hc_opa1642"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Library" "spice/headcircuit.lib"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=1 2=2 3=3 4=4 5=5 6=6 7=7 8=8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "dual opamp OPA1642 JFET audio TI"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "OPA1642_1_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "OPA1642_2_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "OPA1642_3_1"
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "USB-Sounder:OPA1644"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "OPA1644"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa1644.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Quad SoundPlus High-Performance JFET-Input Audio Operational Amplifier, SOIC-14 / TSSOP-14"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "OPA1644AIDR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "SUBCKT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Name" "hc_opa1644"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Library" "spice/headcircuit.lib"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=1 2=2 3=3 4=4 5=5 6=6 7=7 8=8 9=9 10=10 11=11 12=12 13=13 14=14"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "quad opamp OPA1644 JFET audio TI"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x8.7mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "OPA1644_1_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "OPA1644_2_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "OPA1644_3_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "OPA1644_4_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "OPA1644_5_1"
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "USB-Sounder:PBSS4160DPN"
 			(pin_names
 				(offset 1.016)
@@ -11961,6 +10901,374 @@
 						)
 					)
 					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "USB-Sounder:PESD12VL1BA"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PESD12VL1BA"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_SMD:D_SOD-323"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD12VL1BA.pdf"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Nexperia low-capacitance bidirectional ESD protection for one line, VRWM 12 V, Cd 19 pF typ, SOD-323. Pin 1 is K1, pin 2 is K2. Either pin to the line, the other to ground. The marking bar is pin 1."
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Nexperia"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "PESD12VL1BA,115"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "PESD12VL1BA ESD TVS bidirectional SOD-323 Nexperia"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*SOD-323*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PESD12VL1BA_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.016) (xy -1.27 -1.016) (xy 1.27 1.016) (xy 1.27 -1.016) (xy -1.27 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 1.016) (xy 0 1.016) (xy 0 -1.016) (xy -0.508 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PESD12VL1BA_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.27)
+					(name "K1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.27)
+					(name "K2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "USB-Sounder:PESD3V3L1BA"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PESD3V3L1BA"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_SMD:D_SOD-323"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD3V3L1BA.pdf"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Nexperia low-capacitance bidirectional ESD protection for one line, VRWM 3.3 V, Cd 101 pF typ, SOD-323. Pin 1 is K1, pin 2 is K2. Either pin to the line, the other to ground. The marking bar is pin 1."
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Nexperia"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "PESD3V3L1BA,115"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "PESD3V3L1BA PESD3VL1BA ESD TVS bidirectional SOD-323 Nexperia"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*SOD-323*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PESD3V3L1BA_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.016) (xy -1.27 -1.016) (xy 1.27 1.016) (xy 1.27 -1.016) (xy -1.27 1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 1.016) (xy 0 1.016) (xy 0 -1.016) (xy -0.508 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PESD3V3L1BA_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.27)
+					(name "K1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.27)
+					(name "K2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -12351,6 +11659,698 @@
 						)
 					)
 					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "USB-Sounder:TAC5212"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -10.16 33.02 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TAC5212"
+				(at -10.16 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_DFN_QFN:Texas_RGE0024C_VQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tac5212.pdf"
+				(at 0 -9.525 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "TI high-performance stereo audio codec, 119 dB ADC, 120 dB DAC, VQFN-24 RGE 4x4 mm. Orderable TAC5212IRGER. SDA/SCL need pull-ups to IOVDD."
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "TAC5212IRGER"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C44853694"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "TAC5212 audio codec ADC DAC I2C TDM I2S TI"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TAC5212_0_1"
+				(rectangle
+					(start -10.16 -15.24)
+					(end 10.16 27.94)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TAC5212_1_1"
+				(text "I2C"
+					(at 0 17.78 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(text "ADC"
+					(at 0 13.97 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(text "GPIO"
+					(at 0 6.35 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(text "DAC"
+					(at 0 -2.54 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(text "ASI"
+					(at 0 -6.35 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(text "VSS"
+					(at 0 -14.22 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(pin power_out line
+					(at -2.54 30.48 270)
+					(length 2.54)
+					(name "DREG"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "BCLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name "FSYNC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -10.16 0)
+					(length 2.54)
+					(name "DOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -7.62 0)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 30.48 270)
+					(length 2.54)
+					(name "IOVDD"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 20.32 0)
+					(length 2.54)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 17.78 0)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 10.16 0)
+					(length 2.54)
+					(name "GPIO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 7.62 0)
+					(length 2.54)
+					(name "GPIO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "GPO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name "GPI1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 15.24 0)
+					(length 2.54)
+					(name "ADDR"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 20.32 180)
+					(length 2.54)
+					(name "MICBIAS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 17.78 180)
+					(length 2.54)
+					(name "IN1P"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 15.24 180)
+					(length 2.54)
+					(name "IN1M"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 10.16 180)
+					(length 2.54)
+					(name "IN2P"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "IN2M"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "OUT1M"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "OUT1P"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name "OUT2P"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 -7.62 180)
+					(length 2.54)
+					(name "OUT2M"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 5.08 30.48 270)
+					(length 2.54)
+					(name "AVDD"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -12.7 180)
+					(length 2.54)
+					(name "VREF"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 5.08 -17.78 90)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -17.78 90)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -17.78 90)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -17.78 90)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 -17.78 90)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -13547,7 +13547,7 @@
 	)
 	(text "1点接続（基板中央）"
 		(exclude_from_sim no)
-		(at 76.454 170.18 0)
+		(at 65.024 178.816 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13587,6 +13587,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "00b7c3fd-b3f7-43eb-acb9-5f81559c39bb")
+	)
+	(junction
+		(at 128.27 151.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "019f0400-4d29-4770-9646-20cb1012f31c")
 	)
 	(junction
 		(at 118.11 156.21)
@@ -14033,6 +14039,12 @@
 		(uuid "39c451ed-91d4-4e12-a2b8-945cdfc88d79")
 	)
 	(junction
+		(at 203.2 238.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "39c72762-b02a-4295-89e0-4d611b079d93")
+	)
+	(junction
 		(at 166.37 125.73)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -14235,6 +14247,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5a82ee18-b77e-4297-98ad-4d421f300ce4")
+	)
+	(junction
+		(at 294.64 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5c6b4a7b-0fae-4edf-8a1a-c7a504e51d13")
 	)
 	(junction
 		(at 161.29 196.85)
@@ -14777,6 +14795,12 @@
 		(uuid "b00ebc35-8abf-412f-9a87-2855783f2f06")
 	)
 	(junction
+		(at 187.96 394.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b1660e9f-6d43-412c-a88a-5b753f5d4eb3")
+	)
+	(junction
 		(at 313.69 304.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -14883,6 +14907,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "be554221-dcc8-4f05-a430-93e9e5020f20")
+	)
+	(junction
+		(at 63.5 162.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bf08f9b2-6010-43f7-b97d-1110face52e8")
 	)
 	(junction
 		(at 400.05 213.36)
@@ -15041,6 +15071,12 @@
 		(uuid "d8c7d432-f7e1-42e5-9a6c-515f8662da4f")
 	)
 	(junction
+		(at 116.84 420.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d9cc18cd-5c4d-4703-87bf-ac3affc83258")
+	)
+	(junction
 		(at 383.54 381)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -15057,6 +15093,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dc5f2f31-110b-4aed-841c-99cb73e41c59")
+	)
+	(junction
+		(at 74.93 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dca1e5ae-44c5-42f3-a9f9-58a119a224f1")
 	)
 	(junction
 		(at 278.13 167.64)
@@ -15219,6 +15261,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f91456db-7fc4-4e57-bf49-c3fa76a0681d")
+	)
+	(junction
+		(at 195.58 420.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f91a33c7-b0c3-4e29-92fb-3a84df6981a2")
 	)
 	(junction
 		(at 383.54 420.37)
@@ -16176,7 +16224,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 420.37) (xy 210.82 420.37)
+			(xy 181.61 420.37) (xy 195.58 420.37)
 		)
 		(stroke
 			(width 0)
@@ -16326,7 +16374,7 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 266.7) (xy 313.69 266.7)
+			(xy 284.48 266.7) (xy 294.64 266.7)
 		)
 		(stroke
 			(width 0)
@@ -16836,16 +16884,6 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 153.67) (xy 173.99 153.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1fba25b1-b33b-4ee4-82a1-37b7863f50c2")
-	)
-	(wire
-		(pts
 			(xy 147.32 250.19) (xy 147.32 246.38)
 		)
 		(stroke
@@ -16896,7 +16934,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 397.51) (xy 120.65 394.97)
+			(xy 195.58 397.51) (xy 195.58 394.97)
 		)
 		(stroke
 			(width 0)
@@ -17073,16 +17111,6 @@
 			(type default)
 		)
 		(uuid "2506d17f-c98c-4d28-ae11-18acf8934791")
-	)
-	(wire
-		(pts
-			(xy 114.3 420.37) (xy 114.3 424.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "25803a4c-4ab2-4406-b74c-810c4522b09e")
 	)
 	(wire
 		(pts
@@ -18296,7 +18324,7 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 143.51) (xy 173.99 151.13)
+			(xy 168.91 151.13) (xy 168.91 153.67)
 		)
 		(stroke
 			(width 0)
@@ -18326,7 +18354,7 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 153.67) (xy 168.91 153.67)
+			(xy 163.83 153.67) (xy 173.99 153.67)
 		)
 		(stroke
 			(width 0)
@@ -19146,16 +19174,6 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 420.37) (xy 187.96 421.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "571892a3-ff65-43f6-9433-486a98a8d594")
-	)
-	(wire
-		(pts
 			(xy 420.37 346.71) (xy 429.26 346.71)
 		)
 		(stroke
@@ -19496,16 +19514,6 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 394.97) (xy 168.91 394.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "603f114c-8ebb-4786-b31a-1ecb74852879")
-	)
-	(wire
-		(pts
 			(xy 393.7 217.17) (xy 228.6 217.17)
 		)
 		(stroke
@@ -19543,6 +19551,16 @@
 			(type default)
 		)
 		(uuid "6067c28e-c289-4e84-aae2-54ab5e8b92e6")
+	)
+	(wire
+		(pts
+			(xy 114.3 420.37) (xy 114.3 421.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "607178a4-d790-4b23-9e65-aa432a36316d")
 	)
 	(wire
 		(pts
@@ -19673,6 +19691,16 @@
 			(type default)
 		)
 		(uuid "63147e7d-b562-49d8-a247-b64610a3d674")
+	)
+	(wire
+		(pts
+			(xy 294.64 266.7) (xy 313.69 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6364ddc8-a607-4b90-8e02-6b0f4269dc6a")
 	)
 	(wire
 		(pts
@@ -19896,7 +19924,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 146.05) (xy 133.35 151.13)
+			(xy 128.27 149.86) (xy 128.27 151.13)
 		)
 		(stroke
 			(width 0)
@@ -20196,7 +20224,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 394.97) (xy 129.54 394.97)
+			(xy 124.46 394.97) (xy 187.96 394.97)
 		)
 		(stroke
 			(width 0)
@@ -20213,16 +20241,6 @@
 			(type default)
 		)
 		(uuid "701e35ce-45be-4281-b766-5eb9204f69c4")
-	)
-	(wire
-		(pts
-			(xy 168.91 394.97) (xy 181.61 394.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "703c48d7-e7f9-4d4d-89db-ada03814c67f")
 	)
 	(wire
 		(pts
@@ -20346,7 +20364,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 424.18) (xy 114.3 424.18)
+			(xy 116.84 420.37) (xy 114.3 420.37)
 		)
 		(stroke
 			(width 0)
@@ -20486,16 +20504,6 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 236.22) (xy 196.85 236.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "781cda29-716a-4a45-aca5-580f93a9e80f")
-	)
-	(wire
-		(pts
 			(xy 181.61 403.86) (xy 181.61 394.97)
 		)
 		(stroke
@@ -20523,6 +20531,16 @@
 			(type default)
 		)
 		(uuid "78a07414-4a1f-47f0-8ec3-4523825d763a")
+	)
+	(wire
+		(pts
+			(xy 59.69 162.56) (xy 69.85 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78a32f0d-2373-431b-abaa-17892d0cec4d")
 	)
 	(wire
 		(pts
@@ -20766,7 +20784,7 @@
 	)
 	(wire
 		(pts
-			(xy 196.85 238.76) (xy 501.65 238.76)
+			(xy 196.85 238.76) (xy 203.2 238.76)
 		)
 		(stroke
 			(width 0)
@@ -20916,16 +20934,6 @@
 	)
 	(wire
 		(pts
-			(xy 148.59 394.97) (xy 162.56 394.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81859a98-16bd-4725-97a6-e065c1fb6654")
-	)
-	(wire
-		(pts
 			(xy 270.51 149.86) (xy 273.05 149.86)
 		)
 		(stroke
@@ -20943,6 +20951,16 @@
 			(type default)
 		)
 		(uuid "81a720ac-07cb-42ad-9514-a3d0a9e1960a")
+	)
+	(wire
+		(pts
+			(xy 195.58 417.83) (xy 195.58 420.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81d04814-f47f-485a-a687-5f366d40b912")
 	)
 	(wire
 		(pts
@@ -21056,16 +21074,6 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 394.97) (xy 187.96 394.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "848844bc-c57b-4cab-aacc-cc85d7720460")
-	)
-	(wire
-		(pts
 			(xy 295.91 368.3) (xy 323.85 368.3)
 		)
 		(stroke
@@ -21083,6 +21091,16 @@
 			(type default)
 		)
 		(uuid "84d53601-b88f-4f1d-8b91-d399435bce37")
+	)
+	(wire
+		(pts
+			(xy 195.58 420.37) (xy 210.82 420.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85d45cf8-5ab2-42b5-bf41-336b484bc265")
 	)
 	(wire
 		(pts
@@ -21203,6 +21221,16 @@
 			(type default)
 		)
 		(uuid "883bda64-82cf-46de-9719-8338f47a490f")
+	)
+	(wire
+		(pts
+			(xy 203.2 238.76) (xy 501.65 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88a25bbd-c259-4c51-8fad-c3ff9698f8ad")
 	)
 	(wire
 		(pts
@@ -21346,7 +21374,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 157.48) (xy 59.69 162.56)
+			(xy 63.5 158.75) (xy 63.5 162.56)
 		)
 		(stroke
 			(width 0)
@@ -21473,16 +21501,6 @@
 			(type default)
 		)
 		(uuid "8e191347-bd46-4185-839d-b9e8db86d2ce")
-	)
-	(wire
-		(pts
-			(xy 134.62 394.97) (xy 148.59 394.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f689ef2-1f99-40d3-846f-ddcd0af08e74")
 	)
 	(wire
 		(pts
@@ -22686,7 +22704,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 394.97) (xy 124.46 394.97)
+			(xy 195.58 394.97) (xy 187.96 394.97)
 		)
 		(stroke
 			(width 0)
@@ -22916,16 +22934,6 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 172.72) (xy 59.69 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b04af3b5-3aad-4187-8b64-2207b98e862e")
-	)
-	(wire
-		(pts
 			(xy 317.5 400.05) (xy 317.5 391.16)
 		)
 		(stroke
@@ -22986,6 +22994,16 @@
 	)
 	(wire
 		(pts
+			(xy 116.84 420.37) (xy 138.43 420.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2bedce6-cf26-43fc-b5dc-aab348056be3")
+	)
+	(wire
+		(pts
 			(xy 148.59 120.65) (xy 151.13 120.65)
 		)
 		(stroke
@@ -23036,16 +23054,6 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 162.56) (xy 69.85 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b4e2bdf2-45f8-42fd-9b07-363bb5d5868e")
-	)
-	(wire
-		(pts
 			(xy 241.3 303.53) (xy 241.3 312.42)
 		)
 		(stroke
@@ -23073,6 +23081,16 @@
 			(type default)
 		)
 		(uuid "b5e49074-9653-4bfd-b55f-97a436788910")
+	)
+	(wire
+		(pts
+			(xy 62.23 166.37) (xy 62.23 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b622873f-8557-4935-883b-c6b61ea39795")
 	)
 	(wire
 		(pts
@@ -23296,6 +23314,16 @@
 	)
 	(wire
 		(pts
+			(xy 187.96 420.37) (xy 187.96 421.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bad55647-d1f9-43d2-be20-a6e8e583544b")
+	)
+	(wire
+		(pts
 			(xy 279.4 157.48) (xy 279.4 160.02)
 		)
 		(stroke
@@ -23373,16 +23401,6 @@
 			(type default)
 		)
 		(uuid "bc2a57e8-be41-40c9-9ee0-376c129e4f35")
-	)
-	(wire
-		(pts
-			(xy 194.31 421.64) (xy 187.96 421.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc8074f3-3438-40da-a4bd-2b1d5461687c")
 	)
 	(wire
 		(pts
@@ -24366,6 +24384,16 @@
 	)
 	(wire
 		(pts
+			(xy 116.84 420.37) (xy 116.84 419.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4c8f3a5-d718-49ca-ba5f-6304c576a577")
+	)
+	(wire
+		(pts
 			(xy 504.19 381) (xy 506.73 381)
 		)
 		(stroke
@@ -25006,26 +25034,6 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 394.97) (xy 129.54 394.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e180a1cf-8e82-4e4f-a527-3a833c9256ea")
-	)
-	(wire
-		(pts
-			(xy 114.3 420.37) (xy 138.43 420.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e18a6bf4-00a1-4b3e-8543-05b7017b45b6")
-	)
-	(wire
-		(pts
 			(xy 187.96 238.76) (xy 190.5 238.76)
 		)
 		(stroke
@@ -25183,16 +25191,6 @@
 			(type default)
 		)
 		(uuid "e4b3e2c6-0c29-44b6-98a0-d499a09d2885")
-	)
-	(wire
-		(pts
-			(xy 72.39 172.72) (xy 72.39 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e4cc425d-ae36-43a1-ab13-3b1bfb5ce3c8")
 	)
 	(wire
 		(pts
@@ -25493,6 +25491,16 @@
 			(type default)
 		)
 		(uuid "eaddbf7a-27f5-4d0e-817a-2305a9b8650a")
+	)
+	(wire
+		(pts
+			(xy 203.2 236.22) (xy 203.2 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb34bbd8-a663-46e9-95d6-c9e424cddde4")
 	)
 	(wire
 		(pts
@@ -26293,6 +26301,16 @@
 			(type default)
 		)
 		(uuid "fbc90797-119e-4114-9957-3effea3dcbd0")
+	)
+	(wire
+		(pts
+			(xy 74.93 166.37) (xy 74.93 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbdc8ba0-f164-43c0-a37a-6645091c67fc")
 	)
 	(wire
 		(pts
@@ -28761,7 +28779,7 @@
 		)
 	)
 	(image
-		(at 245.11 128.27)
+		(at 254 158.75)
 		(uuid "0bda2393-e7d1-4a04-ad1d-68672f992bf1")
 		(data "iVBORw0KGgoAAAANSUhEUgAAAEIAAAAyCAYAAADodg0pAAAABHNCSVQICAgIfAhkiAAAD9VJREFU"
 			"aIHdm3uTG0WyxX9Z1U9Jo3l4bIPBGPbyWLzf/3MsAffCRmwsxgZf43lrNFI/q/L+UdUtyTassfGy"
@@ -49339,7 +49357,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "03569d2e-f90e-4f1b-9735-d59224a11b0e")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR012"
 			(at 143.51 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -49399,7 +49417,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR013")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -49721,7 +49739,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "045967a5-b787-4ded-a148-46e89e35c7c7")
-		(property "Reference" "#FLG08"
+		(property "Reference" "#FLG09"
 			(at 203.2 234.315 0)
 			(hide yes)
 			(show_name no)
@@ -49781,7 +49799,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG08")
+					(reference "#FLG09")
 					(unit 1)
 				)
 			)
@@ -49789,7 +49807,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 59.69 157.48 0)
+		(at 63.5 158.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -49798,8 +49816,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0617acf3-3d08-4414-9f2c-a0f42ecb4fdd")
-		(property "Reference" "#FLG01"
-			(at 59.69 155.575 0)
+		(property "Reference" "#FLG03"
+			(at 63.5 156.845 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49810,7 +49828,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 59.69 153.67 0)
+			(at 63.5 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -49820,7 +49838,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 157.48 0)
+			(at 63.5 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49831,7 +49849,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 157.48 0)
+			(at 63.5 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49842,7 +49860,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 59.69 157.48 0)
+			(at 63.5 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -49858,7 +49876,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG01")
+					(reference "#FLG03")
 					(unit 1)
 				)
 			)
@@ -50459,7 +50477,7 @@
 	)
 	(symbol
 		(lib_name "MPZ1608S601ATA00_1")
-		(lib_id "Omakase:MPZ1608S601ATA00")
+		(lib_id "USB-Sounder:MPZ1608S601ATA00")
 		(at 184.15 238.76 0)
 		(unit 1)
 		(body_style 1)
@@ -50697,7 +50715,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:3296W")
+		(lib_id "USB-Sounder:3296W")
 		(at 215.9 297.18 0)
 		(unit 1)
 		(body_style 1)
@@ -50971,7 +50989,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 364.49 370.84 0)
 		(unit 5)
 		(body_style 1)
@@ -51632,7 +51650,7 @@
 		(dnp no)
 		(uuid "0f90e6ae-5037-449f-bfb8-73f10482d719")
 		(property "Reference" "NT1"
-			(at 69.85 168.91 0)
+			(at 68.326 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -51642,7 +51660,7 @@
 			)
 		)
 		(property "Value" "AGND-DGND"
-			(at 69.85 166.37 0)
+			(at 68.834 166.624 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -53079,7 +53097,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:3296W")
+		(lib_id "USB-Sounder:3296W")
 		(at 223.52 373.38 0)
 		(unit 1)
 		(body_style 1)
@@ -54034,7 +54052,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "26911c08-b3ef-49b6-a054-655072f76f2b")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR020"
 			(at 189.23 303.53 0)
 			(hide yes)
 			(show_name no)
@@ -54094,7 +54112,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR021")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -54111,7 +54129,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "26bf916e-fe3a-46ab-a435-1a2bceb2f83a")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR013"
 			(at 151.13 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -54171,7 +54189,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR014")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -54179,7 +54197,7 @@
 	)
 	(symbol
 		(lib_name "MPZ1608S601ATA00_2")
-		(lib_id "Omakase:MPZ1608S601ATA00")
+		(lib_id "USB-Sounder:MPZ1608S601ATA00")
 		(at 175.26 420.37 0)
 		(mirror x)
 		(unit 1)
@@ -55389,7 +55407,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2e47b594-8d84-4069-b40c-e1e82d858662")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR016"
 			(at 167.64 378.46 0)
 			(hide yes)
 			(show_name no)
@@ -55449,7 +55467,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR017")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -56205,7 +56223,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "30b1c1e3-ba39-46f1-bfde-0fbf5da10023")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR017"
 			(at 171.45 254 0)
 			(hide yes)
 			(show_name no)
@@ -56265,7 +56283,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR018")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -56542,7 +56560,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:3296W")
+		(lib_id "USB-Sounder:3296W")
 		(at 393.7 254 0)
 		(unit 1)
 		(body_style 1)
@@ -58615,7 +58633,7 @@
 	)
 	(symbol
 		(lib_id "power:-15V")
-		(at 114.3 424.18 180)
+		(at 114.3 421.64 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -58625,7 +58643,7 @@
 		(dnp no)
 		(uuid "434afa66-2004-47f7-8887-fa8f71a245ed")
 		(property "Reference" "#PWR010"
-			(at 114.3 420.37 0)
+			(at 114.3 417.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58636,7 +58654,7 @@
 			)
 		)
 		(property "Value" "-12V"
-			(at 114.046 428.244 0)
+			(at 114.046 425.704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -58646,7 +58664,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 424.18 0)
+			(at 114.3 421.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58657,7 +58675,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 424.18 0)
+			(at 114.3 421.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -58668,7 +58686,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"-15V\""
-			(at 114.3 424.18 0)
+			(at 114.3 421.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59788,7 +59806,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 414.02 289.56 0)
 		(mirror x)
 		(unit 1)
@@ -60388,7 +60406,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1642")
+		(lib_id "USB-Sounder:OPA1642")
 		(at 200.66 367.03 0)
 		(unit 3)
 		(body_style 1)
@@ -60564,7 +60582,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4d721934-3c48-4124-8f60-3748fd2274de")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR011"
 			(at 121.92 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -60624,7 +60642,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR012")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -60632,7 +60650,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 72.39 172.72 0)
+		(at 74.93 166.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -60641,8 +60659,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4de6f3b1-323c-4f23-b726-2d030469ff19")
-		(property "Reference" "#FLG03"
-			(at 72.39 170.815 0)
+		(property "Reference" "#FLG04"
+			(at 74.93 164.465 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60653,7 +60671,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 72.39 168.91 0)
+			(at 81.026 164.084 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -60663,7 +60681,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 172.72 0)
+			(at 74.93 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60674,7 +60692,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 72.39 172.72 0)
+			(at 74.93 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60685,7 +60703,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 72.39 172.72 0)
+			(at 74.93 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60701,7 +60719,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG03")
+					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -61304,7 +61322,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "519df8a4-d2db-4d3f-ae6f-a77e7acb0ac0")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR021"
 			(at 190.5 381 0)
 			(hide yes)
 			(show_name no)
@@ -61364,7 +61382,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR022")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -61495,7 +61513,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "545b7a5d-bef3-4236-aa82-e93fcf739e8d")
-		(property "Reference" "#FLG04"
+		(property "Reference" "#FLG01"
 			(at 58.42 408.305 0)
 			(hide yes)
 			(show_name no)
@@ -61555,7 +61573,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG04")
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -61820,7 +61838,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:PESD3V3L1BA")
+		(lib_id "USB-Sounder:PESD3V3L1BA")
 		(at 201.93 132.08 270)
 		(unit 1)
 		(body_style 1)
@@ -62189,7 +62207,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:PESD12VL1BA")
+		(lib_id "USB-Sounder:PESD12VL1BA")
 		(at 581.66 318.77 270)
 		(unit 1)
 		(body_style 1)
@@ -62996,7 +63014,7 @@
 				)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "1k"
 			(at 290.322 209.55 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63065,7 +63083,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5d728379-b588-4eef-bd47-4fa8125c501e")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR014"
 			(at 151.13 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -63125,7 +63143,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR015")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -65262,7 +65280,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 487.68 275.59 0)
 		(mirror x)
 		(unit 2)
@@ -65465,7 +65483,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6c2a0e08-677f-412e-98b3-e2cc90d0dae1")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR018"
 			(at 173.99 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -65477,7 +65495,7 @@
 			)
 		)
 		(property "Value" "+D3.3V"
-			(at 173.99 147.574 0)
+			(at 178.054 149.098 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -65525,7 +65543,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR019")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -65804,7 +65822,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 412.75 372.11 0)
 		(unit 4)
 		(body_style 1)
@@ -66084,7 +66102,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 120.65 424.18 0)
+		(at 116.84 419.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -66094,7 +66112,7 @@
 		(dnp no)
 		(uuid "70c4b032-f1d7-4ce3-b0c1-3a3a985e1aa7")
 		(property "Reference" "#FLG05"
-			(at 120.65 422.275 0)
+			(at 116.84 417.195 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66105,7 +66123,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 120.65 420.37 0)
+			(at 116.84 415.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -66115,7 +66133,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 120.65 424.18 0)
+			(at 116.84 419.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66126,7 +66144,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 120.65 424.18 0)
+			(at 116.84 419.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66137,7 +66155,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 120.65 424.18 0)
+			(at 116.84 419.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67310,7 +67328,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 373.38 260.35 0)
 		(unit 1)
 		(body_style 1)
@@ -68285,7 +68303,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:PESD12VL1BA")
+		(lib_id "USB-Sounder:PESD12VL1BA")
 		(at 383.54 318.77 270)
 		(unit 1)
 		(body_style 1)
@@ -68996,7 +69014,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:3296W")
+		(lib_id "USB-Sounder:3296W")
 		(at 391.16 378.46 0)
 		(unit 1)
 		(body_style 1)
@@ -69555,7 +69573,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:PESD12VL1BA")
+		(lib_id "USB-Sounder:PESD12VL1BA")
 		(at 167.64 320.04 270)
 		(unit 1)
 		(body_style 1)
@@ -70074,7 +70092,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "86a10445-fccd-4228-891b-7141a129c78a")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR019"
 			(at 187.96 417.83 0)
 			(hide yes)
 			(show_name no)
@@ -70134,7 +70152,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR020")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -71297,7 +71315,7 @@
 			)
 		)
 		(property "Value" "DGND"
-			(at 62.484 171.704 0)
+			(at 62.484 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -71543,7 +71561,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:TAC5212")
+		(lib_id "USB-Sounder:TAC5212")
 		(at 279.4 332.74 0)
 		(unit 1)
 		(body_style 1)
@@ -73289,7 +73307,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 514.35 370.84 0)
 		(mirror x)
 		(unit 4)
@@ -74987,7 +75005,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 120.65 397.51 0)
+		(at 195.58 397.51 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -74996,8 +75014,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a24cd1fb-4dc9-4eef-a672-7d7621d29d47")
-		(property "Reference" "#PWR011"
-			(at 120.65 403.86 0)
+		(property "Reference" "#PWR025"
+			(at 195.58 403.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -75008,7 +75026,7 @@
 			)
 		)
 		(property "Value" "AGND"
-			(at 120.65 401.574 0)
+			(at 195.58 401.574 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -75018,7 +75036,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 120.65 397.51 0)
+			(at 195.58 397.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -75029,7 +75047,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 120.65 397.51 0)
+			(at 195.58 397.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -75040,7 +75058,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 120.65 397.51 0)
+			(at 195.58 397.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -75056,7 +75074,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR011")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -75178,7 +75196,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 133.35 146.05 0)
+		(at 128.27 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -75188,7 +75206,7 @@
 		(dnp no)
 		(uuid "a2d6ac3a-cf2c-487b-8fb6-ab69424f47da")
 		(property "Reference" "#FLG06"
-			(at 133.35 144.145 0)
+			(at 128.27 147.955 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -75199,7 +75217,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 133.35 142.24 0)
+			(at 128.27 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -75209,7 +75227,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 133.35 146.05 0)
+			(at 128.27 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -75220,7 +75238,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 146.05 0)
+			(at 128.27 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -75231,7 +75249,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 133.35 146.05 0)
+			(at 128.27 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -76054,7 +76072,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:PESD12VL1BA")
+		(lib_id "USB-Sounder:PESD12VL1BA")
 		(at 389.89 323.85 270)
 		(unit 1)
 		(body_style 1)
@@ -76423,7 +76441,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1642")
+		(lib_id "USB-Sounder:OPA1642")
 		(at 200.66 289.56 0)
 		(unit 1)
 		(body_style 1)
@@ -77006,7 +77024,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 59.69 172.72 0)
+		(at 62.23 166.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -77016,7 +77034,7 @@
 		(dnp no)
 		(uuid "ad4ef456-710f-4560-b07b-ec44eaebdf38")
 		(property "Reference" "#FLG02"
-			(at 59.69 170.815 0)
+			(at 62.23 164.465 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -77027,7 +77045,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 59.69 168.91 0)
+			(at 67.818 164.084 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -77037,7 +77055,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 172.72 0)
+			(at 62.23 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -77048,7 +77066,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 172.72 0)
+			(at 62.23 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -77059,7 +77077,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 59.69 172.72 0)
+			(at 62.23 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78320,7 +78338,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 514.35 370.84 0)
 		(unit 5)
 		(body_style 1)
@@ -78706,7 +78724,7 @@
 	)
 	(symbol
 		(lib_name "MPZ1608S601ATA00_1")
-		(lib_id "Omakase:MPZ1608S601ATA00")
+		(lib_id "USB-Sounder:MPZ1608S601ATA00")
 		(at 110.49 151.13 0)
 		(unit 1)
 		(body_style 1)
@@ -79177,7 +79195,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 364.49 370.84 0)
 		(unit 2)
 		(body_style 1)
@@ -79859,7 +79877,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c1e6b465-95c1-44ae-89ad-196acd3f3cb2")
-		(property "Reference" "#FLG10"
+		(property "Reference" "#FLG010"
 			(at 250.19 145.415 0)
 			(hide yes)
 			(show_name no)
@@ -79919,7 +79937,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG10")
+					(reference "#FLG010")
 					(unit 1)
 				)
 			)
@@ -79936,7 +79954,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c24f76c3-a9f5-4f95-b010-8c97238e6d94")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR022"
 			(at 195.58 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -79996,7 +80014,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR023")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -81078,7 +81096,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 419.1 355.6 0)
 		(mirror x)
 		(unit 3)
@@ -83148,7 +83166,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 173.99 143.51 0)
+		(at 168.91 151.13 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -83158,7 +83176,7 @@
 		(dnp no)
 		(uuid "d76315a2-7435-4588-9634-405e457c6a2a")
 		(property "Reference" "#FLG07"
-			(at 173.99 141.605 0)
+			(at 168.91 149.225 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -83169,7 +83187,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 173.99 139.7 0)
+			(at 168.91 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -83179,7 +83197,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 173.99 143.51 0)
+			(at 168.91 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -83190,7 +83208,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 173.99 143.51 0)
+			(at 168.91 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -83201,7 +83219,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 173.99 143.51 0)
+			(at 168.91 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -85351,7 +85369,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e41d13ea-d935-4f62-a8fa-07866b5dfaeb")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR015"
 			(at 151.13 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -85411,7 +85429,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR016")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -85542,7 +85560,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e608746e-ab0f-4bc5-a63d-d9f1054ab085")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR024"
 			(at 195.58 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -85602,7 +85620,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR025")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -85835,7 +85853,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1644")
+		(lib_id "USB-Sounder:OPA1644")
 		(at 408.94 256.54 0)
 		(unit 3)
 		(body_style 1)
@@ -86899,7 +86917,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "efbfaa65-79da-4183-a631-7bd5db6d6f6a")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR023"
 			(at 195.58 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -86959,7 +86977,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR024")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -87272,7 +87290,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 194.31 421.64 0)
+		(at 195.58 417.83 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -87281,8 +87299,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f0a84f57-f923-4f96-88d5-6115601502e2")
-		(property "Reference" "#FLG09"
-			(at 194.31 419.735 0)
+		(property "Reference" "#FLG08"
+			(at 195.58 415.925 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -87293,7 +87311,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 194.31 417.83 0)
+			(at 195.58 414.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -87303,7 +87321,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 194.31 421.64 0)
+			(at 195.58 417.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -87314,7 +87332,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 194.31 421.64 0)
+			(at 195.58 417.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -87325,7 +87343,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 194.31 421.64 0)
+			(at 195.58 417.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -87341,7 +87359,7 @@
 		(instances
 			(project "USB-Sounder-v1"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG09")
+					(reference "#FLG08")
 					(unit 1)
 				)
 			)
@@ -87728,7 +87746,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:PESD12VL1BA")
+		(lib_id "USB-Sounder:PESD12VL1BA")
 		(at 163.83 312.42 270)
 		(unit 1)
 		(body_style 1)
@@ -87987,7 +88005,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:PESD12VL1BA")
+		(lib_id "USB-Sounder:PESD12VL1BA")
 		(at 575.31 317.5 270)
 		(unit 1)
 		(body_style 1)
@@ -88496,7 +88514,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Omakase:OPA1642")
+		(lib_id "USB-Sounder:OPA1642")
 		(at 200.66 367.03 0)
 		(unit 2)
 		(body_style 1)
