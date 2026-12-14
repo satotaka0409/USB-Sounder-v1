@@ -17,6 +17,10 @@
 			"path": "./Qiita"
 		},
 		{
+			"name": "note",
+			"path": "./note"
+		},
+		{
 			"name": "root",
 			"path": "./"
 		}
