@@ -21,7 +21,7 @@ CH32V305CCT6 に存在しないピン: PC13/PC14/PC15 (LSE 用含む)、VBAT、B
 - I2C1 は PB8 (SCL) / PB9 (SDA)。プルアップは R31 / R33 (各 4.7kΩ、+D3.3V)。TAC5212 と MCP4651 で共有。
 - I2C2 は PB10 (SCL) / PB11 (SDA)。OLED (SSD1306) へ。プルアップは R65 / R69 (各 4.7kΩ)。
 - 24.576MHz 発振器 (SiTime SiT8008BI-22-33E-24.576000) は回路図の Y1。OUT は R36 22Ω を経由して TAC5212 の GPI1 (CCLK)。MCU には出さない。詳細は [TAC5212.mdc](./TAC5212.mdc)。
-- 表で「未接続」としたピン (PC2、PC3、PB1、PC6、PA11、PA12、PA15、PB3、PB4) は回路図上も未接続。
+- 表で「未接続」としたピン (PC3、PC5、PB1、PC6、PA11、PA12、PA15、PB3、PB4) は回路図上も未接続。
 
 番号順。48 ピンすべて。電源ピンを含む。
 
@@ -32,7 +32,7 @@ CH32V305CCT6 に存在しないピン: PC13/PC14/PC15 (LSE 用含む)、VBAT、B
 | 3    | NRST     | リセットスイッチ SW5 で AGND へ。デバッグヘッダ J5 の 4 番は R58 330Ω 経由。内蔵プルアップがあり、ヘッダ側の追加プルアップは不要                              |
 | 4    | PC0      | VUSB_DET。USB Type-C の VBUS を抵抗分圧して入力。5V は直結しない。このピンから基板は給電しない。USB の有無で起動モードを分ける                               |
 | 5    | PC1      | DEBUG_LED。Lチカ用                                                                                                                                           |
-| 6    | PC2      | 未接続。テストパッドに出してよい                                                                                                                             |
+| 6    | PC2      | SD_LED。SD アクセス表示のオレンジ チップ LED を NPN トランジスタ経由で +12V 駆動する。PC2 → R 4.7kΩ → Q のベース (ベースと DGND の間に 100kΩ)。+12V → R 2kΩ → LED → Q のコレクタ、エミッタは DGND (High 点灯、LED 約 5mA)。SD へのアクセス中と、最後のアクセスから 40ms 点灯。詳細は [SD-CARD.mdc](./SD-CARD.mdc) |
 | 7    | PC3      | 未接続。テストパッドに出してよい                                                                                                                             |
 | 8    | VSSA     | AGND。VSS_1 と VSS_3、コネクタのシールド、Flash の GND は DGND。AGND と DGND は基板中央のネットタイでのみ接続する                                                                                                               |
 | 9    | VDDA     | アナログ +3.3V。デジタル 3.3V からフェライトビーズとバイパスで分離する。LQFP48 で VREF+ が別ピンかは要確認                                                   |
@@ -45,7 +45,7 @@ CH32V305CCT6 に存在しないピン: PC13/PC14/PC15 (LSE 用含む)、VBAT、B
 | 16   | PA6      | SPI1_MISO。Micro SD の pin7 DAT0 と W25Q16JV の DO (ピン 2) で共有。10kΩ で +3.3V にプルアップ                                                               |
 | 17   | PA7      | SPI1_MOSI。Micro SD の pin3 CMD と W25Q16JV の DI (ピン 5) で共有。10kΩ で +3.3V にプルアップ                                                                |
 | 18   | PC4      | SD_DET。Micro SD の抜き差し検出入力。詳細は [SD-CARD.mdc](./SD-CARD.mdc) の「抜き差し検出」                                                                  |
-| 19   | PC5      | SD_LED。SD アクセス表示のオレンジ チップ LED を NPN トランジスタ経由で +12V 駆動する。PC5 → R 4.7kΩ → Q のベース (ベースと DGND の間に 100kΩ)。+12V → R 2kΩ → LED → Q のコレクタ、エミッタは DGND (High 点灯、LED 約 5mA)。SD へのアクセス中と、最後のアクセスから 40ms 点灯。詳細は [SD-CARD.mdc](./SD-CARD.mdc) |
+| 19   | PC5      | 未接続。テストパッドに出してよい                                                                                                                             |
 | 20   | PB0      | TAC5212 の GPO1。R40 22Ω 経由。MCU は入力。外付けプルアップは無いので、GPO1 が Hi-Z の間は内蔵プルアップにする。詳細は [TAC5212.mdc](./TAC5212.mdc)          |
 | 21   | PB1      | 未接続。SD のカード検出には使わない (検出は PC4)。テストパッドに出してよい                                                                                   |
 | 22   | PB2      | FLASH_CS。W25Q16JV の /CS (ピン 1) へ GPIO で出す。10kΩ で +3.3V にプルアップ。BOOT1 兼用。BOOT0 は内部 GND なので起動モードは変わらない                     |

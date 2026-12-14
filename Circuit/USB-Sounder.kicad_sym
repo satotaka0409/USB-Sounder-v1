@@ -9137,8 +9137,12 @@
     )
   )
   (symbol "APTD1608SURCK"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -9196,7 +9200,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608SURCK_0_1"
+        (symbol "APTD1608SURCK_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -9211,36 +9245,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -9271,8 +9275,12 @@
   )
 
   (symbol "APTD1608SEC_J3"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -9326,7 +9334,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608SEC_J3_0_1"
+        (symbol "APTD1608SEC_J3_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -9341,36 +9379,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -9401,8 +9409,12 @@
   )
 
   (symbol "APTD1608SECK_J3-PF"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -9460,7 +9472,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608SECK_J3-PF_0_1"
+        (symbol "APTD1608SECK_J3-PF_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -9475,36 +9517,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -9535,8 +9547,12 @@
   )
 
   (symbol "APTD1608SECK_J4-PF"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -9594,7 +9610,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608SECK_J4-PF_0_1"
+        (symbol "APTD1608SECK_J4-PF_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -9609,36 +9655,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -9669,8 +9685,12 @@
   )
 
   (symbol "APTD1608SECK"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -9728,7 +9748,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608SECK_0_1"
+        (symbol "APTD1608SECK_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -9743,36 +9793,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -9803,8 +9823,12 @@
   )
 
   (symbol "APTD1608SYCK"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -9862,7 +9886,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608SYCK_0_1"
+        (symbol "APTD1608SYCK_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -9877,36 +9931,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -9937,8 +9961,12 @@
   )
 
   (symbol "APTD1608SYCK_J3-PF"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -9996,7 +10024,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608SYCK_J3-PF_0_1"
+        (symbol "APTD1608SYCK_J3-PF_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -10011,36 +10069,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -10071,8 +10099,12 @@
   )
 
   (symbol "APTD1608CGCK"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -10130,7 +10162,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608CGCK_0_1"
+        (symbol "APTD1608CGCK_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -10145,36 +10207,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -10205,8 +10237,12 @@
   )
 
   (symbol "APTD1608ZGCK"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -10264,7 +10300,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608ZGCK_0_1"
+        (symbol "APTD1608ZGCK_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -10279,36 +10345,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -10339,8 +10375,12 @@
   )
 
   (symbol "APTD1608VBC_D"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -10398,7 +10438,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608VBC_D_0_1"
+        (symbol "APTD1608VBC_D_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -10413,36 +10483,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -10473,8 +10513,12 @@
   )
 
   (symbol "APTD1608QBC_D"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -10532,7 +10576,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608QBC_D_0_1"
+        (symbol "APTD1608QBC_D_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -10547,36 +10621,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -10606,8 +10650,12 @@
     )
   )
   (symbol "APTD1608LSURCK"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -10665,7 +10713,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608LSURCK_0_1"
+        (symbol "APTD1608LSURCK_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -10680,36 +10758,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -10739,8 +10787,12 @@
     )
   )
   (symbol "APTD1608LSECK_J3-PF"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -10798,7 +10850,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608LSECK_J3-PF_0_1"
+        (symbol "APTD1608LSECK_J3-PF_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -10813,36 +10895,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -10872,8 +10924,12 @@
     )
   )
   (symbol "APTD1608LSECK_J4-PF"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -10931,7 +10987,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608LSECK_J4-PF_0_1"
+        (symbol "APTD1608LSECK_J4-PF_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -10946,36 +11032,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -11005,8 +11061,12 @@
     )
   )
   (symbol "APTD1608LSYCK"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -11064,7 +11124,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608LSYCK_0_1"
+        (symbol "APTD1608LSYCK_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -11079,36 +11169,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -11138,8 +11198,12 @@
     )
   )
   (symbol "APTD1608LSYCK_J3-PF"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -11197,7 +11261,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608LSYCK_J3-PF_0_1"
+        (symbol "APTD1608LSYCK_J3-PF_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -11212,36 +11306,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -11271,8 +11335,12 @@
     )
   )
   (symbol "APTD1608LCGCK"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -11330,7 +11398,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608LCGCK_0_1"
+        (symbol "APTD1608LCGCK_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -11345,36 +11443,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -11404,8 +11472,12 @@
     )
   )
   (symbol "APTD1608LZGCK"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -11463,7 +11535,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608LZGCK_0_1"
+        (symbol "APTD1608LZGCK_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -11478,36 +11580,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -11537,8 +11609,12 @@
     )
   )
   (symbol "APTD1608LVBC_D"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -11596,7 +11672,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608LVBC_D_0_1"
+        (symbol "APTD1608LVBC_D_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -11611,36 +11717,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))
@@ -11670,8 +11746,12 @@
     )
   )
   (symbol "APTD1608LQBC_D"
+    (pin_numbers
+      (hide yes)
+    )
     (pin_names
       (offset 1.016)
+      (hide yes)
     )
     (exclude_from_sim no)
     (in_pos_files yes)
@@ -11729,7 +11809,37 @@
       (hide yes)
       (effects (font (size 1.27 1.27)))
     )
-    (symbol "APTD1608LQBC_D_0_1"
+        (symbol "APTD1608LQBC_D_0_1"
+      (polyline
+        (pts
+          (xy -3.048 -0.762)
+          (xy -4.572 -2.286)
+          (xy -3.81 -2.286)
+          (xy -4.572 -2.286)
+          (xy -4.572 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.778 -0.762)
+          (xy -3.302 -2.286)
+          (xy -2.54 -2.286)
+          (xy -3.302 -2.286)
+          (xy -3.302 -1.524)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -1.27 0)
+          (xy 1.27 0)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -11744,36 +11854,6 @@
           (xy 1.27 1.27)
           (xy -1.27 0)
           (xy 1.27 -1.27)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.27 0)
-          (xy 1.27 0)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -3.048 -0.762)
-          (xy -4.572 -2.286)
-          (xy -3.81 -2.286)
-          (xy -4.572 -2.286)
-          (xy -4.572 -1.524)
-        )
-        (stroke (width 0.254) (type default))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy -1.778 -0.762)
-          (xy -3.302 -2.286)
-          (xy -2.54 -2.286)
-          (xy -3.302 -2.286)
-          (xy -3.302 -1.524)
         )
         (stroke (width 0.254) (type default))
         (fill (type none))

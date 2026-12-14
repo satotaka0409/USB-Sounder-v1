@@ -51,8 +51,8 @@ CH32V305CCT6 が SPI マスタ、カードがスレーブ。SPI1 のデフォル
 
 ## アクセス LED
 
-オレンジのチップ LED を PC5 (SD_LED、19 番) で点灯する。MCU の電流を約 0.5mA に抑えるため、NPN トランジスタ (MMBT3904 等のスイッチング用 SOT-23) を挟んで +12V で駆動する。
+オレンジのチップ LED を PC2 (SD_LED、6 番) で点灯する。MCU の電流を約 0.5mA に抑えるため、NPN トランジスタ (MMBT3904 等のスイッチング用 SOT-23) を挟んで +12V で駆動する。
 
 - +12V → R 2kΩ → LED アノード、LED カソード → Q のコレクタ、Q のエミッタ → DGND。LED の Vf を約 2.0V として電流は (12 − 2.0 − Vce(sat)) / 2kΩ ≒ 5mA。R の損失は約 50mW。
-- PC5 → R 4.7kΩ → Q のベース。ベース電流は (3.3 − 0.7) / 4.7kΩ ≒ 0.55mA で、5mA に対して十分飽和する。ベースと DGND の間に 100kΩ を入れ、リセット中や起動中の誤点灯を防ぐ。
-- PC5 が High で点灯 (`io/pins.hpp` の `kSdLedPort` / `kSdLedPin`)。`sd_card.cpp` の `select()` が `io::sd_detect::pulse_led(kAccessLedMs)` を呼び、点灯して TIM2 を 40ms に設定し直す。消灯は TIM2 の割り込みが行う。1 ブロックのアクセスは数百 µs で短すぎて見えないため、最後のアクセスから 40ms は点灯を保つ。連続アクセス中は点きっぱなしになり、アクセスが途切れると消える。挿入時は同じ仕組みで 200ms 点灯する (`kInsertLedMs`)。
+- PC2 → R 4.7kΩ → Q のベース。ベース電流は (3.3 − 0.7) / 4.7kΩ ≒ 0.55mA で、5mA に対して十分飽和する。ベースと DGND の間に 100kΩ を入れ、リセット中や起動中の誤点灯を防ぐ。
+- PC2 が High で点灯 (`io/pins.hpp` の `kSdLedPort` / `kSdLedPin`)。`sd_card.cpp` の `select()` が `io::sd_detect::pulse_led(kAccessLedMs)` を呼び、点灯して TIM2 を 40ms に設定し直す。消灯は TIM2 の割り込みが行う。1 ブロックのアクセスは数百 µs で短すぎて見えないため、最後のアクセスから 40ms は点灯を保つ。連続アクセス中は点きっぱなしになり、アクセスが途切れると消える。挿入時は同じ仕組みで 200ms 点灯する (`kInsertLedMs`)。

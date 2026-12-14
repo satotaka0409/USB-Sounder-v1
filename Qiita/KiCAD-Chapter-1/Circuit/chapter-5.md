@@ -338,7 +338,7 @@ sim/models/ にある XXX.lib(メーカーの SPICE モデル、PSpice 向け)�
 
 ### 3.1 手計算と突き合わせる
 
-第 1 章の LED 駆動回路(+12V → 2kΩ → LED → NPN。ベースは PC5 から 4.7kΩ、ベースと GND の間に 100kΩ)で確かめます。
+第 1 章の LED 駆動回路(+12V → 2kΩ → LED → NPN。ベースは PC2 から 4.7kΩ、ベースと GND の間に 100kΩ)で確かめます。
 
 | 項目 | 手計算 | SPICE(ngspice-47) |
 | --- | --- | --- |
@@ -392,16 +392,16 @@ kicad-cli sch export netlist --format spice -o led_drive.cir led_drive.kicad_sch
 .title KiCad schematic
 .include "models.lib"
 V1 +12V GND DC 12
-V2 /PC5 GND PULSE(0 3.3 1m 1u 1u 2m 4m)
+V2 /PC2 GND PULSE(0 3.3 1m 1u 1u 2m 4m)
 R1 +12V /LED_A 2k
 D1 /LED_A /LED_K LED_OR
 Q1 /LED_K /Q_B GND 2N3904
-R2 /PC5 /Q_B 4.7k
+R2 /PC2 /Q_B 4.7k
 R3 /Q_B GND 100k
 .end
 ```
 
-ネットの名前は、回路図のラベル名(`/PC5` など)がそのまま使われます。**大事なネットには、回路図でラベルを付けておく**と、AI がどのノードかを取り違えません。ラベルがないと `Net-_D1-K_` のような自動の名前になります。
+ネットの名前は、回路図のラベル名(`/PC2` など)がそのまま使われます。**大事なネットには、回路図でラベルを付けておく**と、AI がどのノードかを取り違えません。ラベルがないと `Net-_D1-K_` のような自動の名前になります。
 
 ### 4.3 テストベンチを AI に書かせる
 
@@ -628,7 +628,7 @@ sim/led_drive.cir は KiCad から書き出した LED 駆動回路のネット�
 sim/tb_led_drive.cir にテストベンチを作り、ngspice のバッチモードで実行してください。
 
 - 文法は ngspice-47。LTspice の書き方(.step など)は使わない。
-- 測定: LED 電流、Vce、ベース電流、トランジスタの消費電力(PC5 = High の区間の平均)。
+- 測定: LED 電流、Vce、ベース電流、トランジスタの消費電力(PC2 = High の区間の平均)。
 - 判定: LED 電流 4.5〜5.5 mA、Vce 0.2 V 未満なら RESULT: PASS。
 - 実行: ngspice_con.exe -b tb_led_drive.cir -o tb_led_drive.log
 - 報告: 測定値、手計算の値(途中式つき)、両者の差、ログの Warning をすべて。

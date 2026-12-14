@@ -23,9 +23,9 @@ constexpr hw::Port kSdDetPort = hw::kPortC;
 constexpr unsigned kSdDetPin = 4;
 constexpr bool kSdDetActiveLow = true;
 
-// SD アクセス LED (オレンジ、High 点灯)。アクセス時と挿入時の点灯・消灯は io/sd_detect が行う
+// SD アクセス LED (オレンジ、High 点灯、PC2)。アクセス時と挿入時の点灯・消灯は io/sd_detect が行う
 constexpr hw::Port kSdLedPort = hw::kPortC;
-constexpr unsigned kSdLedPin = 5;
+constexpr unsigned kSdLedPin = 2;
 
 // WS2812B データ (TIM1_CH1)
 constexpr hw::Port kLedDataPort = hw::kPortA;
