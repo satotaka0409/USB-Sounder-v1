@@ -1,3 +1,4 @@
 .mcp-backups/
 .history
 ERC.rpt
+*.lck
