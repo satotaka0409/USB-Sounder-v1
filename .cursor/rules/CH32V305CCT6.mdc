@@ -234,6 +234,14 @@ I2C2 (PB10/PB11、0x3C)。コマンドと初期化は [SSD1306.mdc](./SSD1306.md
 
 接続、SPI アクセス、抜き差し検出は [SD-CARD.mdc](./SD-CARD.mdc)。ピンは上の確定ピン表 (PA4=CS、PA5=SCK、PA6=MISO、PA7=MOSI)。
 
+### 電源監視
+
+- 電源がOFFになったときに、いち早く電圧低下を検出して、出力側にポップノイズを出さないようにする
+- 電源OFF
+  - CH32V305に監視ICから割り込み入力
+  - デジタルボリュームを30usかけてミュートにする
+  - アナログ側LDOのEnableをDisableにする(Low ActiveなのでHighにする)
+
 ### 内蔵ADC(計測器モードの入力CH)
 
 測定器モードの入力は 1ch のみ。TAC5212 の ADC は音質のため使わず、MCU 内蔵 ADC を使う (USB-Sounder.mdc 参照)。
