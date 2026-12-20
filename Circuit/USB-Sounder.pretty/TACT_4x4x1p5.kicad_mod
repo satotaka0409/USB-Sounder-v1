@@ -1,0 +1,262 @@
+(footprint "TACT_4x4x1p5"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Kit 4x4x1.5 4-pin SMD tact. Land from Amtek 64SWT-BB4B217: pads 1.30x0.60, centers x +/-2.65 y +/-1.85. Body 5.2. Generic kit, measure before layout.")
+	(tags "tact switch 4x4x1.5 SMD 4pin")
+	(property "Reference" "REF**"
+		(at 0.000 -4.000 0)
+		(layer "F.SilkS")
+		(uuid "aca24000-51ac-435a-8f53-7b7961e2af10")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TACT_4x4x1p5"
+		(at 0.000 4.000 0)
+		(layer "F.Fab")
+		(uuid "aacd4067-b8b3-434a-92b5-2038fed21811")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0.000 0.000 0)
+		(hide yes)
+		(layer "F.Fab")
+		(uuid "f19ca1b8-d514-4879-9dab-45f75b812010")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Kit 4x4x1.5 4-pin SMD tact. Land from Amtek 64SWT-BB4B217: pads 1.30x0.60, centers x +/-2.65 y +/-1.85. Body 5.2. Generic kit, measure before layout."
+		(at 0.000 0.000 0)
+		(hide yes)
+		(layer "F.Fab")
+		(uuid "b49ad3e1-6b8c-42dc-a88b-8f116fba1ebf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.600 -2.600)
+		(end 2.600 -2.600)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0a3df392-1cd3-460e-83b4-7601d94d50a6")
+	)
+	(fp_line
+		(start 2.600 -2.600)
+		(end 2.600 2.600)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0113a21a-772f-4f66-befc-eb5438504d75")
+	)
+	(fp_line
+		(start 2.600 2.600)
+		(end -2.600 2.600)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c8a4bf1e-e487-4a79-8392-c02f07367755")
+	)
+	(fp_line
+		(start -2.600 2.600)
+		(end -2.600 -2.600)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "04e2b05f-051b-43f9-b4a9-2c020fa561ab")
+	)
+	(fp_line
+		(start -3.550 -2.850)
+		(end 3.550 -2.850)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "04097746-3810-437b-8fdc-8aa38385bf98")
+	)
+	(fp_line
+		(start 3.550 -2.850)
+		(end 3.550 2.850)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6dee13cf-4074-47ae-a848-31703264d1bb")
+	)
+	(fp_line
+		(start 3.550 2.850)
+		(end -3.550 2.850)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "cb049b42-6649-491a-9584-ac048d18fac5")
+	)
+	(fp_line
+		(start -3.550 2.850)
+		(end -3.550 -2.850)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "03fe14f2-17a7-4027-b6c2-ca9667008528")
+	)
+	(fp_line
+		(start -3.450 -2.750)
+		(end -2.700 -2.750)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1f188547-e1e5-439e-8c8e-9f4927882620")
+	)
+	(fp_line
+		(start -3.450 -2.750)
+		(end -3.450 -2.000)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f32d0ce-9df1-47b0-8370-f6bea6851d7e")
+	)
+	(fp_line
+		(start 3.450 -2.750)
+		(end 2.700 -2.750)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "73d0dd79-2eda-45d4-9d72-e37687e3c2e3")
+	)
+	(fp_line
+		(start 3.450 -2.750)
+		(end 3.450 -2.000)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f929e7ac-fcc3-4548-bdec-fb36ecfce60b")
+	)
+	(fp_line
+		(start -3.450 2.750)
+		(end -2.700 2.750)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6f6b4c31-576a-42bf-b443-abf4b3132c66")
+	)
+	(fp_line
+		(start -3.450 2.750)
+		(end -3.450 2.000)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "da72db20-3de1-4600-8532-f24e61157934")
+	)
+	(fp_line
+		(start 3.450 2.750)
+		(end 2.700 2.750)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6da905c0-8948-46a0-9922-19871982f416")
+	)
+	(fp_line
+		(start 3.450 2.750)
+		(end 3.450 2.000)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "352c35a3-17e3-4395-8923-f85279f11c64")
+	)
+	(fp_line
+		(start -3.750 -2.750)
+		(end -3.750 -2.050)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3185af89-4df1-430c-81c3-c6ddc5cbce89")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "039a5751-1f24-4064-a3b2-dc9c5286ac82")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.650 -1.850)
+		(size 1.300 0.600)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "82956755-b583-4d1c-9e14-938f8467600d")
+	)
+	(pad "1" smd rect
+		(at 2.650 -1.850)
+		(size 1.300 0.600)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "d659f747-3b2e-4307-a43e-f43860e1073f")
+	)
+	(pad "2" smd rect
+		(at -2.650 1.850)
+		(size 1.300 0.600)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "ca014132-e0f2-4804-862e-d9bb9e505df3")
+	)
+	(pad "2" smd rect
+		(at 2.650 1.850)
+		(size 1.300 0.600)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "cfb1b64a-4a84-4460-95a0-fc1bbe12f853")
+	)
+	(embedded_fonts no)
+)

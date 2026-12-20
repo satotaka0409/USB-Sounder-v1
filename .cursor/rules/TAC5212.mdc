@@ -4,7 +4,7 @@ alwaysApply: true
 
 # TI TAC5212 の接続ピンとモード設定について
 
-MCU 側のピン割り当ての正は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の確定ピン表。製品仕様は [USB-Sounder.mdc](./USB-Sounder.mdc)。
+TAC5212 はアナログ基板の U5。回路の正は `Circuit/USB-Sounder-v1_analog.kicad_sch`。MCU 側のピンは [CH32V305CCT6.mdc](./CH32V305CCT6.mdc)。基板間コネクタのピン割り当ては一致していないので、MCU ピンと TAC5212 ピンがケーブル越しに結ばれるとは書かない (要確認)。製品仕様は [USB-Sounder.mdc](./USB-Sounder.mdc)。
 
 性能の公称値は、差動入力の ADC ダイナミックレンジ 119 dB、差動ライン出力の DAC 120 dB (A 特性、標準値)。型番は `TAC5212IRGER` (VQFN-24)。
 
@@ -12,19 +12,20 @@ MCU 側のピン割り当ての正は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の
 
 | 信号 | 接続先 | 備考 |
 |------|--------|------|
-| FSYNC | MCU PB12 (I2S2_WS) | R37 22Ω 経由。I2S/TDM フレーム同期 (LRCK) |
-| BCLK | MCU PB13 (I2S2_CK) | R41 22Ω 経由。I2S ビットクロック |
-| DOUT | MCU PB15 (I2S2_SD) | R38 22Ω 経由。ADC データ。回路図は送信ピン PB15 に繋いでいる |
-| DIN | MCU PB14 (I2S2ext_SD) | R42 22Ω 経由。DAC データ。回路図は受信ピン PB14 に繋いでいる |
-| SCL / SDA | MCU PB8 / PB9 (I2C1、リマップ) | MCP4651 と共通。4.7kΩ で +D3.3V にプルアップ。I2C1 は TAC5212 の IOVDD (3.3V) と同電位にする |
-| GPI1 | Y1 (SiT8008) の OUT | CCLK 入力。R36 22Ω 経由。後述 |
-| GPIO1 | IOVDD (+D3.3V) | R39 10kΩ でプルアップ。MCU には出さない |
-| GPIO2 | IOVDD (+D3.3V) | R34 10kΩ でプルアップ。MCU には出さない |
-| GPO1 | MCU PB0 | R40 22Ω 経由。MCU 側は入力 |
-| ADDR | GND 直結 (推奨) | I2C アドレス 0x50 |
+| FSYNC | アナログ基板 J4 の 7 番 | R21 22Ω 経由。I2S/TDM フレーム同期 (LRCK)。注記は SPI_CS |
+| BCLK | アナログ基板 J4 の 2 番 | R25 22Ω 経由。I2S ビットクロック。注記は SPI_SCK |
+| DOUT | アナログ基板 J4 の 3 番 | R22 22Ω 経由。ADC データ。注記は SPI_MOSI-DOUT |
+| DIN | アナログ基板 J4 の 6 番 | R26 22Ω 経由。DAC データ。注記は SPI_MISO-DIN |
+| SCL / SDA | アナログ基板 J4 の 10 番 / 9 番 | MCP4651 と共通。R11 (SCL) と R13 (SDA) 各 4.7kΩ で +D3.3V にプルアップ。IOVDD と同電位 |
+| GPI1 | アナログ基板 Y1 (SiT8008) の OUT | CCLK 入力。R20 22Ω 経由。後述 |
+| GPIO1 | IOVDD (+D3.3V) | R23 10kΩ でプルアップ。MCU には出さない |
+| GPIO2 | IOVDD (+D3.3V) | R14 10kΩ でプルアップ。MCU には出さない |
+| GPO1 | アナログ基板 J4 の 11 番 | R24 22Ω 経由 |
+| ADDR | DGND 直結 | I2C アドレス 0x50 |
 
 - I2C アドレス (7bit): ADDR ピンで決まる。GND 直結=0x50 / 4.7kΩ pull-down=0x51 / 22kΩ pull-up (AVDD)=0x52 / 4.7kΩ pull-up (AVDD)=0x53。MCP4651 (0x28) とは衝突しない。
-- 電源: AVDD 3.3V、IOVDD 3.3V (MCU と同一)。
+- 電源: AVDD は +A3.3V、IOVDD は +D3.3V。チップの GND パッドは DGND。
+- 入力はシングルエンド。IN1P / IN2P に信号を入れ、IN1M / IN2M は 4.7µF で DGND。経路は [USB-Sounder.mdc](./USB-Sounder.mdc) の「アナログ基板」。
 - 制御インタフェースは I2C (I2C1, 400kHz)。SPI の SDA_PICO/SCL_SCLK/GPO1_POCI/GPI1_CSZ のうち I2C は自動判別される。
 - I2C はスリープ復帰後 2ms 待ってからアクセスし、係数/チャンネル設定は 10ms 待つ (データシート 7.4.2)。
 
@@ -32,7 +33,7 @@ MCU 側のピン割り当ての正は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の
 
 - シングル入力・差動出力 (入力: シングルエンド、出力: OUT1 差動)。基本は 192kHz/24bit。
 - シリアルオーディオ: PASI_FORMAT (P0_R26 bit7:6) = 01b (I2S)、PASI_WLEN (bit5:4) = 10b (24bit) または 11b (32bit、既定)。24bit データを 32bit スロットに格納し、BCLK/FSYNC 比は 64 (192kHz 時 BCLK = 12.288MHz)。
-- TAC5212 が I2S コントローラ (マスタ)、MCU がスレーブ。MCU 側は PB12/PB13 を入力で使う。
+- TAC5212 が I2S コントローラ (マスタ)、MCU がスレーブ。MCU 側は PB12/PB13 を入力で使う想定。基板間の対応は未確定 (要確認)。
 - 測定器モードでは DAC 出力だけ使い、ADC は使わない (MCU 内蔵 ADC を使う)。
 - 起動シーケンス (データシート 7.4):
   1. 電源投入 → SW_RESET (P0_R1 bit0=1) → SLEEP_ENZ=1 (P0_R2 bit0)、SLEEP_EXIT_VREF_EN (bit3) を必要に応じて設定。
@@ -53,22 +54,22 @@ MCU 側のピン割り当ての正は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の
 
 ### 発振器 SiT8008B
 
-MEMS、LVCMOS。データシート: [SiT8008B-datasheet.pdf](./UsedChips/SiT8008B-datasheet.pdf)。回路図の Y1。
+MEMS、LVCMOS。データシート: [SiT8008B-datasheet.pdf](./UsedChips/SiT8008B-datasheet.pdf)。アナログ基板の Y1。SoC 基板の Y1 は MCU 用 8.000MHz 水晶で、これとは別。
 
 - 型番の読み: `B`=リビジョン、`I`=−40〜85°C、1つ目の `2`=パッケージ 3.2x2.5mm、2つ目の `2`=±25ppm、`33`=3.3V ±10% (2.97〜3.63V)、`E`=ピン 1 は Output Enable、末尾なし=バルク (リールは `D`/`E` を付ける)。
-- ピン: 1=OE、2=GND、3=OUT、4=VDD (+D3.3V)。回路図は OE を R44 10kΩ で +D3.3V にプルアップする (OE を L にすると出力は Hi-Z)。VDD-GND 間は C35 0.1µF。
+- ピン: 1=OE、2=GND (DGND)、3=OUT、4=VDD (+D3.3V)。OE は R27 10kΩ で +D3.3V にプルアップする (OE を L にすると出力は Hi-Z)。+D3.3V には C30 / C33 などのバイパスがある。
 - 出力条件 (3.3V): VOH ≥ 0.9×Vdd (2.97V)、VOL ≤ 0.1×Vdd (0.33V)、立ち上がり/立ち下がり 1ns 標準・2ns 最大 (20-80%)、デューティ 45〜55%、負荷 15pF。TAC5212 の CCLK 入力条件を満たす。
 - ジッター: 位相ジッター (12kHz〜20MHz) は 1.3ps 標準・2ps 最大 (75MHz 時の規格値。24.576MHz での値は未記載)。実機で ADC の SNR を確認する。
 - 起動時間は最大 5ms。発振が安定してから TAC5212 を有効にする。
-- 出力は R36 22Ω を直列に入れて GPI1 へ接続する。
+- 出力は R20 22Ω を直列に入れて GPI1 へ接続する。
 
 ## GPIOの使用方法
 
-回路図 U9 の接続。
+アナログ基板 U5 の接続。
 
 - GPI1: CCLK 入力 (24.576MHz)。`CCLK_SEL` (INTF_CFG0 bit6:5) = 11b (3 = GPI1)。`GPI1_CFG` (P0_R13 bit1) = 1 にして入力機能を有効にする。
-- GPIO1 / GPIO2: R39 / R34（各 10kΩ）で +D3.3V（IOVDD と同じネット）にプルアップし、Hi-Z のとき High に保つ。MCU には出さない。
-- GPO1: R40 22Ω を経由して MCU の PB0 へ出す。機能は `GPO1_CFG` (P0_R12 bit7:4) で選ぶ。外付けプルアップは無いので、GPO1 が Hi-Z の間は PB0 を内蔵プルアップ入力にする。
+- GPIO1 / GPIO2: R23 / R14（各 10kΩ）で +D3.3V（IOVDD と同じネット）にプルアップし、Hi-Z のとき High に保つ。MCU には出さない。
+- GPO1: R24 22Ω を経由して J4 の 11 番へ出す。機能は `GPO1_CFG` (P0_R12 bit7:4) で選ぶ。外付けプルアップは無い。MCU の PB0 まで届くかは基板間コネクタ次第 (要確認)。届く場合、GPO1 が Hi-Z の間は PB0 を内蔵プルアップ入力にする。
 
 ### 割り込み (IRQ)
 
@@ -80,7 +81,7 @@ MCU に届く汎用ピンは GPO1 (PB0) だけなので、割り込みを出す�
   - 出力故障 (`OUT_CHx_LTCH`): OUTxP/OUTxM 短絡、仮想グラウンド異常、AREG 短絡。
   - ADC 過大入力 (マスクを外した場合)。
   - ヘッドセット検出・VAD は使わない。
-- 極性は `INT_POL` (P0_R66 bit7)、単発/パルス列は `INT_EVENT` (bit6:5)、オープンドレイン出力も可。`INT_LTCH0` を読むとラッチがクリアされる。オープンドレインにするときは外付けプルアップが要る。GPO1 から PB0 の配線には 22Ω しか無い。
+- 極性は `INT_POL` (P0_R66 bit7)、単発/パルス列は `INT_EVENT` (bit6:5)、オープンドレイン出力も可。`INT_LTCH0` を読むとラッチがクリアされる。オープンドレインにするときは外付けプルアップが要る。GPO1 から J4 までの配線には R24 22Ω しか無い。
 - クロック異常時は録音/再生の全チャンネルを停止し、解消後に音量をランプで復帰する。停止中の I2S データは無効。
 - 代わりに、必要ならメインループで `INT_LTCH0` と `DEV_STS0/1` (P0_R121/122) をポーリングして故障を確認する。ISR 内で I2C を読まない (I2S/USB の割り込みを遅らせるため)。
 - DAC/ADC 同時使用でも要因は変わらない。ASI クロック異常は両方に影響し、出力故障は DAC 側 (`DAC_PD_ON_FLT_CFG` により DAC だけ停止)、過大入力は ADC 側に影響する。

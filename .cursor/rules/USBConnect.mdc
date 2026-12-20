@@ -52,7 +52,7 @@ alwaysApply: true
 
 ### 入力 (オシロスコープ)
 
-- 入力は内蔵 ADC の 1ch のみ (PA3、12bit、0〜3.3V、アッテネータ/バイアス回路は CH32V305CCT6.mdc の内蔵ADC節を参照)
+- 入力は内蔵 ADC の 1ch のみ (PA3、12bit、0〜3.3V)。アッテネータとバイアスはアナログ基板。回路は [USB-Sounder.mdc](./USB-Sounder.mdc) の「アナログ基板」、ADC の仕様は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の内蔵ADC節
 - サンプリング周波数: 最大 1MS/s (ADC 仕様)。PC アプリで 1k〜1MS/s の範囲から選ぶ。TIM トリガ + DMA 取り込み
 - データ形式: 16bit (上位詰め 12bit) のリトルエンディアン。1MS/s で約 2MB/s (16Mbps) で、Bulk IN の HS 帯域に十分収まる
 - 取り込みデータはパケット (例: 512B 単位) にタイムスタンプ/シーケンス番号を付けて Bulk IN で送る。バッファがオーバーランした場合はフラグで通知する

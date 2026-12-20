@@ -10,18 +10,20 @@ Flash 上のメモリマップとデータ構造 (FONT / GAME / FIRM) は [外�
 
 ## 接続
 
-CH32V305CCT6 が SPI マスタ、W25Q16JV がスレーブ。SPI1 のデフォルト配置 (リマップなし) を使い、ハードウェア NSS は使わない。SCK / MISO / MOSI は SD カードと共有する。ピン番号の正は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の確定ピン表。
+実装は SoC 基板 U2。CH32V305CCT6 が SPI マスタ、W25Q16JV がスレーブ。SPI1 のデフォルト配置 (リマップなし) を使い、ハードウェア NSS は使わない。SCK / MISO / MOSI は SD カードと共有する想定。ピンは [CH32V305CCT6.mdc](./CH32V305CCT6.mdc)。
 
 | W25Q16JV | 信号 | CH32V305 | 番号 | 接続 |
 |---|---|---|---|---|
-| 1 | /CS | PB2 (GPIO) | 22 | FLASH_CS。10kΩ で +3.3V にプルアップ。BOOT1 兼用だが BOOT0 は内部 GND のため起動には影響しない |
-| 2 | DO (IO1) | PA6 (SPI1_MISO) | 16 | SD の DAT0 と共有。10kΩ で +3.3V にプルアップ |
-| 3 | /WP (IO2) | 未接続 | | 10kΩ で VCC にプルアップし High 固定。標準 SPI のみ使うため Quad は使わない |
-| 4 | GND | AGND | | |
-| 5 | DI (IO0) | PA7 (SPI1_MOSI) | 17 | SD の CMD と共有。10kΩ で +3.3V にプルアップ |
-| 6 | CLK | PA5 (SPI1_SCK) | 15 | SD の CLK と共有 |
-| 7 | /HOLD (IO3) | 未接続 | | 10kΩ で VCC にプルアップし High 固定 |
-| 8 | VCC | +3.3V | | MCU の VDD と同じデジタル 3.3V。VCC に 0.1µF のバイパスコンデンサ |
+| 1 | /CS | PB2 (GPIO) | 22 | FLASH_CS。R15 10kΩ で +D3.3V にプルアップ。BOOT1 兼用だが BOOT0 は内部 GND のため起動には影響しない |
+| 2 | DO (IO1) | PA6 (SPI1_MISO) | 16 | SD の DAT0 と共有。R8 10kΩ で +D3.3V にプルアップ |
+| 3 | /WP (IO2) | 未接続 | | R13 10kΩ で +D3.3V にプルアップし High 固定。標準 SPI のみ使うため Quad は使わない |
+| 4 | GND | DGND | | |
+| 5 | DI (IO0) | PA7 (SPI1_MOSI) | 17 | 現行回路図では CLK、SD の CMD と CLK、PA5 と同一ネット。R10 10kΩ |
+| 6 | CLK | PA5 (SPI1_SCK) | 15 | 現行回路図では DI と同一ネット (要確認) |
+| 7 | /HOLD (IO3) | 未接続 | | R14 10kΩ で +D3.3V にプルアップし High 固定 |
+| 8 | VCC | +D3.3V | | MCU の VDD と同じデジタル 3.3V |
+
+- 現行回路図では DI と CLK が短絡している。この配線では Flash を読めない (要確認)。以下の命令とタイミングは、DI と CLK が分かれたあとの想定。
 
 - SPI は Mode 0 (CPOL=0, CPHA=0)、MSB first、8bit。MCU は NSS をソフトウェア管理する。
 - CS (PB2) のプルアップは、MCU 起動前 (GPIO がフローティング入力の間) に Flash が選択されないようにする。データシートも、電源投入時は /CS を VCC に追従させるよう求めている。

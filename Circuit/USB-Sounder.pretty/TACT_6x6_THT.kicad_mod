@@ -1,0 +1,270 @@
+(footprint "TACT_6x6_THT"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Kit 6x6 through-hole tact, all heights. Common generic land 6.5x4.5, hole 1.0, pad 1.8. SAMZO J1L drawing uses 6.3x4.5. Measure the kit part before layout. Top pair is symbol pin 1, bottom pair is symbol pin 2.")
+	(tags "tact switch 6x6 THT")
+	(property "Reference" "REF**"
+		(at 0.000 -4.550 0)
+		(layer "F.SilkS")
+		(uuid "9d73162d-0ad3-4604-a280-759b5e1847d7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TACT_6x6_THT"
+		(at 0.000 4.550 0)
+		(layer "F.Fab")
+		(uuid "dd8ea31c-1b24-45ba-bb66-63bbee0a83ee")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0.000 0.000 0)
+		(hide yes)
+		(layer "F.Fab")
+		(uuid "5d341f5d-a1ed-476e-b7fc-97b0d96412a3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Kit 6x6 through-hole tact, all heights. Common generic land 6.5x4.5, hole 1.0, pad 1.8. SAMZO J1L drawing uses 6.3x4.5. Measure the kit part before layout. Top pair is symbol pin 1, bottom pair is symbol pin 2."
+		(at 0.000 0.000 0)
+		(hide yes)
+		(layer "F.Fab")
+		(uuid "eceb3ec6-42d7-493b-abc6-3b692432f156")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -3.000 -3.000)
+		(end 3.000 -3.000)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e2c81893-85de-4267-8cc9-02e3c99b5589")
+	)
+	(fp_line
+		(start 3.000 -3.000)
+		(end 3.000 3.000)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b66c834d-3923-49c7-9b05-cf7dd0033ff0")
+	)
+	(fp_line
+		(start 3.000 3.000)
+		(end -3.000 3.000)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e2892c74-b7ae-44b9-b44c-1ff15f9491ee")
+	)
+	(fp_line
+		(start -3.000 3.000)
+		(end -3.000 -3.000)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3ac565f2-7b74-4dd5-bb2d-1ad21c37b0b0")
+	)
+	(fp_line
+		(start -4.000 -3.400)
+		(end 4.000 -3.400)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "393d612e-cd5b-4eaa-bdb7-53f08af4ea0c")
+	)
+	(fp_line
+		(start 4.000 -3.400)
+		(end 4.000 3.400)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7e131458-ebb2-4946-88c6-89ce16a93c8c")
+	)
+	(fp_line
+		(start 4.000 3.400)
+		(end -4.000 3.400)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a9af39e3-4fe1-44a8-b9ea-e7fd08c6a39c")
+	)
+	(fp_line
+		(start -4.000 3.400)
+		(end -4.000 -3.400)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "49283498-9456-4cf6-94b2-1fa15cbbe112")
+	)
+	(fp_line
+		(start -3.900 -3.300)
+		(end -3.150 -3.300)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2542c9ad-7acb-4d64-9b15-140e0e2261c2")
+	)
+	(fp_line
+		(start -3.900 -3.300)
+		(end -3.900 -2.550)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "36a3eead-b688-4084-8233-9277eea23896")
+	)
+	(fp_line
+		(start 3.900 -3.300)
+		(end 3.150 -3.300)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0628fbef-97c5-4750-9f5d-fac5df266ce8")
+	)
+	(fp_line
+		(start 3.900 -3.300)
+		(end 3.900 -2.550)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "76c5938b-9559-4064-ad20-f6dbdde012fd")
+	)
+	(fp_line
+		(start -3.900 3.300)
+		(end -3.150 3.300)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b3407a44-f6f1-4290-90da-8a47a682878d")
+	)
+	(fp_line
+		(start -3.900 3.300)
+		(end -3.900 2.550)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "76ee6611-b9ab-4921-a8f9-d7d05c50adef")
+	)
+	(fp_line
+		(start 3.900 3.300)
+		(end 3.150 3.300)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8edd35bf-32f9-457d-af20-8875e6b3bf1c")
+	)
+	(fp_line
+		(start 3.900 3.300)
+		(end 3.900 2.550)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3bb966fe-6180-4d90-b53e-1ea4694dcbf2")
+	)
+	(fp_line
+		(start -4.200 -3.300)
+		(end -4.200 -2.600)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d512c417-9674-410a-80b2-91f31bcd9071")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "864e8f0a-a0a1-4a8f-835f-41269883afbc")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -3.250 -2.250)
+		(size 1.800 1.800)
+		(drill 1.000)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "91c02d99-bf35-4fb4-abb2-7c1631f268ea")
+	)
+	(pad "1" thru_hole circle
+		(at 3.250 -2.250)
+		(size 1.800 1.800)
+		(drill 1.000)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "23337e2e-afe6-4937-8699-d0497428c8ba")
+	)
+	(pad "2" thru_hole circle
+		(at -3.250 2.250)
+		(size 1.800 1.800)
+		(drill 1.000)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "762eef98-4669-4b43-878c-adb363cef908")
+	)
+	(pad "2" thru_hole circle
+		(at 3.250 2.250)
+		(size 1.800 1.800)
+		(drill 1.000)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "86f84bc4-f1c2-422d-8352-655908ed4290")
+	)
+	(embedded_fonts no)
+)

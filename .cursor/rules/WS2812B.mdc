@@ -4,13 +4,13 @@ alwaysApply: true
 
 # WS2812B (動作モード表示 LED)
 
-1Wire 方式のインテリジェント RGB LED。動作モードの表示に使う。ピンは [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の確定ピン表 (PA8) が正。
+1Wire 方式のインテリジェント RGB LED。動作モードの表示に使う。実装は SoC 基板 D5。ピンは [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の PA8。
 
 ## 回路
 
-- 電源: +12V → R35 820Ω → VDD。VDD と AGND の間にツェナー D9 (BZX384C4V3、SOD-323)。VDD のバイパスコンデンサは無い。
+- 電源: +12V → R19 820Ω → VDD。VDD と DGND の間にツェナー D4 (BZX384C4V3、SOD-323)。VDD のバイパスコンデンサは無い。
 - ツェナーで VDD は約 4.3V。データ入力の VIH (0.7×VDD ≒ 3.0V) を MCU の 3.3V 出力で駆動する。
-- データ線: PA8 (TIM1_CH1) から R32 330Ω を直列に入れて DIN に接続する。DIN のプルダウンは無い。DOUT は未接続 (LED は 1 個)。
+- データ線: PA8 (TIM1_CH1) から R29 47kΩ と R18 330Ω を直列に入れて DIN に接続する。DIN のプルダウンは無い。DOUT は未接続 (LED は 1 個)。R29 があるので、DIN の High は MCU 直結より鈍る (要確認)。
 
 ## 信号 (ファームウェア)
 

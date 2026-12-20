@@ -4,7 +4,9 @@ alwaysApply: true
 
 # SSD1306 (128x64 OLED コントローラ) の使い方
 
-データシート: [SSD1306.pdf](./UsedChips/SSD1306.pdf) (Solomon Systech Rev 1.1)。参考: [JR3TGS の OLED 実験](https://jr3tgs-homebrew.net/contents/oled_test/oled_test.html) (PIC での制御例)。接続・フォント・表示方針は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の「ideaspark OLED表示装置」と [USB-Sounder.mdc](./USB-Sounder.mdc) を参照。ドライバは `Firmware/src/chips/ssd1306.cpp`。
+データシート: [SSD1306.pdf](./UsedChips/SSD1306.pdf) (Solomon Systech Rev 1.1)。参考: [JR3TGS の OLED 実験](https://jr3tgs-homebrew.net/contents/oled_test/oled_test.html) (PIC での制御例)。接続・フォント・表示方針は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の「ideaspark OLED」と [USB-Sounder.mdc](./USB-Sounder.mdc) を参照。ドライバは `Firmware/src/chips/ssd1306.cpp`。
+
+基板の受けは SoC 基板 J6 (FH-1x4SG/RH)。1=+D3.3V、2=GND (DGND)、3=SCL (PB10)、4=SDA (PB11)。SCL は R31、SDA は R32 の各 4.7kΩ で +D3.3V にプルアップする。回路図の DS1 (10534YB) は置いてあるが、4 ピンとも未接続。
 
 ## 概要
 

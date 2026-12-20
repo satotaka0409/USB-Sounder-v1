@@ -4,7 +4,7 @@
 
 namespace io::pins {
 
-// ±9V LDO の EN (PWR_EN)。R8 100Ω → LT3045、R5 100Ω → LT3094。R63 47kΩ で AGND へプルダウン。
+// ±9V LDO の EN (PWR_EN)。R8 100Ω → LT3045、R5 100Ω → LT3094。R63 47kΩ で DGND へプルダウン。
 constexpr hw::Port kPwrEnPort = hw::kPortB;
 constexpr unsigned kPwrEnPin = 5;
 

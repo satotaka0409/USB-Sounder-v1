@@ -1,0 +1,262 @@
+(footprint "TACT_3x4x2p5_J"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Kit 3x4x2.5 J-lead SMD tact. Land from Hanghong 3X4X2.5H drawing: pads 1.00x1.175, centers x +/-2.425 y +/-1.3375. Body 4.75x3.5. Generic kit, measure before layout.")
+	(tags "tact switch 3x4x2.5 J-lead SMD")
+	(property "Reference" "REF**"
+		(at 0.000 -3.325 0)
+		(layer "F.SilkS")
+		(uuid "415ef3fc-b72f-40d4-b9ce-5b01cf48419e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TACT_3x4x2p5_J"
+		(at 0.000 3.325 0)
+		(layer "F.Fab")
+		(uuid "3651e0c7-034f-4da6-9251-1627d54eee60")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0.000 0.000 0)
+		(hide yes)
+		(layer "F.Fab")
+		(uuid "01a79a2c-697f-466d-bffd-36aaf7cba8db")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Kit 3x4x2.5 J-lead SMD tact. Land from Hanghong 3X4X2.5H drawing: pads 1.00x1.175, centers x +/-2.425 y +/-1.3375. Body 4.75x3.5. Generic kit, measure before layout."
+		(at 0.000 0.000 0)
+		(hide yes)
+		(layer "F.Fab")
+		(uuid "e8227f51-bd1d-49fe-a71d-f38af5d78b74")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.375 -1.750)
+		(end 2.375 -1.750)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "13e8a02d-08db-4759-bab9-4f2f3d8c6c42")
+	)
+	(fp_line
+		(start 2.375 -1.750)
+		(end 2.375 1.750)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6a5cfe95-9d54-42ed-86ed-e57fcfaee729")
+	)
+	(fp_line
+		(start 2.375 1.750)
+		(end -2.375 1.750)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "98f84907-fd70-447f-a2cf-b868d4a630d7")
+	)
+	(fp_line
+		(start -2.375 1.750)
+		(end -2.375 -1.750)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8a36a0fd-9107-4a8a-b4df-da2087d02171")
+	)
+	(fp_line
+		(start -3.175 -2.175)
+		(end 3.175 -2.175)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6aee45ce-9dae-44d2-8562-fc5eb231e92f")
+	)
+	(fp_line
+		(start 3.175 -2.175)
+		(end 3.175 2.175)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2d574301-49dc-49a5-8f10-6dec22a4dfc9")
+	)
+	(fp_line
+		(start 3.175 2.175)
+		(end -3.175 2.175)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "04e28673-4a47-4e4b-b7bd-8c3e22e045a4")
+	)
+	(fp_line
+		(start -3.175 2.175)
+		(end -3.175 -2.175)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ec2946b9-47c1-4e28-a15b-fcf7dcbf6230")
+	)
+	(fp_line
+		(start -3.075 -2.075)
+		(end -2.325 -2.075)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d99d82a6-2249-4766-8b11-5aac8bae5fd6")
+	)
+	(fp_line
+		(start -3.075 -2.075)
+		(end -3.075 -1.325)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c0988939-068a-49c2-beb0-b4c659365b9d")
+	)
+	(fp_line
+		(start 3.075 -2.075)
+		(end 2.325 -2.075)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "26cfb5ce-3edf-4a9e-ba3a-2d3e2814d17a")
+	)
+	(fp_line
+		(start 3.075 -2.075)
+		(end 3.075 -1.325)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f3195e8e-4c8e-4d4a-8fe8-3a59b81a70cd")
+	)
+	(fp_line
+		(start -3.075 2.075)
+		(end -2.325 2.075)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9d6a30f2-b4f0-4a53-b9f8-45840ca97eb9")
+	)
+	(fp_line
+		(start -3.075 2.075)
+		(end -3.075 1.325)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7267eadb-7b0b-4b38-ab79-ef03c8765b03")
+	)
+	(fp_line
+		(start 3.075 2.075)
+		(end 2.325 2.075)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6145ab8c-2759-4f0d-adf0-b485aff8b401")
+	)
+	(fp_line
+		(start 3.075 2.075)
+		(end 3.075 1.325)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "53968661-09d3-4521-88d2-a5ca97f76539")
+	)
+	(fp_line
+		(start -3.375 -2.075)
+		(end -3.375 -1.375)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9622666f-d838-427d-93f5-c665a3dcc055")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "122fd503-c710-4ae1-860c-82e5f857f075")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.425 -1.337)
+		(size 1.000 1.175)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "cbbc5f0e-f920-4398-941f-7fb86879c4b1")
+	)
+	(pad "1" smd rect
+		(at 2.425 -1.337)
+		(size 1.000 1.175)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "d4b03c68-00a7-4d69-867d-be7cfd6a1387")
+	)
+	(pad "2" smd rect
+		(at -2.425 1.337)
+		(size 1.000 1.175)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "e5901839-bd38-43a3-b889-a3dd6aeb3226")
+	)
+	(pad "2" smd rect
+		(at 2.425 1.337)
+		(size 1.000 1.175)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "23cd47dd-95c8-49a9-b45d-9efac776005e")
+	)
+	(embedded_fonts no)
+)
