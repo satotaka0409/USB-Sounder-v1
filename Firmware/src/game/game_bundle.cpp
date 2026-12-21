@@ -1,3 +1,4 @@
+// ゲームバンドルの検査・RAM への読み込み・実行。宣言は game_bundle.hpp。
 #include "game_bundle.hpp"
 
 #include <cstring>
@@ -9,7 +10,10 @@ namespace game {
 
 namespace {
 
-// -march に zifencei が無いので fence.i を命令語で直接発行する
+// -march に zifencei が無いので fence.i を命令語で直接発行する。ゲームのイメージを RAM へ書いたあと、
+// 命令フェッチに反映させるために呼ぶ。
+// 引数: なし
+// 戻り値: なし
 inline void sync_instruction_stream() { asm volatile(".word 0x0000100f" ::: "memory"); }
 
 }  // namespace
@@ -28,6 +32,7 @@ bool GameBundle::init() {
     chips::w25q16::read(kFlashBase + sizeof h, reinterpret_cast<std::uint8_t *>(entries_),
                         h.count * sizeof(GameEntry));
 
+    // 各件がロード番地・RAM の大きさ・バンドルの範囲に収まり、エントリがイメージ内の偶数オフセットかを確認する
     for (unsigned i = 0; i < h.count; ++i) {
         GameEntry &e = entries_[i];
         e.name[kNameBytes - 1] = '\0';

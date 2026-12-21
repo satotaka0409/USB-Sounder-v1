@@ -1,3 +1,4 @@
+// SD カードの SPI モード制御の実装 (公開関数の説明は sd_card.hpp)。SPI1 を Flash と共有するため CS を排他制御する。
 #include "sd_card.hpp"
 
 #include "../board.hpp"
@@ -8,19 +9,27 @@
 namespace chips::sd_card {
 namespace {
 
-// SPI1 は Flash と共有のため、Flash の CS を High にしてから SD を選択する
+// SD の CS を Low にして選択する。SPI1 は Flash と共有のため、Flash の CS を High にしてから SD を選択する。
+// アクセス表示 LED の点灯も要求する。
+// 引数: なし
+// 戻り値: なし
 void select() {
     io::hw::gpio_write(io::pins::kFlashCsPort, io::pins::kFlashCsPin, true);  // Flash は必ず非選択
     io::hw::gpio_write(io::pins::kSdCsPort, io::pins::kSdCsPin, false);
     io::sd_detect::pulse_led(io::sd_detect::kAccessLedMs);  // 消灯は TIM2 が行う
 }
 
+// SD の CS を High にして選択を解除し、追加クロックを 1 バイト送る。
+// 引数: なし
+// 戻り値: なし
 void deselect() {
     io::hw::gpio_write(io::pins::kSdCsPort, io::pins::kSdCsPin, true);
     io::spi1_transfer(0xFF);  // カードの出力を解放するための追加クロック
 }
 
-// コマンド送信。R1 を返す (応答なしは 0xFF)。CS は呼び出し側で制御する。
+// コマンドを送信して R1 を受け取る。CS は呼び出し側で制御する。
+// 引数: cmd = コマンド番号 (kCmdStartBits は内部で付ける)、arg = 32bit 引数、crc = CRC バイト (終端ビット込み)
+// 戻り値: R1 レスポンス。kR1NoResponse (0xFF) は kResponseRetry 回待っても応答が無かった
 std::uint8_t send_cmd(std::uint8_t cmd, std::uint32_t arg, std::uint8_t crc) {
     io::spi1_transfer(0xFF);
     const std::uint8_t frame[6] = {
@@ -34,7 +43,9 @@ std::uint8_t send_cmd(std::uint8_t cmd, std::uint32_t arg, std::uint8_t crc) {
     return r1;
 }
 
-// アプリケーションコマンド (ACMD)。CMD55 を前置して送る
+// アプリケーションコマンド (ACMD)。CMD55 を前置して送る。CS は呼び出し側で制御する。
+// 引数: cmd = ACMD 番号、arg = 32bit 引数
+// 戻り値: R1 レスポンス。CMD55 の応答がエラー (R1 > kR1Idle) ならその値をそのまま返す
 std::uint8_t send_acmd(std::uint8_t cmd, std::uint32_t arg) {
     const std::uint8_t r1 = send_cmd(kCmd55AppCmd, 0, kCrcDummy);
     if (r1 > kR1Idle) return r1;
@@ -42,6 +53,8 @@ std::uint8_t send_acmd(std::uint8_t cmd, std::uint32_t arg) {
 }
 
 // 4 バイトをビッグエンディアンで読む (R7 / OCR 用)
+// 引数: なし
+// 戻り値: 読み出した 32bit 値 (最初に受け取ったバイトが最上位)
 std::uint32_t read_u32_be() {
     std::uint32_t v = 0;
     for (int i = 0; i < 4; ++i) v = (v << 8) | io::spi1_transfer(0xFF);
@@ -51,11 +64,15 @@ std::uint32_t read_u32_be() {
 CardType g_type = CardType::kNone;  // init() で判定した種別
 
 // SDHC/SDXC はブロック番号、それ以外はバイトアドレスで指定する
+// 引数: lba = ブロック番号 (512 バイト単位)
+// 戻り値: コマンドに渡す引数 (SDHC/SDXC は lba、SDv1/v2 は lba * 512)
 std::uint32_t block_arg(std::uint32_t lba) {
     return g_type == CardType::kSdhc ? lba : lba * kBlockSize;
 }
 
 // データ開始トークン (0xFE) を待つ
+// 引数: なし
+// 戻り値: true = トークンを受信、false = エラートークン (0xFF 以外) を受信、または kBlockTimeoutPolls 回待ってもこない
 bool wait_token() {
     for (std::uint32_t i = 0; i < kBlockTimeoutPolls; ++i) {
         const std::uint8_t t = io::spi1_transfer(0xFF);
@@ -66,6 +83,8 @@ bool wait_token() {
 }
 
 // カードのビジー (DO=Low) が解除されるまで待つ
+// 引数: なし
+// 戻り値: true = ビジー解除 (0xFF を受信)、false = kBlockTimeoutPolls 回待っても解除されない
 bool wait_not_busy() {
     for (std::uint32_t i = 0; i < kBlockTimeoutPolls; ++i) {
         if (io::spi1_transfer(0xFF) == 0xFF) return true;
@@ -79,7 +98,8 @@ bool card_present() { return io::sd_detect::present(); }
 
 bool take_removed() { return io::sd_detect::take_removed(); }
 
-// SD_DET で未挿入なら SPI に触れず kNone。挿入なら SPI モードでカードを初期化し、種別 (SDv1 / SDv2 / SDHC) を判定する。失敗時は type が未検出のまま
+// SD_DET で未挿入なら SPI に触れず kNone。挿入なら SPI モードでカードを初期化し、種別 (SDv1 / SDv2 / SDHC) を判定する。
+// 失敗時は type が未検出のまま
 Result init() {
     Result res;
     g_type = CardType::kNone;
@@ -140,7 +160,7 @@ Result init() {
     return res;
 }
 
-// 1 セクタ読み出し (CMD17)
+// CMD17 で 1 セクタ読み出し。データの後ろの CRC 2 バイトは読み捨てる
 bool read_block(std::uint32_t lba, std::uint8_t *buf) {
     if (g_type == CardType::kNone || !card_present()) return false;
     select();
@@ -155,7 +175,8 @@ bool read_block(std::uint32_t lba, std::uint8_t *buf) {
     return ok;
 }
 
-// 1 セクタ書き込み (CMD24)
+// CMD24 で 1 セクタ書き込み。開始トークン → 512 バイト → ダミー CRC の順に送り、
+// データレスポンスが受理 (0x05) でビジー解除まで待つ
 bool write_block(std::uint32_t lba, const std::uint8_t *buf) {
     if (g_type == CardType::kNone || !card_present()) return false;
     select();

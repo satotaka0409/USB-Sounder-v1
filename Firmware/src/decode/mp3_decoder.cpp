@@ -1,3 +1,5 @@
+// MP3 デコーダの実装。minimp3 で 1 フレームずつデコードし、24bit 左詰めのステレオへ変換する。
+
 #include "mp3_decoder.hpp"
 
 #include <cstring>
@@ -12,8 +14,11 @@ namespace {
 
 constexpr std::size_t kBufSize = 4096;               // 入力バッファ。1 フレーム (最大約 1.7KB) が確実に収まる大きさ
 constexpr std::size_t kRefillBelow = kBufSize / 2;   // 残りがこれを下回ったら補充する
-void *g_scratch = nullptr;
+void *g_scratch = nullptr;  // minimp3 に渡すスクラッチ (Impl::scratch)。close() で nullptr に戻す
 
+// minimp3 の float PCM (-1.0〜1.0) を 24bit 左詰めの 32bit へ変換する。範囲外は飽和させる。
+// 引数: f = float のサンプル値 (フルスケール ±1.0)
+// 戻り値: 24bit 左詰めの符号付き 32bit (下位 8bit は 0)
 inline std::int32_t to_s24_left(float f) {
     f *= 8388608.0f;
     std::int32_t v;
@@ -25,20 +30,23 @@ inline std::int32_t to_s24_left(float f) {
 
 }  // namespace
 
-// minimp3 のデコード用スクラッチ (third_party/minimp3 のローカルパッチ)
+// minimp3 のデコード用スクラッチ (third_party/minimp3 のローカルパッチ)。
+// 引数: なし
+// 戻り値: 現在の Impl::scratch の先頭 (未オープンなら nullptr)
 extern "C" void *mp3dec_scratch_buffer(void) { return g_scratch; }
 
+// デコーダの作業データ。Arena 上に 1 つだけ確保する。
 struct Mp3Decoder::Impl {
     mp3dec_t dec;
     alignas(4) std::uint8_t scratch[MP3DEC_SCRATCH_BYTES];
-    std::uint8_t buf[kBufSize];
-    float pcm[MINIMP3_MAX_SAMPLES_PER_FRAME];
-    std::size_t buf_len;
-    std::size_t buf_pos;
+    std::uint8_t buf[kBufSize];  // 入力バッファ
+    float pcm[MINIMP3_MAX_SAMPLES_PER_FRAME];  // デコード済み 1 フレーム分 (チャンネルがインターリーブ)
+    std::size_t buf_len;  // buf の有効バイト数
+    std::size_t buf_pos;  // buf の未処理データの先頭
     int pcm_frames;  // デコード済みの 1 フレーム分 (チャンネルあたりのサンプル数)
-    int pcm_pos;
+    int pcm_pos;  // pcm の読み出し位置 (サンプル単位)
     int pcm_channels;
-    bool eof;
+    bool eof;  // 入力が終端に達した
 };
 
 bool Mp3Decoder::open(ByteSource &src) {
@@ -94,7 +102,7 @@ void Mp3Decoder::refill() {
     }
 }
 
-// 次の 1 フレームをデコードして pcm に置く。終端やデータ不良で見つからなければ false
+// 次の 1 フレームをデコードして pcm に置く。終端やデータ不良で見つからなければ false (宣言は hpp)
 bool Mp3Decoder::next_frame() {
     Impl &m = *impl_;
     for (;;) {

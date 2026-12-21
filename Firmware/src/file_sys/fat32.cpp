@@ -1,3 +1,6 @@
+// FAT32 + VFAT のファイルシステムの実装 (fat32.hpp)。
+// 仕様: Microsoft FAT32 File System Specification (BPB / FSInfo / ディレクトリエントリ / LFN) に従う。
+
 #include "fat32.hpp"
 
 #include <cstring>
@@ -5,41 +8,59 @@
 namespace file_sys {
 namespace {
 
-constexpr std::uint32_t kFatMask = 0x0FFFFFFF;
+constexpr std::uint32_t kFatMask = 0x0FFFFFFF;  // FAT エントリの有効 28 ビット
 constexpr std::uint32_t kEocMin = 0x0FFFFFF8;  // これ以上はクラスタチェーンの終端
-constexpr std::uint32_t kEoc = 0x0FFFFFFF;
+constexpr std::uint32_t kEoc = 0x0FFFFFFF;     // チェーン終端として書く値
 
+// ディレクトリエントリの属性 (オフセット 11) と、その他の定数
 constexpr std::uint8_t kAttrDir = 0x10;
 constexpr std::uint8_t kAttrVolume = 0x08;
-constexpr std::uint8_t kAttrLfn = 0x0F;
-constexpr std::uint8_t kLfnLast = 0x40;
-constexpr std::uint8_t kDeleted = 0xE5;
+constexpr std::uint8_t kAttrLfn = 0x0F;     // LFN エントリ (読み取り専用 + 隠し + システム + ボリューム)
+constexpr std::uint8_t kLfnLast = 0x40;     // LFN の順序番号 (オフセット 0) の「最終エントリ」ビット
+constexpr std::uint8_t kDeleted = 0xE5;     // 削除済みエントリの先頭バイト
 
 constexpr std::uint16_t kDefaultDate = 0x5821;  // 2024-01-01 (RTC が無いため固定)
 constexpr std::uint32_t kMinClusters = 65525;   // これ未満は FAT32 と認められない
 constexpr std::uint32_t kPartStart = 2048;      // パーティション先頭 (1MB アライメント)
 constexpr std::uint32_t kReserved = 32;         // 予約セクタ数
-constexpr unsigned kEntrySize = 32;
+constexpr unsigned kEntrySize = 32;  // ディレクトリエントリのバイト数
 constexpr unsigned kEntriesPerSector = kSectorSize / kEntrySize;
 
 // LFN エントリ内で 13 文字が置かれるバイト位置
 constexpr std::uint8_t kLfnOffsets[13] = {1, 3, 5, 7, 9, 14, 16, 18, 20, 22, 24, 28, 30};
 
+// リトルエンディアンの 16bit 値を読む。
+// 引数: p = 2 バイト以上の読み出し元
+// 戻り値: 読んだ値
 std::uint16_t get16(const std::uint8_t *p) { return static_cast<std::uint16_t>(p[0] | (p[1] << 8)); }
+
+// リトルエンディアンの 32bit 値を読む。
+// 引数: p = 4 バイト以上の読み出し元
+// 戻り値: 読んだ値
 std::uint32_t get32(const std::uint8_t *p) {
     return static_cast<std::uint32_t>(p[0]) | (static_cast<std::uint32_t>(p[1]) << 8) |
            (static_cast<std::uint32_t>(p[2]) << 16) | (static_cast<std::uint32_t>(p[3]) << 24);
 }
+
+// リトルエンディアンで 16bit 値を書く。
+// 引数: p = 2 バイト以上の書き込み先 (出力)、v = 書く値
+// 戻り値: なし
 void put16(std::uint8_t *p, std::uint16_t v) {
     p[0] = static_cast<std::uint8_t>(v);
     p[1] = static_cast<std::uint8_t>(v >> 8);
 }
+
+// リトルエンディアンで 32bit 値を書く。
+// 引数: p = 4 バイト以上の書き込み先 (出力)、v = 書く値
+// 戻り値: なし
 void put32(std::uint8_t *p, std::uint32_t v) {
     put16(p, static_cast<std::uint16_t>(v));
     put16(p + 2, static_cast<std::uint16_t>(v >> 16));
 }
 
-// UTF-8 → UTF-16。文字数を返す (不正 / 溢れは -1)
+// UTF-8 を UTF-16 に変換する。
+// 引数: s = NUL 終端の UTF-8 文字列、out = 変換結果 (出力。NUL は付けない)、max = out の最大文字数
+// 戻り値: 変換後の文字数 (不正な UTF-8 または max を超えるときは -1)
 int utf8_to_utf16(const char *s, char16_t *out, unsigned max) {
     unsigned n = 0;
     while (*s) {
@@ -81,7 +102,10 @@ int utf8_to_utf16(const char *s, char16_t *out, unsigned max) {
     return static_cast<int>(n);
 }
 
-// UTF-16 → UTF-8。out は NUL 終端 (入り切らない文字以降は切り捨て)
+// UTF-16 を UTF-8 に変換する (サロゲートペア対応)。
+// 引数: in = UTF-16 文字列、len = in の文字数、out = 変換結果 (出力。必ず NUL 終端)、
+//       max = out のバイト数 (NUL を含む。入り切らない文字以降は切り捨てる)
+// 戻り値: なし
 void utf16_to_utf8(const char16_t *in, unsigned len, char *out, unsigned max) {
     unsigned o = 0;
     for (unsigned i = 0; i < len; ++i) {
@@ -111,8 +135,14 @@ void utf16_to_utf8(const char16_t *in, unsigned len, char *out, unsigned max) {
     out[o] = '\0';
 }
 
+// ASCII の英小文字を大文字にする (名前比較用)。
+// 引数: c = UTF-16 の 1 文字
+// 戻り値: 大文字にした文字 (英小文字以外はそのまま)
 char16_t fold(char16_t c) { return (c >= u'a' && c <= u'z') ? static_cast<char16_t>(c - 32) : c; }
 
+// 2 つの UTF-16 名が等しいか、ASCII の大文字小文字を区別せずに比べる。
+// 引数: a = 1 つ目の名前、la = a の文字数、b = 2 つ目の名前、lb = b の文字数
+// 戻り値: true = 等しい
 bool name_eq(const char16_t *a, unsigned la, const char16_t *b, unsigned lb) {
     if (la != lb) return false;
     for (unsigned i = 0; i < la; ++i) {
@@ -121,14 +151,19 @@ bool name_eq(const char16_t *a, unsigned la, const char16_t *b, unsigned lb) {
     return true;
 }
 
-// 短縮名 (8.3) のチェックサム。LFN エントリと対応付けるために使う
+// 短縮名 (8.3) のチェックサム。LFN エントリと対応付けるために使う。
+// 引数: s11 = 短縮名 (空白詰め 11 バイト)
+// 戻り値: チェックサム (LFN エントリのオフセット 13 に入る値)
 std::uint8_t short_checksum(const std::uint8_t *s11) {
     std::uint8_t sum = 0;
     for (int i = 0; i < 11; ++i) sum = static_cast<std::uint8_t>(((sum & 1) << 7) + (sum >> 1) + s11[i]);
     return sum;
 }
 
-// 短縮名 11 バイトを "NAME.EXT" の UTF-16 に戻す。ntres は e[12] の小文字フラグ
+// 短縮名 11 バイトを "NAME.EXT" の UTF-16 に戻す。ntres は e[12] の小文字フラグ。
+// 引数: s11 = 短縮名 (空白詰め 11 バイト)、ntres = 小文字フラグ (0x08 = 本体、0x10 = 拡張子を小文字にする)、
+//       out = 結果 (出力。最大 12 文字。NUL は付けない)
+// 戻り値: out の文字数
 unsigned decode_short(const std::uint8_t *s11, std::uint8_t ntres, char16_t *out) {
     unsigned n = 0;
     for (int i = 0; i < 8 && s11[i] != ' '; ++i) {
@@ -148,18 +183,26 @@ unsigned decode_short(const std::uint8_t *s11, std::uint8_t ntres, char16_t *out
     return n;
 }
 
+// 8.3 の短縮名にそのまま使える文字か調べる (英大文字・数字・一部の記号)。
+// 引数: c = UTF-16 の 1 文字 (英小文字は呼び出し側で大文字にしておく)
+// 戻り値: true = 使える
 bool is_short_char(char16_t c) {
     if ((c >= u'A' && c <= u'Z') || (c >= u'0' && c <= u'9')) return true;
     return c < 0x80 && std::strchr("$%'-_@~`!(){}^#&", static_cast<char>(c)) != nullptr && c != 0;
 }
 
+// LFN の名前に使える文字か調べる (制御文字と " * / : < > ? \ | は不可)。
+// 引数: c = UTF-16 の 1 文字
+// 戻り値: true = 使える
 bool is_lfn_char_ok(char16_t c) {
     if (c < 0x20) return false;
     return !(c < 0x80 && std::strchr("\"*/:<>?\\|", static_cast<char>(c)) != nullptr);
 }
 
-// UTF-16 名から 8.3 の短縮名を作る。
-// lossy: 変換で情報が落ちた (末尾に ~N が必要) / need_lfn: LFN エントリが必要
+// UTF-16 名から 8.3 の短縮名を作る (本体 8 文字 + 拡張子 3 文字。使えない文字は '_'、英小文字は大文字)。
+// 引数: name = UTF-16 の名前、n = name の文字数、s11 = 短縮名 (出力。空白詰め 11 バイト)、
+//       lossy = 変換で情報が落ちた (末尾に ~N が必要) とき true (出力)、need_lfn = LFN エントリが必要なとき true (出力)
+// 戻り値: なし
 void make_short(const char16_t *name, unsigned n, std::uint8_t *s11, bool &lossy, bool &need_lfn) {
     std::memset(s11, ' ', 11);
     lossy = false;
@@ -210,7 +253,10 @@ void make_short(const char16_t *name, unsigned n, std::uint8_t *s11, bool &lossy
     need_lfn = lossy || has_lower;
 }
 
-// 32 バイトの短縮名エントリを組み立てる
+// 32 バイトの短縮名エントリを組み立てる (作成・更新・アクセス日付は kDefaultDate、時刻は 0)。
+// 引数: e = エントリの書き込み先 (出力、32 バイト)、s11 = 短縮名 (11 バイト)、attr = 属性バイト、
+//       cluster = 先頭クラスタ、size = ファイルサイズ (バイト)
+// 戻り値: なし
 void fill_short_entry(std::uint8_t *e, const std::uint8_t *s11, std::uint8_t attr, std::uint32_t cluster,
                       std::uint32_t size) {
     std::memset(e, 0, kEntrySize);
@@ -224,6 +270,10 @@ void fill_short_entry(std::uint8_t *e, const std::uint8_t *s11, std::uint8_t att
     put32(e + 28, size);
 }
 
+// ブートセクタが FAT32 の BPB として妥当か調べる (署名 0xAA55、512B セクタ、クラスタ当たりのセクタ数が 2 の冪、
+// FATSz16 = 0 かつ FATSz32 != 0、オフセット 82 が "FAT32")。
+// 引数: b = セクタの内容 (512 バイト)
+// 戻り値: true = FAT32 のブートセクタ
 bool is_fat32_boot_sector(const std::uint8_t *b) {
     if (get16(b + 510) != 0xAA55) return false;
     if (get16(b + 11) != kSectorSize) return false;
@@ -233,7 +283,9 @@ bool is_fat32_boot_sector(const std::uint8_t *b) {
     return std::memcmp(b + 82, "FAT32", 5) == 0;
 }
 
-// dev の [lba, lba+count) をゼロ埋めする (buf は 512 バイトの作業領域)
+// dev の [lba, lba+count) をゼロ埋めする。
+// 引数: dev = 書き込み先、buf = 512 バイトの作業領域 (出力。内容は 0 になる)、lba = 先頭セクタ、count = セクタ数
+// 戻り値: true = 成功、false = 書き込み失敗
 bool zero_range(BlockDevice &dev, std::uint8_t *buf, std::uint32_t lba, std::uint32_t count) {
     std::memset(buf, 0, kSectorSize);
     for (std::uint32_t i = 0; i < count; ++i) {
@@ -437,6 +489,7 @@ Error Fat32::scan_next(DirCursor &c, Entry &out) {
         }
         const std::uint8_t attr = e[11];
         if ((attr & 0x3F) == kAttrLfn) {
+            // LFN エントリは最終 (番号が最大) のものが先に並ぶ。順序番号とチェックサムが続くかを確認しながら名前を集める
             const std::uint8_t ord = e[0];
             const std::uint8_t seq = ord & 0x3F;
             if (ord & kLfnLast) {
@@ -464,6 +517,7 @@ Error Fat32::scan_next(DirCursor &c, Entry &out) {
         out.cluster = (static_cast<std::uint32_t>(get16(e + 20)) << 16) | get16(e + 26);
         out.size = get32(e + 28);
         out.short_index = idx;
+        // 直前の LFN が最後まで揃い、チェックサムも一致したときだけその名前を使う。それ以外は短縮名から復元する
         if (have && expect == 0 && short_checksum(e) == chk) {
             unsigned n = 0;
             const unsigned max = total * 13u < 255u ? total * 13u : 255u;
@@ -835,7 +889,7 @@ Error Fat32::mount(BlockDevice &dev) {
         }
     }
 
-    const std::uint16_t reserved = get16(b + 14);
+    const std::uint16_t reserved = get16(b + 14);  // 以下は BPB (ブートセクタ) の値
     spc_ = b[13];
     num_fats_ = b[16];
     fat_size_ = get32(b + 36);

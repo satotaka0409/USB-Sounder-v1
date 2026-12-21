@@ -7,6 +7,9 @@
 // "123456789" の結果は 0x29B1。
 namespace util {
 
+// CRC-16/CCITT-FALSE を求める (一括計算のみ)。
+// 引数: data = 計算するデータ (len が 0 のときは NULL 可)、len = バイト数
+// 戻り値: CRC16 (len が 0 のときは初期値 0xFFFF)
 inline std::uint16_t crc16_ccitt(const void *data, std::size_t len) {
     const std::uint8_t *p = static_cast<const std::uint8_t *>(data);
     std::uint16_t crc = 0xFFFF;

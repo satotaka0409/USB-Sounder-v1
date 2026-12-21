@@ -1,3 +1,4 @@
+// 全チップ初期化 (chips::init_all) の実装。起動順序は ±9V アナログ電源の投入タイミングに依存する。
 #include "chips.hpp"
 
 #include "../board.hpp"
@@ -9,7 +10,7 @@
 
 namespace chips {
 
-// 全チップを初期化する。順序は、GPIO (±9V の EN は Low) → LED 消灯 →
+// 全チップを初期化する (宣言は chips.hpp)。順序は、GPIO (±9V の EN は Low) → LED 消灯 →
 // MCP4651 (音量 0) と TAC5212 → SPI Flash (設定ログ) → 100ms → ±9V EN →
 // 100ms で前回音量 → 表示 → SD。
 Result init_all() {

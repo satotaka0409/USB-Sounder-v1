@@ -1,3 +1,4 @@
+// io::Buttons の実装 (GPIOA の PA0〜PA2 をポーリングしてデバウンスする)。
 #include "buttons.hpp"
 
 #include <initializer_list>
@@ -10,7 +11,7 @@ namespace io {
 using namespace hw;
 
 namespace {
-constexpr std::uintptr_t kGpioIndr = 0x08;
+constexpr std::uintptr_t kGpioIndr = 0x08;  // GPIO 入力データレジスタ (INDR) のオフセット
 }
 
 void Buttons::init() {
@@ -35,6 +36,7 @@ void Buttons::update(std::uint32_t now_ms) {
     clicked_ = 0;
     long_ = false;
 
+    // 入力が kDebounceMs 変化しなかったときだけ stable_ に確定し、押下 / クリックのイベントを作る
     const std::uint32_t raw = read_raw();
     if (raw != candidate_) {
         candidate_ = raw;
@@ -50,6 +52,7 @@ void Buttons::update(std::uint32_t now_ms) {
         stable_ = raw;
     }
 
+    // MAIN が押され続けて kLongPressMs 経過したら、1 回だけ長押しを通知する
     if ((stable_ & kBtnMain) && !long_fired_ && now_ms - main_down_at_ >= kLongPressMs) {
         long_ = true;
         long_fired_ = true;

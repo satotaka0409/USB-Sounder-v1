@@ -1,3 +1,4 @@
+// W25Q16 系 SPI Flash の制御の実装 (公開関数の説明は w25q16.hpp)。SPI1 を SD カードと共有するため CS を排他制御する。
 #include "w25q16.hpp"
 
 #include <cstddef>
@@ -10,16 +11,23 @@ namespace chips::w25q16 {
 namespace {
 
 // SD の CS が High であることを保証してから Flash を選択する (同時 Low 禁止)
+// 引数: なし
+// 戻り値: なし
 void select() {
     io::hw::gpio_write(io::pins::kSdCsPort, io::pins::kSdCsPin, true);
     io::hw::gpio_write(io::pins::kFlashCsPort, io::pins::kFlashCsPin, false);
 }
 
+// Flash の CS を High にして選択を解除する
+// 引数: なし
+// 戻り値: なし
 void deselect() {
     io::hw::gpio_write(io::pins::kFlashCsPort, io::pins::kFlashCsPin, true);
 }
 
 // 24bit アドレスを上位から送る
+// 引数: addr = アドレス (上位 8 ビットは無視する)
+// 戻り値: なし
 void send_addr(std::uint32_t addr) {
     io::spi1_transfer(static_cast<std::uint8_t>(addr >> 16));
     io::spi1_transfer(static_cast<std::uint8_t>(addr >> 8));
@@ -27,6 +35,8 @@ void send_addr(std::uint32_t addr) {
 }
 
 // 書き込み・消去の前に必要。各命令の完了後に自動でクリアされる
+// 引数: なし
+// 戻り値: なし
 void write_enable() {
     select();
     io::spi1_transfer(kCmdWriteEnable);
@@ -34,6 +44,8 @@ void write_enable() {
 }
 
 // ステータスレジスタのビジーが解除されるまで 1ms ごとに確認する
+// 引数: timeout_ms = 待ち時間の上限 (ミリ秒)
+// 戻り値: true = ビジーが解除された、false = タイムアウト
 bool wait_ready(std::uint32_t timeout_ms) {
     for (std::uint32_t t = 0; t <= timeout_ms; ++t) {
         select();
@@ -47,6 +59,8 @@ bool wait_ready(std::uint32_t timeout_ms) {
 }
 
 // 1 ページ (最大 256 バイト) を書き込む。ページ境界をまたがないこと
+// 引数: addr = 書き込み開始アドレス、data = 書き込むデータ (len バイト以上)、len = バイト数 (1〜256)
+// 戻り値: true = 書き込み完了、false = ビジー待ちがタイムアウト
 bool page_program(std::uint32_t addr, const std::uint8_t *data, std::size_t len) {
     write_enable();
     select();
@@ -59,7 +73,7 @@ bool page_program(std::uint32_t addr, const std::uint8_t *data, std::size_t len)
 
 }  // namespace
 
-// 互換品を含め、対応メーカの 16Mbit 以上なら true
+// 判定は w25q16.hpp の kManufacturer* と kCapacity16Mbit による
 bool is_supported(const JedecId &id) {
     switch (id.manufacturer) {
         case kManufacturerWinbond:
@@ -105,7 +119,7 @@ void read(std::uint32_t addr, std::uint8_t *data, std::size_t len) {
     deselect();
 }
 
-// 4KB セクタ消去 (消去後は全ビットが 1)
+// 消去後は全ビットが 1 になる
 bool erase_sector(std::uint32_t addr) {
     if (addr >= kCapacityBytes) return false;
     write_enable();
@@ -116,7 +130,7 @@ bool erase_sector(std::uint32_t addr) {
     return wait_ready(kSectorEraseTimeoutMs);
 }
 
-// 全消去。完了まで数秒〜数十秒かかる
+// 完了まで数秒〜数十秒かかる
 bool erase_chip() {
     write_enable();
     select();

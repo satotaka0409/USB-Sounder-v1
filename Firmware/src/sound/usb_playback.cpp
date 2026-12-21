@@ -1,14 +1,19 @@
+// UsbPlayback の実装 (USB 受信データのリングバッファへの格納、フィードバック値の更新、I2S 面への払い出し)。
+
 #include "usb_playback.hpp"
 
 namespace sound {
 
 namespace {
 
-constexpr std::uint32_t kMask = UsbPlayback::kRingFrames - 1;
+constexpr std::uint32_t kMask = UsbPlayback::kRingFrames - 1;  // リングの添字マスク (kRingFrames は 2 のべき乗)
 constexpr std::int32_t kFeedbackGainQ16 = 64;      // 充填量の誤差 1 フレームあたりの補正量 (Q16.16 のサンプル数)
 constexpr std::int32_t kFeedbackLimitQ16 = 1 << 14;  // 補正の上限 (公称値の ±0.25 サンプル)
 constexpr unsigned kAvgShift = 10;                 // 移動平均の時定数 = 2^10 マイクロフレーム (約 128ms)
 
+// コンパイラの並べ替えを防ぐバリア (割り込みと共有するリングの、データ書き込みと head_ / tail_ の更新の順序用)。
+// 引数: なし
+// 戻り値: なし
 inline void barrier() { asm volatile("" ::: "memory"); }
 
 }  // namespace
@@ -70,7 +75,7 @@ void UsbPlayback::fill_half(io::I2sOut &i2s, io::I2sOut::Half h) {
     std::int32_t *out = i2s.buffer(h);
     constexpr std::uint32_t kFrames = io::I2sOut::kFramesPerHalf;
 
-    if (flush_) {
+    if (flush_) {  // 再生開始 / レート変更で、溜まっているデータを捨てる
         flush_ = false;
         tail_ = head_;
         prebuffering_ = true;
@@ -79,7 +84,7 @@ void UsbPlayback::fill_half(io::I2sOut &i2s, io::I2sOut::Half h) {
     std::uint32_t tail = tail_;
     std::uint32_t fill = head_ - tail;
     if (prebuffering_ && fill >= kTargetFrames) prebuffering_ = false;
-    if (!prebuffering_ && fill < kFrames) {
+    if (!prebuffering_ && fill < kFrames) {  // 1 面ぶん足りなければ枯渇として数えて、溜め直す
         underruns_ = underruns_ + 1;
         prebuffering_ = true;
     }

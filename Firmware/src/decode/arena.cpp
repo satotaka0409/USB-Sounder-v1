@@ -1,3 +1,5 @@
+// デコーダ共通の作業領域 (Arena) の実装。overlay 領域を先頭から切り出すバンプアロケータ。
+
 #include "arena.hpp"
 
 #include <cstdint>
@@ -14,10 +16,17 @@ constexpr std::size_t kHeader = 8;  // 直前に size を置く (8 バイト境�
 // ld の .arena (固定番地)。ゲームのロード先や USB 用バッファと共用する (util/overlay.hpp)
 std::uint8_t *const g_pool = util::overlay_base();
 static_assert(Arena::kBytes == util::kOverlayBytes, "Arena は .arena 全体");
-std::size_t g_used = 0;
+std::size_t g_used = 0;  // 使用済みバイト数 (ヘッダを含む)
 std::size_t g_last = 0;  // 直近に確保した領域の先頭 (ヘッダ位置)。0 = なし
 
+// n を 8 の倍数に切り上げる。
+// 引数: n = バイト数
+// 戻り値: 切り上げたバイト数
 inline std::size_t align8(std::size_t n) { return (n + 7) & ~static_cast<std::size_t>(7); }
+
+// 確保済み領域のヘッダに置いたサイズ (8 バイト境界に切り上げ済み) への参照を返す。
+// 引数: p = Arena::alloc() が返したポインタ (nullptr 不可)
+// 戻り値: そのサイズの参照 (書き換え可)
 inline std::size_t &size_of(void *p) { return *reinterpret_cast<std::size_t *>(static_cast<std::uint8_t *>(p) - kHeader); }
 
 }  // namespace

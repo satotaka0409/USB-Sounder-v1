@@ -1,3 +1,5 @@
+// SdBlockDevice の実装。chips::sd_card の呼び出しに範囲チェックを足す。
+
 #include "sd_block_device.hpp"
 
 #include "../chips/sd_card.hpp"

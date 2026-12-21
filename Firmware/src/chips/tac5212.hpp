@@ -22,6 +22,7 @@ enum Reg : std::uint8_t {
     kGpiCfg = 0x0D,
     kIntfCfg0 = 0x0F,
     kPasiCfg0 = 0x1A,
+    kPasiRxCh2Cfg = 0x29,
     kClkCfg0 = 0x32,
     kClkCfg2 = 0x34,
     kCntClkCfg2 = 0x37,
@@ -57,6 +58,12 @@ constexpr std::uint8_t kCclkSelGpi1 = 3u << 5;
 constexpr std::uint8_t kPasiFormatI2s = 1u << 6;
 constexpr std::uint8_t kPasiWlen32 = 3u << 4;
 
+// PASI_RX_CH2_CFG (0x29): bit5 = 有効 (DAC チャンネル 2 の入力)、bit4:0 = スロット (I2S は 0 = 左、1 = 右の既定)。
+// スロットを 0 にすると、DAC チャンネル 2 も左のデータを使う (モノラルを左右同じに出す)
+constexpr std::uint8_t kPasiRxChEn = 1u << 5;
+constexpr std::uint8_t kPasiRxCh2SlotStereo = 1;
+constexpr std::uint8_t kPasiRxCh2SlotMono = 0;
+
 // CLK_CFG0 (0x32): bit7:2 = PASI_SAMP_RATE (10 = 192kHz)
 constexpr std::uint8_t kSampRate192k = 10u << 2;
 
@@ -91,18 +98,25 @@ constexpr std::uint8_t kAdcPdz = 1u << 7;
 constexpr std::uint8_t kDacPdz = 1u << 6;
 
 // 待ち時間 (データシート 7.4)
-constexpr std::uint32_t kWakeWaitMs = 2;
-constexpr std::uint32_t kConfigWaitMs = 10;
+constexpr std::uint32_t kWakeWaitMs = 2;      // ソフトウェアリセット後、スリープ解除を書くまでの待ち (ミリ秒)
+constexpr std::uint32_t kConfigWaitMs = 10;   // スリープ解除後・パワーアップ後・スリープ移行後の待ち (ミリ秒)
 
+// パワーアップ後に読み出すステータスレジスタ。
 struct Status {
-    std::uint8_t dev_sts0 = 0;
-    std::uint8_t dev_sts1 = 0;
+    std::uint8_t dev_sts0 = 0;  // DEV_STS0 (0x79) の値
+    std::uint8_t dev_sts1 = 0;  // DEV_STS1 (0x7A) の値
 };
 
-// 初期化して Power up まで行う。I2C が通らなければ false。
-bool init(Status *status = nullptr);
+// 初期化して Power up まで行う。I2C バスの初期化も行い、約 12ms (status 指定時はさらに 10ms) ブロックする。
+// mono = true のときは、DAC の右 (チャンネル 2) にも左のデータを出す (I2S の右スロットは無視される)
+// 引数: status = パワーアップ後の DEV_STS0 / DEV_STS1 の格納先 (出力。NULL 可。読み出しの失敗は戻り値に反映されない)、
+//       mono = true でモノラル出力 (既定 false = ステレオ)
+// 戻り値: true = 設定の書き込みがすべて成功、false = I2C への書き込みに失敗
+bool init(Status *status = nullptr, bool mono = false);
 
-// スリープに入れる (ボリュームをランプダウン)
+// スリープに入れる (DEV_MISC_CFG に 0 を書いてスリープ解除ビットを落とし、kConfigWaitMs 待つ)。
+// 引数: なし
+// 戻り値: true = I2C 書き込み成功、false = 失敗
 bool sleep();
 
 }  // namespace chips::tac5212

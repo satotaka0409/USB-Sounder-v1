@@ -1,3 +1,4 @@
+// io::sd_detect の実装 (EXTI4 で挿抜を検出し、TIM2 のワンショットで LED を消灯する)。
 #include "sd_detect.hpp"
 
 #include "../board.hpp"
@@ -9,16 +10,17 @@ namespace {
 
 using namespace hw;
 
-constexpr std::uintptr_t kGpioIndr = 0x08;
+constexpr std::uintptr_t kGpioIndr = 0x08;  // GPIO 入力データレジスタ (INDR) のオフセット
 
 // AFIO_EXTICR2: PC4 を EXTI4 に割り当てる (EXTICR2 の bit3:0 が EXTI4、ポート C = 2)
 constexpr std::uintptr_t kAfioExticr2 = 0x40010000 + 0x0C;
 
+// EXTI のレジスタ。kExtiLine は PC4 のライン (bit4)
 constexpr std::uintptr_t kExti = 0x40010400;
-constexpr std::uintptr_t kExtiIntenr = kExti + 0x00;
-constexpr std::uintptr_t kExtiRtenr = kExti + 0x08;
-constexpr std::uintptr_t kExtiFtenr = kExti + 0x0C;
-constexpr std::uintptr_t kExtiIntfr = kExti + 0x14;
+constexpr std::uintptr_t kExtiIntenr = kExti + 0x00;  // 割り込み許可
+constexpr std::uintptr_t kExtiRtenr = kExti + 0x08;   // 立ち上がりエッジ許可
+constexpr std::uintptr_t kExtiFtenr = kExti + 0x0C;   // 立ち下がりエッジ許可
+constexpr std::uintptr_t kExtiIntfr = kExti + 0x14;   // 割り込みフラグ (1 を書いてクリア)
 constexpr std::uint32_t kExtiLine = 1u << pins::kSdDetPin;
 
 // TIM2 (APB1)。LED 点灯の長さを測るワンショットに使う。PSC は 16bit なので 10kHz (0.1ms/カウント) にする
@@ -26,15 +28,15 @@ constexpr std::uint32_t kTimTickHz = 10000;
 constexpr std::uint32_t kTicksPerMs = kTimTickHz / 1000;
 constexpr std::uintptr_t kTim2 = 0x40000000;
 constexpr std::uintptr_t kTimCtlr1 = kTim2 + 0x00;
-constexpr std::uintptr_t kTimDmaIntenr = kTim2 + 0x0C;
-constexpr std::uintptr_t kTimIntfr = kTim2 + 0x10;
-constexpr std::uintptr_t kTimSwevgr = kTim2 + 0x14;
-constexpr std::uintptr_t kTimCnt = kTim2 + 0x24;
-constexpr std::uintptr_t kTimPsc = kTim2 + 0x28;
-constexpr std::uintptr_t kTimAtrlr = kTim2 + 0x2C;
-constexpr std::uint32_t kApb1Tim2 = 1u << 0;
-constexpr std::uint32_t kCtlrCen = 1u << 0;
-constexpr std::uint32_t kCtlrOpm = 1u << 3;
+constexpr std::uintptr_t kTimDmaIntenr = kTim2 + 0x0C;  // DMA / 割り込み許可 (bit0 = 更新割り込み)
+constexpr std::uintptr_t kTimIntfr = kTim2 + 0x10;      // 割り込みフラグ
+constexpr std::uintptr_t kTimSwevgr = kTim2 + 0x14;     // ソフトウェアイベント生成
+constexpr std::uintptr_t kTimCnt = kTim2 + 0x24;        // カウンタ
+constexpr std::uintptr_t kTimPsc = kTim2 + 0x28;        // プリスケーラ
+constexpr std::uintptr_t kTimAtrlr = kTim2 + 0x2C;      // 自動リロード値 (カウント上限)
+constexpr std::uint32_t kApb1Tim2 = 1u << 0;            // kRccApb1Enr の TIM2 クロック許可
+constexpr std::uint32_t kCtlrCen = 1u << 0;  // TIM2_CTLR1: カウンタ有効
+constexpr std::uint32_t kCtlrOpm = 1u << 3;  // TIM2_CTLR1: ワンパルスモード (更新イベントで停止)
 constexpr std::uint32_t kCtlrUrs = 1u << 2;  // 更新イベントはオーバーフローだけを割り込みにする
 
 // PFIC: IENR1 は IRQ 0〜31、IENR2 は IRQ 32〜63。EXTI4 = 26、TIM2 = 44
@@ -43,8 +45,11 @@ constexpr std::uintptr_t kPficIenr2 = 0xE000E104;
 constexpr unsigned kIrqExti4 = 26;
 constexpr unsigned kIrqTim2 = 44;
 
-volatile bool g_removed = false;
+volatile bool g_removed = false;  // 取り外しを検出した (EXTI4 ハンドラが立て、take_removed() が下ろす)
 
+// SD アクセス LED を点灯 / 消灯する。
+// 引数: on = true で点灯 (High)、false で消灯
+// 戻り値: なし
 void led(bool on) { gpio_write(pins::kSdLedPort, pins::kSdLedPin, on); }
 
 }  // namespace
@@ -55,6 +60,7 @@ bool present() {
 }
 
 bool take_removed() {
+    // g_removed の読み出しとクリアの間に割り込みが入らないよう、割り込みを止める
     std::uint32_t prev;
     asm volatile("csrrci %0, mstatus, 8" : "=r"(prev)::"memory");
     const bool removed = g_removed;
@@ -92,6 +98,10 @@ void init() {
 
 namespace {
 
+// EXTI4 (PC4 の両エッジ) の処理。割り込みコンテキストで呼ばれる。
+// 挿入なら LED を kInsertLedMs 点灯し、取り外しなら LED を消してフラグを立てる。
+// 引数: なし
+// 戻り値: なし
 void on_edge() {
     reg(kExtiIntfr) = kExtiLine;
     if (present()) {
@@ -103,6 +113,9 @@ void on_edge() {
     }
 }
 
+// TIM2 のタイムアウト (LED 点灯時間の経過) の処理。割り込みコンテキストで呼ばれ、LED を消灯する。
+// 引数: なし
+// 戻り値: なし
 void on_led_timeout() {
     reg(kTimIntfr) = 0;
     led(false);
@@ -112,6 +125,9 @@ void on_led_timeout() {
 
 }  // namespace io::sd_detect
 
-// startup.S の入口 (HPE + mret) から呼ばれる。interrupt 属性は付けない
+// startup.S の入口 (HPE + mret) から呼ばれる割り込みハンドラ (割り込みコンテキスト)。interrupt 属性は付けない。
+// EXTI4 は on_edge()、TIM2 は on_led_timeout() に処理を渡す。
+// 引数: なし
+// 戻り値: なし
 extern "C" void EXTI4_IRQHandler() { io::sd_detect::on_edge(); }
 extern "C" void TIM2_IRQHandler() { io::sd_detect::on_led_timeout(); }

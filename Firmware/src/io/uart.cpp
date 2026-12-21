@@ -1,3 +1,4 @@
+// io::Uart の実装 (USART1。送受信はポーリング、受信のみ割り込み + リングバッファも選べる)。
 #include "uart.hpp"
 
 #include "../board.hpp"
@@ -11,28 +12,28 @@ using namespace hw;
 constexpr std::uintptr_t kUsart1 = 0x40013800;
 constexpr std::uintptr_t kStatr = kUsart1 + 0x00;
 constexpr std::uintptr_t kDatar = kUsart1 + 0x04;
-constexpr std::uintptr_t kBrr = kUsart1 + 0x08;
+constexpr std::uintptr_t kBrr = kUsart1 + 0x08;   // ボーレートレジスタ
 constexpr std::uintptr_t kCtlr1 = kUsart1 + 0x0C;
 
 // STATR
-constexpr std::uint32_t kStatrPe = 1u << 0;
-constexpr std::uint32_t kStatrFe = 1u << 1;
-constexpr std::uint32_t kStatrNe = 1u << 2;
-constexpr std::uint32_t kStatrOre = 1u << 3;
-constexpr std::uint32_t kStatrRxne = 1u << 5;
-constexpr std::uint32_t kStatrTc = 1u << 6;
-constexpr std::uint32_t kStatrTxe = 1u << 7;
+constexpr std::uint32_t kStatrPe = 1u << 0;    // パリティエラー
+constexpr std::uint32_t kStatrFe = 1u << 1;    // フレーミングエラー
+constexpr std::uint32_t kStatrNe = 1u << 2;    // ノイズエラー
+constexpr std::uint32_t kStatrOre = 1u << 3;   // オーバーランエラー
+constexpr std::uint32_t kStatrRxne = 1u << 5;  // 受信データあり
+constexpr std::uint32_t kStatrTc = 1u << 6;    // 送信完了
+constexpr std::uint32_t kStatrTxe = 1u << 7;   // 送信データレジスタ空
 constexpr std::uint32_t kStatrErrors = kStatrPe | kStatrFe | kStatrNe | kStatrOre;
 
 // CTLR1
-constexpr std::uint32_t kCtlr1Re = 1u << 2;
-constexpr std::uint32_t kCtlr1Te = 1u << 3;
-constexpr std::uint32_t kCtlr1Ue = 1u << 13;
+constexpr std::uint32_t kCtlr1Re = 1u << 2;    // 受信有効
+constexpr std::uint32_t kCtlr1Te = 1u << 3;    // 送信有効
+constexpr std::uint32_t kCtlr1Ue = 1u << 13;   // USART 有効
 
-constexpr unsigned kTxPin = 9;
-constexpr unsigned kRxPin = 10;
+constexpr unsigned kTxPin = 9;   // PA9
+constexpr unsigned kRxPin = 10;  // PA10
 
-constexpr std::uint32_t kCtlr1Rxneie = 1u << 5;
+constexpr std::uint32_t kCtlr1Rxneie = 1u << 5;  // CTLR1: 受信割り込み許可 (RXNE / ORE)
 
 // PFIC: IENR2 は IRQ 32〜63、IRER2 は禁止用。USART1 = 53
 constexpr std::uintptr_t kPficIenr2 = 0xE000E104;
@@ -43,9 +44,13 @@ constexpr unsigned kIrqUsart1 = 53;
 std::uint8_t g_rx[Uart::kRxBufferSize];
 volatile std::size_t g_head = 0;
 volatile std::size_t g_tail = 0;
-volatile bool g_rx_irq = false;
-volatile bool g_rx_overflow = false;
+volatile bool g_rx_irq = false;       // true = 受信割り込み方式 (リングバッファ経由で読む)
+volatile bool g_rx_overflow = false;  // 割り込み方式で、バッファ溢れまたは受信エラーがあった
 
+// USART1 の受信割り込みの処理。割り込みコンテキストで呼ばれ、受信バイトをリングバッファへ積む。
+// 受信エラーまたはバッファ満杯のときは、そのバイトを捨てて g_rx_overflow を立てる。
+// 引数: なし
+// 戻り値: なし
 void on_rx_irq() {
     const std::uint32_t sts = reg(kStatr);
     if (!(sts & (kStatrRxne | kStatrOre))) return;
@@ -158,5 +163,8 @@ void Uart::enable_rx_interrupt(bool enable) {
 
 }  // namespace io
 
-// startup.S の入口 (HPE + mret) から呼ばれる。interrupt 属性は付けない
+// startup.S の入口 (HPE + mret) から呼ばれる割り込みハンドラ (割り込みコンテキスト)。interrupt 属性は付けない。
+// 受信処理は on_rx_irq() に任せる。
+// 引数: なし
+// 戻り値: なし
 extern "C" void USART1_IRQHandler() { io::on_rx_irq(); }

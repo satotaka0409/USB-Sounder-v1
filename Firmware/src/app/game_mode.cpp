@@ -1,3 +1,4 @@
+// ゲームモード (run_game_mode) の実装。ゲーム選択画面と、ゲームの起動・音の初期化を行う。
 #include <cstdio>
 
 #include "../board.hpp"
@@ -23,9 +24,13 @@ struct GameModeMem {
 };
 static_assert(game::kRamSize + sizeof(GameModeMem) <= util::kOverlayBytes, "ゲームモードのメモリが .arena に収まらない");
 
-constexpr int kRowHeight = 12;
-constexpr unsigned kVisibleRows = 4;
+constexpr int kRowHeight = 12;        // 選択画面の 1 行の高さ (px)
+constexpr unsigned kVisibleRows = 4;  // 選択画面に同時に出す行数
 
+// ゲーム選択画面を描いて表示装置へ反映する。ゲームが 1 つもなければ「NO GAME」を出す。
+// 選択中の行が見えるようにスクロールし、その行の左に「>」を付ける。
+// 引数: d = 描画先の表示装置、m = ゲームモードのメモリ (一覧の取得に使う)、selected = 選択中のゲームの番号 (0 始まり)
+// 戻り値: なし
 void draw_list(display::Display &d, const GameModeMem &m, unsigned selected) {
     d.clear();
     d.draw_text(0, 0, "GAME");
@@ -47,8 +52,8 @@ void draw_list(display::Display &d, const GameModeMem &m, unsigned selected) {
 void run_game_mode(Env &env) {
     GameModeMem *m = util::overlay_new<GameModeMem>(game::kRamSize);
 
-    // 音: TAC5212 を起こして I2S (スレーブ) を流し始める。失敗しても遊べる (無音)
-    const bool sound_ok = m->snd.init() && m->i2s.init(io::I2sRole::kSlave);
+    // 音: TAC5212 を起こして I2S (スレーブ) を流し始める。DAC は左のデータを左右に出す (モノラル)。失敗しても遊べる (無音)
+    const bool sound_ok = m->snd.init(true) && m->i2s.init(io::I2sRole::kSlave);
     if (sound_ok) {
         m->synth.attach(m->i2s);
         m->i2s.start();
@@ -83,7 +88,8 @@ void run_game_mode(Env &env) {
         }
 
         const int result = m->bundle.run(selected, game::bind_host(ctx));
-        for (unsigned ch = 0; ch < sound::ToneSynth::kVoices; ++ch) m->synth.tone(ch, 0, 0);
+        m->synth.stop_all();
+        // run() は読み込みに失敗すると -1 を返す。その場合はエラーを出して選択画面へ戻る
         if (result < 0) {
             env.display.clear();
             env.display.draw_text(0, 0, "LOAD ERROR");

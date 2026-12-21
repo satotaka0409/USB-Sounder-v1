@@ -1,3 +1,6 @@
+// フォント領域 (外付け Flash の先頭) からのグリフ読み出し。宣言は font.hpp。
+// ヘッダ 32 バイトの直後に半角グリフ (ASCII 0x20〜0x7E、続けて半角カナ) が並ぶ。
+// 全角の索引表と全角グリフの位置は、ヘッダが持つ。
 #include "font.hpp"
 
 #include <cstddef>
@@ -7,28 +10,39 @@
 namespace display::font {
 namespace {
 
-constexpr std::uint32_t kHeaderBytes = 32;
-constexpr std::uint8_t kMagic[4] = {'A', '5', 'F', 'N'};
-constexpr std::uint32_t kHalfBytes = 12;
-constexpr std::uint32_t kFullBytes = 24;
-constexpr std::uint32_t kAsciiFirst = 0x20;
-constexpr std::uint32_t kAsciiLast = 0x7E;
-constexpr std::uint32_t kKanaFirst = 0xFF61;
-constexpr std::uint32_t kKanaLast = 0xFF9F;
+constexpr std::uint32_t kHeaderBytes = 32;                        // フォント領域のヘッダの大きさ (バイト)
+constexpr std::uint8_t kMagic[4] = {'A', '5', 'F', 'N'};          // ヘッダ先頭のマジック
+constexpr std::uint32_t kHalfBytes = 12;                          // 半角グリフ 1 つのバイト数 (1 行 1 バイト × 12 行)
+constexpr std::uint32_t kFullBytes = 24;                          // 全角グリフ 1 つのバイト数 (1 行 2 バイト × 12 行)
+constexpr std::uint32_t kAsciiFirst = 0x20;                       // 半角グリフの ASCII の範囲 (先頭)
+constexpr std::uint32_t kAsciiLast = 0x7E;                        // 半角グリフの ASCII の範囲 (末尾)
+constexpr std::uint32_t kKanaFirst = 0xFF61;                      // 半角カナの範囲 (先頭)
+constexpr std::uint32_t kKanaLast = 0xFF9F;                       // 半角カナの範囲 (末尾)
 constexpr std::uint32_t kKanaBase = kAsciiLast - kAsciiFirst + 1;  // 半角カナは ASCII の直後
 
+// ヘッダから読んだ配置 (外付け Flash 上のオフセット)。
 struct Layout {
-    bool valid = false;
-    std::uint32_t index_off = 0;
-    std::uint32_t index_count = 0;
-    std::uint32_t full_off = 0;
+    bool valid = false;                // ヘッダが読めて、下の値が有効か
+    std::uint32_t index_off = 0;       // 全角の索引表の位置
+    std::uint32_t index_count = 0;     // 索引表の件数
+    std::uint32_t full_off = 0;        // 全角グリフの先頭の位置
 };
-Layout g_layout;
+Layout g_layout;  // 成功したヘッダの配置のキャッシュ
 
+// リトルエンディアンの 2 バイトを読む。
+// 引数: p = 先頭 (2 バイト以上、NULL 不可)
+// 戻り値: 読んだ値
 std::uint32_t le16(const std::uint8_t *p) { return p[0] | (p[1] << 8); }
+
+// リトルエンディアンの 4 バイトを読む。
+// 引数: p = 先頭 (4 バイト以上、NULL 不可)
+// 戻り値: 読んだ値
 std::uint32_t le32(const std::uint8_t *p) { return le16(p) | (le16(p + 2) << 16); }
 
-// 成功したヘッダだけ覚える。失敗 (未書き込み) は毎回読み直すので、フォント書き込み後もすぐ使える
+// 成功したヘッダだけ覚える。失敗 (未書き込み) は毎回読み直すので、フォント書き込み後もすぐ使える。
+// ヘッダ内では、オフセット 14 が索引表の位置、18 が全角グリフの先頭の位置。
+// 引数: なし
+// 戻り値: 配置 (valid が false ならフォントが読めない。呼び出し側で valid を確認すること)
 const Layout &layout() {
     if (g_layout.valid) return g_layout;
     std::uint8_t head[kHeaderBytes];
@@ -44,6 +58,10 @@ const Layout &layout() {
     return g_layout;
 }
 
+// 半角 (1 行 1 バイト) / 全角 (1 行 2 バイト、上位バイトが左) のビットマップを Glyph に展開する。
+// 引数: data = ビットマップ (半角 kHalfBytes、全角 kFullBytes バイト、NULL 不可)、
+//       width = 文字幅 (kHalfWidth または kFullWidth)、g = 出力 (グリフ)
+// 戻り値: なし
 void unpack(const std::uint8_t *data, unsigned width, Glyph *g) {
     g->width = static_cast<std::uint8_t>(width);
     for (unsigned y = 0; y < kHeight; ++y) {
@@ -53,6 +71,9 @@ void unpack(const std::uint8_t *data, unsigned width, Glyph *g) {
     }
 }
 
+// 半角グリフを Flash から読む。
+// 引数: slot = 半角グリフの番号 (ASCII は cp - 0x20、半角カナは kKanaBase からの続き番号)、g = 出力 (グリフ)
+// 戻り値: true (常に成功する)
 bool read_half(std::uint32_t slot, Glyph *g) {
     std::uint8_t data[kHalfBytes];
     chips::w25q16::read(kHeaderBytes + slot * kHalfBytes, data, sizeof data);
@@ -60,7 +81,9 @@ bool read_half(std::uint32_t slot, Glyph *g) {
     return true;
 }
 
-// 索引表 ([Unicode u16, グリフ添字 u16]、Unicode 昇順) を二分探索する
+// 索引表 ([Unicode u16, グリフ添字 u16]、Unicode 昇順) を二分探索して、全角グリフを Flash から読む。
+// 引数: cp = Unicode のコードポイント、l = 有効な配置、g = 出力 (見つかったときだけ書く)
+// 戻り値: true = 索引表に見つかった、false = 収録外
 bool read_full(std::uint32_t cp, const Layout &l, Glyph *g) {
     std::uint32_t lo = 0;
     std::uint32_t hi = l.index_count;
@@ -117,6 +140,7 @@ const char *next_codepoint(const char *utf8, std::uint32_t *cp) {
 bool read_glyph(std::uint32_t cp, Glyph *glyph) {
     const Layout &l = layout();
     if (!l.valid) return false;
+    // ASCII → 半角カナ → 全角 (索引表) の順に探し、どれにも無ければ '?' にする
     if (cp >= kAsciiFirst && cp <= kAsciiLast) return read_half(cp - kAsciiFirst, glyph);
     if (cp >= kKanaFirst && cp <= kKanaLast) return read_half(kKanaBase + (cp - kKanaFirst), glyph);
     if (cp >= 0x80 && read_full(cp, l, glyph)) return true;

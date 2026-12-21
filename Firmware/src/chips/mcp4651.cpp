@@ -1,3 +1,4 @@
+// MCP4651 の I2C 制御の実装 (関数の説明は mcp4651.hpp)。コマンドバイトの組み立ては無名名前空間にある。
 #include "mcp4651.hpp"
 
 #include "../board.hpp"
@@ -8,13 +9,15 @@ namespace {
 constexpr std::uint8_t kDataMsbMask = 0x03;  // データ bit9:8 (コマンドバイト bit1:0)
 
 // コマンドバイト = メモリアドレス | コマンド | データ上位 2 ビット
+// 引数: addr = メモリアドレス (ワイパ)、cmd = コマンド (書き込み/読み出し)、data = データ値 (上位 2 ビットのみ使う)
+// 戻り値: 組み立てたコマンドバイト
 std::uint8_t command_byte(MemAddr addr, Command cmd, std::uint16_t data) {
     return static_cast<std::uint8_t>((addr << kMemAddrShift) | cmd | ((data >> 8) & kDataMsbMask));
 }
 
 }  // namespace
 
-// ワイパー位置を書き込む。範囲外のステップは最大値に丸める
+// 範囲外のステップは最大値に丸める
 bool set_wiper(MemAddr wiper, std::uint16_t step) {
     if (step > kMaxStep) step = kMaxStep;
     const std::uint8_t buf[2] = {command_byte(wiper, kCmdWrite, step),
@@ -22,7 +25,7 @@ bool set_wiper(MemAddr wiper, std::uint16_t step) {
     return io::i2c_write(kBus, kI2cAddr, buf, sizeof buf);
 }
 
-// ワイパー位置を読み出す
+// コマンドバイトだけ送り、2 バイト (データ bit9:8 と bit7:0) を読み戻す
 bool get_wiper(MemAddr wiper, std::uint16_t &step) {
     const std::uint8_t cmd = command_byte(wiper, kCmdRead, 0);
     std::uint8_t rx[2] = {};
@@ -31,12 +34,12 @@ bool get_wiper(MemAddr wiper, std::uint16_t &step) {
     return true;
 }
 
-// 左右 (Wiper0/1) に同じ値を設定する
+// Wiper0 → Wiper1 の順に書く
 bool set_volume(std::uint16_t step) {
     return set_wiper(kWiper0, step) && set_wiper(kWiper1, step);
 }
 
-// 1ms ごとに目標へ近づける。同じ段は書き直さない
+// 1ms ごとに step * i / ms へ近づける。同じ段は書き直さない
 bool ramp_volume(std::uint16_t step, std::uint32_t ms) {
     if (step > kMaxStep) step = kMaxStep;
     if (ms == 0 || step == 0) return set_volume(step);
@@ -52,7 +55,7 @@ bool ramp_volume(std::uint16_t step, std::uint32_t ms) {
     return true;
 }
 
-// ミュートに設定し、読み戻して設定値と一致すれば成功とする (通信確認を兼ねる)
+// 読み戻した値が設定値と一致すれば成功とする (通信確認を兼ねる)
 bool init() {
     io::i2c_init(kBus);
     if (!set_volume(kMuteStep)) return false;

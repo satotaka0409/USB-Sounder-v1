@@ -7,6 +7,9 @@
 // 分割して計算するときは、前回の戻り値を crc に渡す (最初は 0)。
 namespace util {
 
+// CRC-32 を計算する。分割して計算するときは前回の戻り値を crc に渡す。
+// 引数: crc = 前回までの CRC32 (最初は 0)、data = 計算するデータ (len が 0 のときは NULL 可)、len = バイト数
+// 戻り値: 更新後の CRC32 (len が 0 のときは crc のまま)
 inline std::uint32_t crc32_update(std::uint32_t crc, const void *data, std::size_t len) {
     const std::uint8_t *p = static_cast<const std::uint8_t *>(data);
     crc = ~crc;

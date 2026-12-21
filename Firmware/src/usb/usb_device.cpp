@@ -1,3 +1,5 @@
+// UsbDevice の実装 (EP0 の制御転送の状態遷移、標準リクエスト、ディスクリプタの応答)。
+
 #include "usb_device.hpp"
 
 #include <cstring>

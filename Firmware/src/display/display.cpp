@@ -1,3 +1,4 @@
+// Display のフレームバッファ描画と画面転送 (宣言は display.hpp。文字・階調の描画は print_string.cpp)。
 #include "display.hpp"
 
 namespace display {

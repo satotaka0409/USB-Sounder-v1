@@ -6,36 +6,61 @@
 // update() を 5ms 程度の間隔で呼び続けること。戻り値のビットは game/host_api.h の GAME_BTN_* と同じ。
 namespace io {
 
+// ボタンのビット (down() / pressed() / clicked() の戻り値で使う)
 constexpr std::uint32_t kBtnUp = 0x01;
 constexpr std::uint32_t kBtnDown = 0x02;
 constexpr std::uint32_t kBtnMain = 0x04;
 
+// タクトスイッチ 3 個のチャタリング除去と、押下・クリック・MAIN 長押しの検出を行うクラス。
 class Buttons {
 public:
-    static constexpr std::uint32_t kDebounceMs = 20;
+    static constexpr std::uint32_t kDebounceMs = 20;     // 同じ入力がこの時間 (ms) 続いたら確定する
     static constexpr std::uint32_t kLongPressMs = 1000;  // MAIN の長押し判定
 
+    // スイッチの GPIO を内蔵プルアップ入力にする。GPIOA のクロックも有効にする。
+    // 引数: なし
+    // 戻り値: なし
     void init();
 
-    // 状態を更新する (now_ms は board::millis())。以下のイベントは次の update() までの間だけ有効
+    // 状態を更新する (now_ms は board::millis())。以下のイベントは次の update() までの間だけ有効。
+    // 引数: now_ms = 現在時刻 (ms、board::millis() の値)
+    // 戻り値: なし
     void update(std::uint32_t now_ms);
 
-    std::uint32_t down() const { return stable_; }        // 押している間 1
-    std::uint32_t pressed() const { return pressed_; }    // 押された瞬間
-    std::uint32_t clicked() const { return clicked_; }    // MAIN が長押しにならずに離された瞬間
-    bool long_pressed() const { return long_; }           // MAIN が kLongPressMs 押され続けた瞬間 (1 回だけ)
+    // チャタリング除去後に押されているボタンを返す。
+    // 引数: なし
+    // 戻り値: kBtnUp / kBtnDown / kBtnMain のビット和 (押している間 1)
+    std::uint32_t down() const { return stable_; }
+
+    // 直前の update() で押された (離→押に確定した) ボタンを返す。
+    // 引数: なし
+    // 戻り値: kBtn* のビット和 (押された瞬間だけ 1)
+    std::uint32_t pressed() const { return pressed_; }
+
+    // 直前の update() で MAIN がクリックされたかを返す。
+    // 引数: なし
+    // 戻り値: kBtnMain (MAIN が長押しにならずに離された瞬間)、それ以外は 0
+    std::uint32_t clicked() const { return clicked_; }
+
+    // 直前の update() で MAIN の長押しが成立したかを返す。
+    // 引数: なし
+    // 戻り値: true = MAIN が kLongPressMs 押され続けた瞬間 (押下 1 回につき 1 回だけ)
+    bool long_pressed() const { return long_; }
 
 private:
+    // チャタリング除去前の現在のスイッチ状態を読む (GPIO の INDR を直接読む)。
+    // 引数: なし
+    // 戻り値: 押されているボタンの kBtn* のビット和
     std::uint32_t read_raw() const;
 
-    std::uint32_t stable_ = 0;
-    std::uint32_t candidate_ = 0;
-    std::uint32_t candidate_since_ = 0;
-    std::uint32_t main_down_at_ = 0;
+    std::uint32_t stable_ = 0;            // 確定済みの押下状態
+    std::uint32_t candidate_ = 0;         // 確定待ちの直近の入力
+    std::uint32_t candidate_since_ = 0;   // candidate_ になった時刻 (ms)
+    std::uint32_t main_down_at_ = 0;      // MAIN の押下が確定した時刻 (ms)
     std::uint32_t pressed_ = 0;
     std::uint32_t clicked_ = 0;
     bool long_ = false;
-    bool long_fired_ = false;
+    bool long_fired_ = false;             // 今回の MAIN 押下で長押しを通知済みか
 };
 
 }  // namespace io

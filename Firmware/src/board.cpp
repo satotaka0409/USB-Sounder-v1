@@ -1,3 +1,4 @@
+// 基板の基本機能 (クロック設定・UART・LED・ミリ秒カウンタ・newlib のシスコール) の実装。
 #include "board.hpp"
 
 #include <cerrno>
@@ -12,7 +13,7 @@ using namespace io::hw;
 
 io::Uart g_uart;  // stdio (_write / _read) と Board::uart() で共有する
 
-constexpr std::uintptr_t kGpioOutDr = 0x0C;
+constexpr std::uintptr_t kGpioOutDr = 0x0C;  // GPIO の出力データレジスタ (OUTDR) のオフセット
 constexpr Port kLedPortId = static_cast<Port>(board::kLedPort);
 
 // SysTick (QingKe V4): CNTL を HCLK で自走カウントさせて時間計測に使う
@@ -23,7 +24,7 @@ constexpr std::uint32_t kStkEnableHclk = (1u << 0) | (1u << 2);
 
 std::uint32_t g_millis_last = 0;  // SysTick の前回値
 std::uint32_t g_millis_rem = 0;   // 1ms 未満の端数 (ティック)
-std::uint32_t g_millis = 0;
+std::uint32_t g_millis = 0;       // 積算したミリ秒 (millis() の戻り値)
 
 // RCC。HSE 8MHz → PLL ×18 = 144MHz。分周は board.hpp の kPclk1Hz / kPclk2Hz / kAdcClockHz と合わせる
 constexpr std::uintptr_t kRccCtlr = kRcc + 0x00;
@@ -44,7 +45,10 @@ constexpr std::uint32_t kCfgrPpre2Div2 = 0x4u << 11;  // PCLK2 = HCLK / 2
 constexpr std::uint32_t kCfgrAdcPreDiv6 = 0x2u << 14; // ADC = PCLK2 / 6
 constexpr std::uint32_t kCfgrPllSrcHse = 1u << 16;    // PLLXTPRE = 0 (HSE を分周しない)、PLLMUL = 0000 (CH32V305 は ×18)
 
-// HSE 起動待ちの上限 (HSI 8MHz で数十 ms)。起動しなければ false
+// HSE を起動し、PLL (×18) 経由で SYSCLK = 144MHz に切り替える。各待ちは kSpinLimit 回までで、
+// HSE 起動待ちの上限は HSI 8MHz で数十 ms。どこかで時間切れになったらそこで中断する (途中まで設定済みのことがある)。
+// 引数: なし
+// 戻り値: true = 144MHz に切り替わった、false = HSE / PLL / クロック切り替えのいずれかが時間切れ
 bool set_system_clock() {
     reg(kRccCtlr) |= kCtlrHseOn;
     std::uint32_t spin = kSpinLimit;
@@ -72,7 +76,9 @@ bool set_system_clock() {
     return true;
 }
 
-// クロックを設定できなかったときの合図。HSI 8MHz のまま、LED をゆっくり点滅して止まる
+// クロックを設定できなかったときの合図。HSI 8MHz のまま、LED をゆっくり点滅して止まる。
+// 引数: なし
+// 戻り値: 戻らない
 [[noreturn]] void clock_fault() {
     reg(kRccApb2Enr) |= kApb2IopC;
     gpio_config(kLedPortId, board::kLedPin, kGpioOutPp);
@@ -87,15 +93,21 @@ bool set_system_clock() {
 
 extern "C" {
 
+// リンカスクリプトが定義する、静的データの終端 (ヒープの開始) とスタックの下端
 extern char _end;
 extern char _stack_bottom;
 
+// newlib の stdio (printf など) の出力先。UART へ送る。
+// 引数: 第 1 引数 = ファイル記述子 (無視する)、buf = 送信するバイト列、len = バイト数
+// 戻り値: len (常に全バイトを送ったとして返す)
 int _write(int, const char *buf, size_t len) {
     g_uart.write(reinterpret_cast<const std::uint8_t *>(buf), len);
     return static_cast<int>(len);
 }
 
-// 1 バイト受信するまで待ち、その 1 バイトを返す
+// newlib の stdio の入力元。UART から 1 バイト受信するまで待ち (無期限)、その 1 バイトを返す。
+// 引数: 第 1 引数 = ファイル記述子 (無視する)、buf = 出力。受信した 1 バイトを buf[0] に書き込む、len = 読みたいバイト数
+// 戻り値: 0 = len が 0 以下で何も読まなかった、1 = 1 バイト読んだ (len が 2 以上でも 1)
 int _read(int, char *buf, int len) {
     if (len <= 0) return 0;
     std::uint8_t byte = 0;
@@ -104,6 +116,9 @@ int _read(int, char *buf, int len) {
     return 1;
 }
 
+// newlib の malloc / new が使うヒープの拡張。_end からスタック下端 (_stack_bottom) までを順に切り出す。
+// 引数: incr = ヒープを増やすバイト数
+// 戻り値: 拡張前のヒープ末尾へのポインタ。_stack_bottom を超えるときは errno = ENOMEM にして (void *)-1
 void *_sbrk(ptrdiff_t incr) {
     static char *brk = &_end;
     if (brk + incr > &_stack_bottom) {
@@ -115,7 +130,9 @@ void *_sbrk(ptrdiff_t incr) {
     return prev;
 }
 
-// 以下は newlib が要求する未使用シスコールのスタブ
+// 以下は newlib が要求する未使用シスコールのスタブ。引数は使わない。
+// 引数: 無視する (_close / _isatty は fd、_fstat は fd と stat 構造体のポインタ、_lseek は fd・offset・whence)
+// 戻り値: _close / _fstat は -1 (失敗)、_isatty は 1 (常に端末とみなす)、_lseek は 0
 int _close(int) { return -1; }
 int _fstat(int, void *) { return -1; }
 int _isatty(int) { return 1; }
@@ -142,6 +159,7 @@ void Board::init() {
 std::uint32_t millis() {
     constexpr std::uint32_t kTicksPerMs = kSysClockHz / 1000;
     const std::uint32_t now = reg(kStkCntl);
+    // 前回との差 (32 ビットの引き算なので折り返しても正しい) を端数に足し、1ms 分ごとに g_millis へ繰り上げる
     g_millis_rem += now - g_millis_last;
     g_millis_last = now;
     g_millis += g_millis_rem / kTicksPerMs;

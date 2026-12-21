@@ -1,3 +1,5 @@
+// FLAC デコーダの実装。dr_flac のコールバックを ByteSource と Arena につなぐ。
+
 #include "flac_decoder.hpp"
 
 #include "arena.hpp"
@@ -7,10 +9,20 @@ namespace decode {
 
 namespace {
 
+// dr_flac のコールバックの user 引数から ByteSource を取り出す。
+// 引数: user = drflac_open() に渡した ByteSource へのポインタ
+// 戻り値: その ByteSource の参照
 ByteSource &source(void *user) { return *static_cast<ByteSource *>(user); }
 
+// dr_flac の読み出しコールバック。
+// 引数: user = ByteSource へのポインタ、buf = 読み込み先 (出力)、len = 読みたいバイト数
+// 戻り値: 読めたバイト数 (0 = 終端またはエラー)
 size_t on_read(void *user, void *buf, size_t len) { return source(user).read(buf, len); }
 
+// dr_flac のシークコールバック。基準位置 + offset がファイル範囲外なら失敗にする。
+// 引数: user = ByteSource へのポインタ、offset = 基準位置からのバイト数 (負も可)、
+//       origin = 基準位置 (DRFLAC_SEEK_SET / CUR / END)
+// 戻り値: DRFLAC_TRUE = 成功、DRFLAC_FALSE = 範囲外またはシーク失敗
 drflac_bool32 on_seek(void *user, int offset, drflac_seek_origin origin) {
     ByteSource &s = source(user);
     std::int64_t base = 0;
@@ -21,16 +33,30 @@ drflac_bool32 on_seek(void *user, int offset, drflac_seek_origin origin) {
     return s.seek(static_cast<std::uint32_t>(pos)) ? DRFLAC_TRUE : DRFLAC_FALSE;
 }
 
+// dr_flac の現在位置取得コールバック。
+// 引数: user = ByteSource へのポインタ、cursor = 現在位置の書き込み先 (出力、先頭からのバイト数)
+// 戻り値: 常に DRFLAC_TRUE
 drflac_bool32 on_tell(void *user, drflac_int64 *cursor) {
     *cursor = source(user).tell();
     return DRFLAC_TRUE;
 }
 
+// dr_flac のメモリ確保コールバック (Arena から確保する)。
+// 引数: sz = 要求サイズ (バイト)、第 2 引数 = 未使用
+// 戻り値: 確保した領域の先頭 (足りなければ nullptr)
 void *on_malloc(size_t sz, void *) { return Arena::alloc(sz); }
+
+// dr_flac の再確保コールバック (Arena::realloc)。
+// 引数: p = 既存の領域 (nullptr 可)、sz = 新しいサイズ (バイト)、第 3 引数 = 未使用
+// 戻り値: 新しい領域の先頭 (足りなければ nullptr)
 void *on_realloc(void *p, size_t sz, void *) { return Arena::realloc(p, sz); }
+
+// dr_flac の解放コールバック (Arena::free。直近の確保分だけ回収される)。
+// 引数: p = 解放する領域 (nullptr 可)、第 2 引数 = 未使用
+// 戻り値: なし
 void on_free(void *p, void *) { Arena::free(p); }
 
-constexpr std::int32_t kLow8 = ~static_cast<std::int32_t>(0xFF);
+constexpr std::int32_t kLow8 = ~static_cast<std::int32_t>(0xFF);  // 下位 8bit を落とすマスク (24bit 左詰め用)
 
 }  // namespace
 

@@ -1,3 +1,4 @@
+// SoC 内蔵 I2C (I2C1 / I2C2) のマスタ実装。STAR1 / STAR2 のフラグをポーリングして転送する。
 #include "i2c_master.hpp"
 
 #include "../board.hpp"
@@ -10,7 +11,7 @@ using namespace hw;
 constexpr std::uintptr_t kI2c1Base = 0x40005400;
 constexpr std::uintptr_t kI2c2Base = 0x40005800;
 
-// レジスタオフセット
+// レジスタオフセット (CTLR1 / CTLR2 / DATAR / STAR1 / STAR2 / CKCFGR / RTR)
 constexpr std::uintptr_t kCtlr1 = 0x00;
 constexpr std::uintptr_t kCtlr2 = 0x04;
 constexpr std::uintptr_t kDatar = 0x10;
@@ -20,11 +21,11 @@ constexpr std::uintptr_t kCkcfgr = 0x1C;
 constexpr std::uintptr_t kRtr = 0x20;
 
 // CTLR1
-constexpr std::uint32_t kCtlr1Pe = 1u << 0;
-constexpr std::uint32_t kCtlr1Start = 1u << 8;
-constexpr std::uint32_t kCtlr1Stop = 1u << 9;
-constexpr std::uint32_t kCtlr1Ack = 1u << 10;
-constexpr std::uint32_t kCtlr1Swrst = 1u << 15;
+constexpr std::uint32_t kCtlr1Pe = 1u << 0;      // ペリフェラル有効
+constexpr std::uint32_t kCtlr1Start = 1u << 8;   // START 条件の送出
+constexpr std::uint32_t kCtlr1Stop = 1u << 9;    // STOP 条件の送出
+constexpr std::uint32_t kCtlr1Ack = 1u << 10;    // 受信バイトに ACK を返す
+constexpr std::uint32_t kCtlr1Swrst = 1u << 15;  // ソフトウェアリセット
 
 // STAR1
 constexpr std::uint32_t kStar1Sb = 1u << 0;     // START 送出済み
@@ -37,26 +38,36 @@ constexpr std::uint32_t kStar1Af = 1u << 10;    // NACK 検出
 constexpr std::uint32_t kStar1ErrMask = kStar1Berr | kStar1Af;
 
 // STAR2
-constexpr std::uint32_t kStar2Busy = 1u << 1;
+constexpr std::uint32_t kStar2Busy = 1u << 1;  // バスビジー
 
 // CKCFGR
-constexpr std::uint32_t kCkcfgrFastMode = 1u << 15;
+constexpr std::uint32_t kCkcfgrFastMode = 1u << 15;  // Fast mode (400kHz) を選ぶ
 
+// I2C バスに対応するレジスタ群の先頭アドレスを返す。
+// 引数: bus = I2C バス
+// 戻り値: そのバスのレジスタ先頭アドレス
 constexpr std::uintptr_t base_of(I2cBus bus) {
     return bus == I2cBus::kI2c1 ? kI2c1Base : kI2c2Base;
 }
 
+// I2C バスのレジスタへの volatile 参照を返す。
+// 引数: bus = I2C バス、off = レジスタのオフセット (kCtlr1 など)
+// 戻り値: そのレジスタへの volatile 参照
 inline volatile std::uint32_t &r(I2cBus bus, std::uintptr_t off) {
     return reg(base_of(bus) + off);
 }
 
 // STAR2 を読み捨てる (ADDR フラグ解除のため STAR1 → STAR2 の順に読む必要がある)
+// 引数: bus = I2C バス
+// 戻り値: なし
 void clear_addr_flag(I2cBus bus) {
     const std::uint32_t star2 = r(bus, kStar2);
     static_cast<void>(star2);
 }
 
 // フラグが立つまで待つ。エラーフラグ検出またはタイムアウトで false
+// 引数: bus = I2C バス、flag = 待つ STAR1 のビット (kStar1Sb など)
+// 戻り値: true = flag が立った、false = エラーフラグ (バスエラー / NACK) を検出、または kSpinLimit 回待っても立たない
 bool wait_flag(I2cBus bus, std::uint32_t flag) {
     for (std::uint32_t i = 0; i < kSpinLimit; ++i) {
         const std::uint32_t s = r(bus, kStar1);
@@ -66,6 +77,9 @@ bool wait_flag(I2cBus bus, std::uint32_t flag) {
     return false;
 }
 
+// バスのビジーが解除されるまで待つ。
+// 引数: bus = I2C バス
+// 戻り値: true = ビジーが解除された、false = kSpinLimit 回待ってもビジーのまま
 bool wait_not_busy(I2cBus bus) {
     for (std::uint32_t i = 0; i < kSpinLimit; ++i) {
         if (!(r(bus, kStar2) & kStar2Busy)) return true;
@@ -74,11 +88,16 @@ bool wait_not_busy(I2cBus bus) {
 }
 
 // 異常終了時: STOP を送ってエラーフラグを消す
+// 引数: bus = I2C バス
+// 戻り値: なし
 void abort_transfer(I2cBus bus) {
     r(bus, kCtlr1) |= kCtlr1Stop;
     r(bus, kStar1) = 0;
 }
 
+// START を送り、7bit アドレス + R/W ビットを送って、ADDR フラグ (アドレスへの ACK) を待つ。
+// 引数: bus = I2C バス、addr7 = 7bit スレーブアドレス、read = true で読み出し (R/W=1)、false で書き込み
+// 戻り値: true = アドレスに ACK が返った、false = エラー・NACK・タイムアウト
 bool send_address(I2cBus bus, std::uint8_t addr7, bool read) {
     r(bus, kCtlr1) |= kCtlr1Start;
     if (!wait_flag(bus, kStar1Sb)) return false;
@@ -86,6 +105,9 @@ bool send_address(I2cBus bus, std::uint8_t addr7, bool read) {
     return wait_flag(bus, kStar1Addr);
 }
 
+// データを 1 バイトずつ送り、最後に BTF (バイト転送完了) を待つ。
+// 引数: bus = I2C バス、data = 送信データ、len = 送信バイト数
+// 戻り値: true = 全バイト送信完了、false = エラー・NACK・タイムアウト
 bool send_bytes(I2cBus bus, const std::uint8_t *data, std::size_t len) {
     for (std::size_t i = 0; i < len; ++i) {
         if (!wait_flag(bus, kStar1Txe)) return false;
@@ -147,6 +169,7 @@ bool i2c_write_read(I2cBus bus, std::uint8_t addr7, const std::uint8_t *wdata, s
                     std::uint8_t *rdata, std::size_t rlen) {
     if (rlen == 0 || !wait_not_busy(bus)) return false;
 
+    // 書き込みフェーズ (レジスタ番号などを送る)。BTF を待ってから Repeated START へ進む
     if (!send_address(bus, addr7, false)) {
         abort_transfer(bus);
         return false;
@@ -157,6 +180,7 @@ bool i2c_write_read(I2cBus bus, std::uint8_t addr7, const std::uint8_t *wdata, s
         return false;
     }
 
+    // 読み出しフェーズ (Repeated START)
     r(bus, kCtlr1) |= kCtlr1Ack;
     if (!send_address(bus, addr7, true)) {
         abort_transfer(bus);

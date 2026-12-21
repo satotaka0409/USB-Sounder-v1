@@ -1,3 +1,4 @@
+// SSD1306 / SSD1309 の I2C 制御の実装 (公開関数の説明は ssd1306.hpp)。
 #include "ssd1306.hpp"
 
 #include <cstddef>
@@ -8,6 +9,8 @@ namespace {
 constexpr std::size_t kChunk = 16;  // 1 回の転送で送るデータ数
 
 // コマンド列を 1 回の I2C 転送で送る (先頭にコマンド用コントロールバイトを付ける)
+// 引数: cmds = コマンド列 (NULL 不可)、len = コマンド列のバイト数 (最大 31)
+// 戻り値: true = 送信成功、false = len が大きすぎる、または I2C 転送に失敗
 bool commands(const std::uint8_t *cmds, std::size_t len) {
     std::uint8_t buf[32];
     if (len + 1 > sizeof buf) return false;
@@ -17,6 +20,8 @@ bool commands(const std::uint8_t *cmds, std::size_t len) {
 }
 
 // ページアドレッシングで、書き込み先を指定ページの先頭列にする
+// 引数: page = ページ番号 (0〜kPages-1。範囲チェックは呼び出し側で行う)
+// 戻り値: true = 送信成功、false = I2C 転送に失敗
 bool set_page_position(unsigned page) {
     const std::uint8_t cmds[] = {static_cast<std::uint8_t>(kSetPageStart + page), kSetColLow,
                                  kSetColHigh};
@@ -25,7 +30,7 @@ bool set_page_position(unsigned page) {
 
 }  // namespace
 
-// 1 ページ分 (128 バイト) を kChunk バイトずつに分けて転送する
+// 範囲外のページは書かずに失敗を返す。1 ページ分 (128 バイト) を kChunk バイトずつに分けて転送する
 bool write_page(unsigned page, const std::uint8_t *data) {
     if (page >= kPages || !set_page_position(page)) return false;
     std::uint8_t buf[kChunk + 1];
@@ -37,7 +42,7 @@ bool write_page(unsigned page, const std::uint8_t *data) {
     return true;
 }
 
-// 全ページを 0 で埋めて消灯状態にする
+// 全ページに 0 を書く
 bool clear() {
     static const std::uint8_t kBlank[kWidth] = {};
     for (unsigned page = 0; page < kPages; ++page) {
@@ -55,7 +60,7 @@ bool scroll(ScrollDirection dir, unsigned start_page, unsigned end_page, ScrollS
         static_cast<std::uint8_t>(start_page),
         static_cast<std::uint8_t>(speed),
         static_cast<std::uint8_t>(end_page),
-        0x00, 0xFF,  // 水平スクロール用のダミーバイト
+        0x00, 0xFF,  // 水平スクロール用のダミーバイト (0x00 と 0xFF)
         kActivateScroll,
     };
     return commands(cmds, sizeof cmds);

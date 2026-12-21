@@ -1,5 +1,7 @@
+// io::ch32v305 の実装。pins.hpp のピン割り当てに従って GPIO を設定する。
 #include "ch32v305.hpp"
 
+#include "../board.hpp"
 #include "pins.hpp"
 
 namespace io::ch32v305 {
@@ -21,6 +23,9 @@ void init() {
     gpio_config(pins::kSdDetPort, pins::kSdDetPin, kGpioInPull);
     gpio_write(pins::kSdDetPort, pins::kSdDetPin, pins::kSdDetActiveLow);  // ODR=1 でプルアップ、0 でプルダウン
 
+    // VBUS 検出は外付けの分圧抵抗で決まるので、フローティング入力にする (内蔵プルは付けない)
+    gpio_config(pins::kVbusDetPort, pins::kVbusDetPin, kGpioInFloat);
+
     // 出力にする前に Low を書いて、±9V をシャットダウンのままにする
     gpio_write(pins::kPwrEnPort, pins::kPwrEnPin, false);
     gpio_config(pins::kPwrEnPort, pins::kPwrEnPin, kGpioOutPp);
@@ -32,6 +37,16 @@ void init() {
 
 void set_pwr_en(bool on) {
     hw::gpio_write(pins::kPwrEnPort, pins::kPwrEnPin, on);
+}
+
+bool vbus_present() {
+    constexpr std::uintptr_t kGpioIndr = 0x08;  // GPIO 入力データレジスタ (INDR) のオフセット
+    // 接続直後のチャタリングや分圧の C (0.1µF) の充電を避けて、数 ms の間 High が続くときだけ接続とみなす
+    for (int i = 0; i < 5; ++i) {
+        if (!(hw::reg(hw::gpio_base(pins::kVbusDetPort) + kGpioIndr) & (1u << pins::kVbusDetPin))) return false;
+        board::delay_ms(1);
+    }
+    return true;
 }
 
 }  // namespace io::ch32v305

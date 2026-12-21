@@ -89,6 +89,8 @@ add_library(usb_sounder_chips STATIC
     src/app/game_mode.cpp
     src/app/menu.cpp
     src/app/sd_player_mode.cpp
+    src/app/dac_adc_mode.cpp
+    src/app/bypass_mode.cpp
     src/app/flash_mode.cpp
     src/flash_store/flash_store.cpp
     src/flash_store/settings_log.cpp

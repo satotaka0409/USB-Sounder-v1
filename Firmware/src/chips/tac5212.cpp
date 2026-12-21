@@ -1,3 +1,4 @@
+// TAC5212 (オーディオ CODEC) の I2C 初期化・スリープの実装 (公開関数の説明は tac5212.hpp)。
 #include "tac5212.hpp"
 
 #include "../board.hpp"
@@ -5,7 +6,9 @@
 namespace chips::tac5212 {
 namespace {
 
-// レジスタ 1 バイト書き込み
+// レジスタ 1 バイト書き込み (Book0 Page0)
+// 引数: reg = レジスタアドレス、value = 書き込む値
+// 戻り値: true = I2C 書き込み成功、false = 失敗
 bool wr(std::uint8_t reg, std::uint8_t value) {
     return io::i2c_write_reg(kBus, kI2cAddr, reg, value);
 }
@@ -13,7 +16,7 @@ bool wr(std::uint8_t reg, std::uint8_t value) {
 }  // namespace
 
 // CODEC を 192kHz / I2S 32bit で動作させる。status を渡すとパワーアップ後のステータスを読み出す
-bool init(Status *status) {
+bool init(Status *status, bool mono) {
     io::i2c_init(kBus);
 
     // 1. ソフトウェアリセット → スリープ解除
@@ -37,6 +40,7 @@ bool init(Status *status) {
     }
     ok &= wr(kClkCfg0, kSampRate192k);
     ok &= wr(kPasiCfg0, kPasiFormatI2s | kPasiWlen32);
+    ok &= wr(kPasiRxCh2Cfg, kPasiRxChEn | (mono ? kPasiRxCh2SlotMono : kPasiRxCh2SlotStereo));
 
     // 3. 入出力設定: 入力はシングルエンド、出力 OUT1/OUT2 は DAC の差動出力
     ok &= wr(kAdcCh1Cfg0, kAdcInSingleEnded);
@@ -57,7 +61,7 @@ bool init(Status *status) {
     return true;
 }
 
-// スリープに入れる (低消費電力)
+// スリープに入れる (低消費電力)。音量のランプダウンは行わない
 bool sleep() {
     const bool ok = wr(kDevMiscCfg, 0);
     board::delay_ms(kConfigWaitMs);

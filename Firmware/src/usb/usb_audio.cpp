@@ -1,3 +1,6 @@
+// UsbAudioDevice の実装 (UAC2 のディスクリプタ、AudioControl のクラスリクエスト、フィードバック / 録音パケットの送信)。
+// 仕様: USB Audio Class 2.0 のディスクリプタ / リクエスト定義。
+
 #include "usb_audio.hpp"
 
 #include <cstring>
@@ -14,17 +17,18 @@ constexpr std::uint8_t kIdPlayOut = 4;  // 出力ターミナル (スピーカ)
 constexpr std::uint8_t kIdCapIn = 5;    // 入力ターミナル (ライン入力)
 constexpr std::uint8_t kIdCapOut = 6;   // 出力ターミナル (USB ストリーム)
 
+// インターフェース番号
 constexpr std::uint8_t kItfControl = 0;
 constexpr std::uint8_t kItfPlayback = 1;
 constexpr std::uint8_t kItfCapture = 2;
 
-// クラス固有リクエスト
-constexpr std::uint8_t kReqCur = 0x01;
-constexpr std::uint8_t kReqRange = 0x02;
-constexpr std::uint8_t kCsSamFreq = 0x01;
-constexpr std::uint8_t kCsClockValid = 0x02;
-constexpr std::uint8_t kFuMute = 0x01;
-constexpr std::uint8_t kFuVolume = 0x02;
+// クラス固有リクエスト (UAC2 の bRequest / コントロールセレクタ)
+constexpr std::uint8_t kReqCur = 0x01;       // CUR
+constexpr std::uint8_t kReqRange = 0x02;     // RANGE
+constexpr std::uint8_t kCsSamFreq = 0x01;    // CS_SAM_FREQ_CONTROL (クロックソース)
+constexpr std::uint8_t kCsClockValid = 0x02; // CS_CLOCK_VALID_CONTROL (クロックソース)
+constexpr std::uint8_t kFuMute = 0x01;       // FU_MUTE_CONTROL (フィーチャユニット)
+constexpr std::uint8_t kFuVolume = 0x02;     // FU_VOLUME_CONTROL (フィーチャユニット)
 
 // 音量範囲 -90dB〜0dB、刻み 1dB (1/256 dB 単位)
 constexpr std::int16_t kVolMin = -90 * 256;
@@ -34,9 +38,10 @@ constexpr std::int16_t kVolRes = 256;
 constexpr std::uint16_t kVid = 0x1209;  // 仮の値 (製品化時に取得し直すこと)
 constexpr std::uint16_t kPid = 0x0001;
 
-constexpr std::uint16_t kAcTotal = 93;
-constexpr std::uint16_t kConfigTotal = 236;
+constexpr std::uint16_t kAcTotal = 93;       // AudioControl のクラス固有ディスクリプタ (ヘッダ自身を含む) の合計長
+constexpr std::uint16_t kConfigTotal = 236;  // 構成ディスクリプタ全体の長さ (wTotalLength)
 
+// デバイスディスクリプタ (USB 2.0 の標準デバイスディスクリプタ)
 constexpr std::uint8_t kDeviceDesc[] = {
     18, kDescDevice,
     USB_LE16(0x0200),  // bcdUSB
@@ -50,13 +55,17 @@ constexpr std::uint8_t kDeviceDesc[] = {
 };
 
 // 録音 / 再生で共通のストリーミングインターフェース記述 (alt1)
+// AS_GENERAL: クラス固有 AS インターフェース (bTerminalLink = link、bFormatType = 1、PCM、2ch、L/R)
+// AS_FORMAT: Format Type I (bSubslotSize = subslot バイト、bBitResolution = bits)
+// AS_CS_EP: クラス固有の等時エンドポイント記述 (制御なし)
 #define AS_GENERAL(link)                                                                      \
     16, kDescCsInterface, 0x01, (link), 0x00, 0x01, USB_LE32(0x00000001), 2, USB_LE32(0x3), 0
 #define AS_FORMAT(subslot, bits) 6, kDescCsInterface, 0x02, 0x01, (subslot), (bits)
 #define AS_CS_EP 8, kDescCsEndpoint, 0x01, 0x00, 0x00, 0x00, USB_LE16(0)
 
+// 構成ディスクリプタ全体 (IAD、AudioControl、再生 / 録音の AudioStreaming)
 constexpr std::uint8_t kConfigDesc[] = {
-    // 構成
+    // 構成 (3 インターフェース、構成値 1、バスパワー、最大 100mA)
     9, kDescConfig, USB_LE16(kConfigTotal), 3, 1, 0, 0x80, 50,
     // IAD (UAC2 の 3 インターフェースをまとめる)
     8, kDescInterfaceAssoc, kItfControl, 3, 0x01, 0x00, 0x20, 0,
@@ -81,8 +90,10 @@ constexpr std::uint8_t kConfigDesc[] = {
     9, kDescInterface, kItfPlayback, 1, 2, 0x01, 0x02, 0x20, 0,
     AS_GENERAL(kIdPlayIn),
     AS_FORMAT(3, 24),
+    // 等時 OUT (非同期)、最大 kMaxPacket バイト、bInterval 1 (ハイスピードで 125us ごと)
     7, kDescEndpoint, UsbAudioDevice::kEpPlayback, 0x05, USB_LE16(UsbAudioDevice::kMaxPacket), 1,
     AS_CS_EP,
+    // フィードバック (等時 IN、4B、bInterval 4 = 2^(4-1) マイクロフレーム = 1ms)
     7, kDescEndpoint, UsbAudioDevice::kEpFeedback, 0x11, USB_LE16(4), 4,
 
     // 録音 AudioStreaming alt0 / alt1
@@ -90,6 +101,7 @@ constexpr std::uint8_t kConfigDesc[] = {
     9, kDescInterface, kItfCapture, 1, 1, 0x01, 0x02, 0x20, 0,
     AS_GENERAL(kIdCapOut),
     AS_FORMAT(3, 24),
+    // 等時 IN (非同期)、最大 kMaxPacket バイト、bInterval 1
     7, kDescEndpoint, UsbAudioDevice::kEpCapture, 0x05, USB_LE16(UsbAudioDevice::kMaxPacket), 1,
     AS_CS_EP,
 };
@@ -97,10 +109,16 @@ constexpr std::uint8_t kConfigDesc[] = {
 static_assert(sizeof(kDeviceDesc) == 18, "device descriptor size");
 static_assert(sizeof(kConfigDesc) == kConfigTotal, "config descriptor size");
 
+// v の下位 bytes バイトを、リトルエンディアンで p へ書く。
+// 引数: p = 書き込み先 (出力。bytes バイト以上)、v = 値、bytes = 書くバイト数 (1〜4)
+// 戻り値: なし
 void put_le(std::uint8_t *p, std::uint32_t v, unsigned bytes) {
     for (unsigned i = 0; i < bytes; ++i) p[i] = static_cast<std::uint8_t>(v >> (8 * i));
 }
 
+// p からリトルエンディアンの bytes バイトを読んで値にする。
+// 引数: p = 読み出し元 (bytes バイト以上)、bytes = 読むバイト数 (1〜4)
+// 戻り値: 読んだ値 (符号なし)
 std::uint32_t get_le(const std::uint8_t *p, unsigned bytes) {
     std::uint32_t v = 0;
     for (unsigned i = 0; i < bytes; ++i) v |= static_cast<std::uint32_t>(p[i]) << (8 * i);
@@ -213,6 +231,7 @@ ControlResult UsbAudioDevice::on_control_in(const SetupPacket &s, const std::uin
     if (s.type() != kReqTypeClass || s.recipient() != kRecipientInterface) return ControlResult::kStall;
     if ((s.index & 0xFF) != kItfControl) return ControlResult::kStall;
 
+    // wIndex = 上位がエンティティ ID、下位がインターフェース。wValue = 上位がコントロールセレクタ、下位がチャンネル
     const std::uint8_t entity = static_cast<std::uint8_t>(s.index >> 8);
     const std::uint8_t cs = static_cast<std::uint8_t>(s.value >> 8);
     const std::uint8_t ch = static_cast<std::uint8_t>(s.value & 0xFF);
@@ -240,7 +259,7 @@ ControlResult UsbAudioDevice::on_control_in(const SetupPacket &s, const std::uin
             len = 1;
             return ControlResult::kOk;
         }
-    } else if (entity == kIdFeature && ch == 0) {
+    } else if (entity == kIdFeature && ch == 0) {  // ch = 0 はマスタ
         if (cs == kFuMute && s.request == kReqCur) {
             ctl_buf_[0] = mute_ ? 1 : 0;
             len = 1;
@@ -267,6 +286,7 @@ ControlResult UsbAudioDevice::on_control_out(const SetupPacket &s, const std::ui
     if (s.type() != kReqTypeClass || s.recipient() != kRecipientInterface) return ControlResult::kStall;
     if ((s.index & 0xFF) != kItfControl || s.request != kReqCur) return ControlResult::kStall;
 
+    // wIndex / wValue の読み方は on_control_in() と同じ
     const std::uint8_t entity = static_cast<std::uint8_t>(s.index >> 8);
     const std::uint8_t cs = static_cast<std::uint8_t>(s.value >> 8);
     const std::uint8_t ch = static_cast<std::uint8_t>(s.value & 0xFF);

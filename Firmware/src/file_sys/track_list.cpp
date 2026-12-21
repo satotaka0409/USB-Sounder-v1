@@ -1,3 +1,5 @@
+// TrackList の実装。ディレクトリを再帰的にたどって音声ファイルのパスを集め、索引を並べ替える。
+
 #include "track_list.hpp"
 
 #include <cstring>
@@ -5,11 +7,17 @@
 namespace file_sys {
 namespace {
 
-constexpr std::size_t kMaxBufferSize = 0xFFFE;
-constexpr std::size_t kOffsetBytes = sizeof(std::uint16_t);
+constexpr std::size_t kMaxBufferSize = 0xFFFE;  // 索引を uint16_t で持つため、使えるバッファの上限
+constexpr std::size_t kOffsetBytes = sizeof(std::uint16_t);  // 索引 1 件のバイト数
 
+// ASCII の英大文字を小文字にする。
+// 引数: c = 文字
+// 戻り値: 小文字にした文字 (英大文字以外はそのまま)
 char lower(char c) { return c >= 'A' && c <= 'Z' ? static_cast<char>(c - 'A' + 'a') : c; }
 
+// ASCII の大文字小文字を区別せずに文字列が等しいか比べる。
+// 引数: a, b = NUL 終端の文字列
+// 戻り値: true = 等しい
 bool equals_ignore_case(const char *a, const char *b) {
     for (; *a && *b; ++a, ++b) {
         if (lower(*a) != lower(*b)) return false;
@@ -17,7 +25,9 @@ bool equals_ignore_case(const char *a, const char *b) {
     return *a == *b;
 }
 
-// ASCII の大文字小文字を区別せず、UTF-8 のバイト順で比べる
+// ASCII の大文字小文字を区別せず、UTF-8 のバイト順で比べる。
+// 引数: a, b = NUL 終端の文字列
+// 戻り値: a < b なら負、等しければ 0、a > b なら正 (-1 / 0 / 1)
 int compare(const char *a, const char *b) {
     for (; *a && *b; ++a, ++b) {
         const unsigned char ca = static_cast<unsigned char>(lower(*a));
@@ -28,6 +38,9 @@ int compare(const char *a, const char *b) {
     return *a ? 1 : -1;
 }
 
+// 拡張子が mp3 / flac / wav (大文字小文字を区別しない) か調べる。
+// 引数: name = NUL 終端のファイル名 (パスでも可。最後の '.' 以降を拡張子とする)
+// 戻り値: true = 音声ファイル、false = それ以外 (拡張子なしを含む)
 bool is_audio(const char *name) {
     const char *dot = std::strrchr(name, '.');
     if (!dot) return false;

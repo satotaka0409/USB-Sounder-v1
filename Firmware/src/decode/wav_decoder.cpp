@@ -1,3 +1,5 @@
+// WAV デコーダの実装。RIFF のチャンクを辿り、PCM / float を 24bit 左詰めのステレオへ変換する。
+
 #include "wav_decoder.hpp"
 
 #include <cstring>
@@ -10,11 +12,18 @@ namespace {
 
 constexpr std::size_t kBufSize = 2048;  // 入力バッファ。1 フレーム (最大 8B) の倍数にする
 
-constexpr std::uint16_t kFormatPcm = 1;
-constexpr std::uint16_t kFormatFloat = 3;
-constexpr std::uint16_t kFormatExtensible = 0xFFFE;
+constexpr std::uint16_t kFormatPcm = 1;  // WAVE_FORMAT_PCM
+constexpr std::uint16_t kFormatFloat = 3;  // WAVE_FORMAT_IEEE_FLOAT
+constexpr std::uint16_t kFormatExtensible = 0xFFFE;  // WAVE_FORMAT_EXTENSIBLE (実際の形式は SubFormat GUID の先頭)
 
+// リトルエンディアンの 16bit 値を読む。
+// 引数: p = 2 バイト以上の読み出し元 (アライン不要)
+// 戻り値: 読んだ値
 inline std::uint16_t le16(const std::uint8_t *p) { return static_cast<std::uint16_t>(p[0] | (p[1] << 8)); }
+
+// リトルエンディアンの 32bit 値を読む。
+// 引数: p = 4 バイト以上の読み出し元 (アライン不要)
+// 戻り値: 読んだ値
 inline std::uint32_t le32(const std::uint8_t *p) {
     return static_cast<std::uint32_t>(p[0]) | (static_cast<std::uint32_t>(p[1]) << 8) |
            (static_cast<std::uint32_t>(p[2]) << 16) | (static_cast<std::uint32_t>(p[3]) << 24);
@@ -22,13 +31,14 @@ inline std::uint32_t le32(const std::uint8_t *p) {
 
 }  // namespace
 
+// 読み出し用の作業データ。Arena 上に 1 つだけ確保する。
 struct WavDecoder::Impl {
-    std::uint32_t data_start;
+    std::uint32_t data_start;  // data チャンクの本体の先頭 (ファイル先頭からのバイト位置)
     std::uint64_t remain;  // 残りフレーム数
-    std::uint32_t frame_bytes;
+    std::uint32_t frame_bytes;  // 1 フレームのバイト数 (チャンネル数 x ビット数 / 8)
     std::uint16_t format;  // kFormatPcm / kFormatFloat
-    std::uint16_t bits;
-    std::uint8_t buf[kBufSize];
+    std::uint16_t bits;  // 1 サンプルのビット数 (8 / 16 / 24 / 32)
+    std::uint8_t buf[kBufSize];  // 入力バッファ
 };
 
 bool WavDecoder::open(ByteSource &src) {
@@ -44,7 +54,7 @@ bool WavDecoder::open(ByteSource &src) {
     std::uint32_t rate = 0;
     bool have_fmt = false;
     std::uint32_t pos = 12;
-    for (;;) {
+    for (;;) {  // RIFF ヘッダの次から、チャンクを順に辿って fmt と data を探す
         std::uint8_t c[8];
         if (!src.seek(pos) || src.read(c, sizeof c) != sizeof c) return false;
         const std::uint32_t len = le32(c + 4);

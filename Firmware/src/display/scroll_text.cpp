@@ -1,3 +1,4 @@
+// 文字列 1 行ぶんのビットマップ (ScrollText)。宣言は scroll_text.hpp。
 #include "scroll_text.hpp"
 
 #include "font.hpp"

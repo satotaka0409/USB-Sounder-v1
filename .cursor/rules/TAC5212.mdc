@@ -35,6 +35,7 @@ TAC5212 はアナログ基板の U5。回路の正は `Circuit/USB-Sounder-v1_an
 - シリアルオーディオ: PASI_FORMAT (P0_R26 bit7:6) = 01b (I2S)、PASI_WLEN (bit5:4) = 10b (24bit) または 11b (32bit、既定)。24bit データを 32bit スロットに格納し、BCLK/FSYNC 比は 64 (192kHz 時 BCLK = 12.288MHz)。
 - TAC5212 が I2S コントローラ (マスタ)、MCU がスレーブ。MCU 側は PB12 (WS) / PB13 (CK) を入力で使う。基板間は J8 / J3 の 7 番 (PB12 ↔ FSYNC) と 2 番 (PB13 ↔ BCLK)。
 - 測定器モードでは DAC 出力だけ使い、ADC は使わない (MCU 内蔵 ADC を使う)。
+- DAC の左右 (チャンネル 1 / 2) は、PASI_RX_CH1_CFG (P0_R40) / PASI_RX_CH2_CFG (P0_R41、既定 0x21) の bit4:0 で I2S のスロットに割り当てる。ゲームモードはモノラルなので、チャンネル 2 のスロットを 0 (左) にして、左のデータを左右に出す (`tac5212::init(status, mono=true)`)。ゲーム以外は既定のまま (左右別データ)。データシートの記述からの設定で、実機では未確認
 - 起動シーケンス (データシート 7.4):
   1. 電源投入 → SW_RESET (P0_R1 bit0=1) → SLEEP_ENZ=1 (P0_R2 bit0)、SLEEP_EXIT_VREF_EN (bit3) を必要に応じて設定。
   2. 2ms 待つ (係数/チャンネル設定は 10ms)。

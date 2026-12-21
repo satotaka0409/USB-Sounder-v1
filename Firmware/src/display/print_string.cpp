@@ -1,3 +1,4 @@
+// Display の輝度つき描画 (plot_gray) と文字列描画 (print_string / draw_text / text_width)。宣言は display.hpp。
 #include "display.hpp"
 #include "font.hpp"
 
