@@ -4,11 +4,11 @@
 
 namespace io::pins {
 
-// ±9V LDO の EN (PWR_EN)。R8 100Ω → LT3045、R5 100Ω → LT3094。R63 47kΩ で DGND へプルダウン。
+// ±9V LDO の EN (PWR_EN、PB4)。アナログ基板の R1 / R3 (各 4.7kΩ) → LT3094 / LT3045。プルダウンは無い。
 constexpr hw::Port kPwrEnPort = hw::kPortB;
-constexpr unsigned kPwrEnPin = 5;
+constexpr unsigned kPwrEnPin = 4;
 
-// TAC5212 の GPO1 (R40 22Ω)。外付けプルアップは無いので内蔵プルアップ入力にする。
+// TAC5212 の GPO1 (アナログ基板の R18 22Ω)。外付けプルアップは無いので内蔵プルアップ入力にする。
 constexpr hw::Port kCodecGpoPort = hw::kPortB;
 constexpr unsigned kCodecGpoPin = 0;
 

@@ -12,10 +12,10 @@ enum class Spi1Clock : std::uint8_t {
     kPclkDiv4 = 1,
     kPclkDiv8 = 2,
     kPclkDiv16 = 3,
-    kPclkDiv32 = 4,   // 8MHz 時 250kHz (SD カード初期化向け)
+    kPclkDiv32 = 4,
     kPclkDiv64 = 5,
     kPclkDiv128 = 6,
-    kPclkDiv256 = 7,
+    kPclkDiv256 = 7,  // PCLK2 72MHz 時 281kHz (SD カード初期化向け。400kHz 以下)
 };
 
 void spi1_init(Spi1Clock clock);

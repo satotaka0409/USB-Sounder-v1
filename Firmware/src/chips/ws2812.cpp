@@ -48,7 +48,7 @@ constexpr std::uint32_t kDmaCfgrMsize16 = 1u << 10;
 constexpr std::uint32_t kDmaFlagsCh = 0xFu << (4 * (kDmaCh - 1));  // GIF/TCIF/HTIF/TEIF
 constexpr std::uint32_t kDmaTcifCh = 1u << (4 * (kDmaCh - 1) + 1);
 
-constexpr std::uint32_t kPeriodTicks = board::kSysClockHz / kBitRateHz;
+constexpr std::uint32_t kPeriodTicks = board::kTim1ClockHz / kBitRateHz;
 constexpr std::uint16_t kCcr0 = (kPeriodTicks * kDuty0Percent + 50) / 100;
 constexpr std::uint16_t kCcr1 = (kPeriodTicks * kDuty1Percent + 50) / 100;
 

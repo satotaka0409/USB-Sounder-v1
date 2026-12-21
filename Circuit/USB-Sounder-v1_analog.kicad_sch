@@ -1221,6 +1221,362 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "USB-Sounder:MKS2C042201K00"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.254 1.778 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "2.2u"
+				(at 0.254 -2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W7.2_P5.00mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "WIMA MKS2 2.2uF 63VDC 10% metallized PET film capacitor, 7.2 x 7.2 x 13mm, pitch 5mm. Audio coupling."
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "WIMA"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "MKS2C042201K00KSSD"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "capacitor cap film WIMA MKS2"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "WIMA_MKS2*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MKS2C042201K00_0_1"
+				(polyline
+					(pts
+						(xy -1.524 0.508) (xy 1.524 0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.508) (xy 1.524 -0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MKS2C042201K00_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "USB-Sounder:MKS2C044701O00"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.254 1.778 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "4.7u"
+				(at 0.254 -2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W11.0_P5.00mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "WIMA MKS2 4.7uF 63VDC 10% metallized PET film capacitor, 7.2 x 11 x 18mm, pitch 5mm. Audio coupling."
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "WIMA"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "MKS2C044701O00KSSD"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "capacitor cap film WIMA MKS2"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "WIMA_MKS2*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MKS2C044701O00_0_1"
+				(polyline
+					(pts
+						(xy -1.524 0.508) (xy 1.524 0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -0.508) (xy 1.524 -0.508)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MKS2C044701O00_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -29238,7 +29594,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "USB-Sounder:MKS2C042201K00")
 		(at 121.92 245.11 90)
 		(unit 1)
 		(body_style 1)
@@ -29269,7 +29625,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W7.2_P5.00mm"
 			(at 121.92 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -29280,7 +29636,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
 			(at 121.92 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -29291,7 +29647,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "WIMA MKS2 2.2uF 63VDC 10% metallized PET film capacitor, 7.2 x 7.2 x 13mm, pitch 5mm. Audio coupling."
 			(at 132.08 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -29302,7 +29658,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "WIMA"
 			(at 121.92 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -29313,7 +29669,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A475KAQNNNE"
+		(property "MPN" "MKS2C042201K00KSSD"
 			(at 121.92 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -29324,7 +29680,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1779"
+		(property "LCSC" ""
 			(at 121.92 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -38039,7 +38395,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "USB-Sounder:MKS2C044701O00")
 		(at 334.01 233.68 90)
 		(unit 1)
 		(body_style 1)
@@ -38060,7 +38416,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "4.7u"
 			(at 332.486 231.902 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38071,7 +38427,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W11.0_P5.00mm"
 			(at 334.01 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -38082,7 +38438,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
 			(at 334.01 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -38093,7 +38449,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "WIMA MKS2 4.7uF 63VDC 10% metallized PET film capacitor, 7.2 x 11 x 18mm, pitch 5mm. Audio coupling."
 			(at 344.17 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -38104,7 +38460,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "WIMA"
 			(at 334.01 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -38115,7 +38471,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN271"
+		(property "MPN" "MKS2C044701O00KSSD"
 			(at 334.01 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -38126,7 +38482,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107046"
+		(property "LCSC" ""
 			(at 334.01 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -40535,7 +40891,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "120k"
+		(property "Value" "90k"
 			(at 85.6 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43146,7 +43502,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "USB-Sounder:MKS2C042201K00")
 		(at 411.48 153.67 90)
 		(unit 1)
 		(body_style 1)
@@ -43178,7 +43534,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W7.2_P5.00mm"
 			(at 411.48 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -43189,7 +43545,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
 			(at 411.48 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -43200,7 +43556,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "WIMA MKS2 2.2uF 63VDC 10% metallized PET film capacitor, 7.2 x 7.2 x 13mm, pitch 5mm. Audio coupling."
 			(at 421.64 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -43211,7 +43567,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "WIMA"
 			(at 411.48 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -43222,7 +43578,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN271"
+		(property "MPN" "MKS2C042201K00KSSD"
 			(at 411.48 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -43233,7 +43589,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107046"
+		(property "LCSC" ""
 			(at 411.48 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -45378,7 +45734,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "USB-Sounder:MKS2C044701O00")
 		(at 328.93 167.64 90)
 		(unit 1)
 		(body_style 1)
@@ -45399,7 +45755,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "4.7u"
 			(at 327.406 165.862 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45410,7 +45766,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W11.0_P5.00mm"
 			(at 328.93 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -45421,7 +45777,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
 			(at 328.93 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -45432,7 +45788,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "WIMA MKS2 4.7uF 63VDC 10% metallized PET film capacitor, 7.2 x 11 x 18mm, pitch 5mm. Audio coupling."
 			(at 339.09 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -45443,7 +45799,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "WIMA"
 			(at 328.93 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -45454,7 +45810,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN271"
+		(property "MPN" "MKS2C044701O00KSSD"
 			(at 328.93 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -45465,7 +45821,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107046"
+		(property "LCSC" ""
 			(at 328.93 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -45720,7 +46076,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "USB-Sounder:MKS2C042201K00")
 		(at 439.42 248.92 90)
 		(unit 1)
 		(body_style 1)
@@ -45752,7 +46108,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W7.2_P5.00mm"
 			(at 439.42 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -45763,7 +46119,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
 			(at 439.42 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -45774,7 +46130,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "WIMA MKS2 2.2uF 63VDC 10% metallized PET film capacitor, 7.2 x 7.2 x 13mm, pitch 5mm. Audio coupling."
 			(at 449.58 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -45785,7 +46141,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "WIMA"
 			(at 439.42 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -45796,7 +46152,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN271"
+		(property "MPN" "MKS2C042201K00KSSD"
 			(at 439.42 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -45807,7 +46163,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107046"
+		(property "LCSC" ""
 			(at 439.42 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -46659,7 +47015,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "USB-Sounder:MKS2C042201K00")
 		(at 123.19 167.64 90)
 		(unit 1)
 		(body_style 1)
@@ -46690,7 +47046,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W7.2_P5.00mm"
 			(at 123.19 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -46701,7 +47057,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
 			(at 123.19 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -46712,7 +47068,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "WIMA MKS2 2.2uF 63VDC 10% metallized PET film capacitor, 7.2 x 7.2 x 13mm, pitch 5mm. Audio coupling."
 			(at 133.35 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -46723,7 +47079,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "WIMA"
 			(at 123.19 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -46734,7 +47090,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A475KAQNNNE"
+		(property "MPN" "MKS2C042201K00KSSD"
 			(at 123.19 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -46745,7 +47101,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1779"
+		(property "LCSC" ""
 			(at 123.19 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -47615,7 +47971,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "USB-Sounder:MKS2C044701O00")
 		(at 236.22 195.58 90)
 		(unit 1)
 		(body_style 1)
@@ -47645,7 +48001,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W11.0_P5.00mm"
 			(at 236.22 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -47656,7 +48012,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
 			(at 236.22 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -47667,7 +48023,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "WIMA MKS2 4.7uF 63VDC 10% metallized PET film capacitor, 7.2 x 11 x 18mm, pitch 5mm. Audio coupling."
 			(at 246.38 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -47678,7 +48034,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "WIMA"
 			(at 236.22 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -47689,7 +48045,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A475KAQNNNE"
+		(property "MPN" "MKS2C044701O00KSSD"
 			(at 236.22 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -47700,7 +48056,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1779"
+		(property "LCSC" ""
 			(at 236.22 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -54159,7 +54515,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Small")
+		(lib_id "USB-Sounder:MKS2C044701O00")
 		(at 236.22 203.2 90)
 		(unit 1)
 		(body_style 1)
@@ -54189,7 +54545,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "USB-Sounder:WIMA_MKS2_L7.2_W11.0_P5.00mm"
 			(at 236.22 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -54200,7 +54556,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
 			(at 236.22 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -54211,7 +54567,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "WIMA MKS2 4.7uF 63VDC 10% metallized PET film capacitor, 7.2 x 11 x 18mm, pitch 5mm. Audio coupling."
 			(at 246.38 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -54222,7 +54578,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "WIMA"
 			(at 236.22 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -54233,7 +54589,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A475KAQNNNE"
+		(property "MPN" "MKS2C044701O00KSSD"
 			(at 236.22 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -54244,7 +54600,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1779"
+		(property "LCSC" ""
 			(at 236.22 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -55699,6 +56055,794 @@
 			(project "USB-Sounder-v1_analog"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
 					(reference "R57")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 127 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ead70218-4a98-4407-8bb4-17e0fc491fe5")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 127 163.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d3d544dc-b00c-4c44-9cb3-112ad092e71c")
+		(property "Reference" "R74"
+			(at 128.27 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 128.27 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 125.22 163.83 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 127 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor. NE5532 non-inverting input DC bias to AGND."
+			(at 127 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 127 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 127 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 127 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a23ca0a0-505f-4016-8143-301bd71ea162")
+		)
+		(pin "2"
+			(uuid "b48cb2df-d126-4e23-849a-0f0a6db45c7e")
+		)
+		(instances
+			(project "USB-Sounder-v1_analog"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R74")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 127 160.02 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7929393e-59cc-4629-84bf-311b5505a2c6")
+		(property "Reference" "#PWR066"
+			(at 127 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AGND"
+			(at 127.254 155.956 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
+			(at 127 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "171046f3-1588-4b64-a933-d655fd3bfcb8")
+		)
+		(instances
+			(project "USB-Sounder-v1_analog"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR066")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 127 245.11)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c7837e8b-3f51-4ba8-9456-8e1947461dc6")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 127 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fe571197-a3c6-4a62-9b62-d8d063ca5ae9")
+		(property "Reference" "R75"
+			(at 128.27 240.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 128.27 242.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 125.22 241.3 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 127 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor. NE5532 non-inverting input DC bias to AGND."
+			(at 127 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 127 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 127 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 127 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "024de1a9-0bb1-4167-9256-c0fab636f420")
+		)
+		(pin "2"
+			(uuid "3a487464-73cd-4696-8ce6-f0d0071f82c7")
+		)
+		(instances
+			(project "USB-Sounder-v1_analog"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R75")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 127 237.49 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0ed6b831-ba51-4821-a916-f92ce09b1b1f")
+		(property "Reference" "#PWR067"
+			(at 127 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AGND"
+			(at 127.254 233.426 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
+			(at 127 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7242d936-068d-49c7-8ce0-f613a6e075e3")
+		)
+		(instances
+			(project "USB-Sounder-v1_analog"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR067")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 415.29 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d6ed9355-db66-4024-8b07-a31323bc3f44")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 415.29 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "20604f3e-b71a-43b2-a507-d24ef22b438c")
+		(property "Reference" "R76"
+			(at 416.56 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 416.56 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 413.51 149.86 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 415.29 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor. NE5532 non-inverting input DC bias to AGND."
+			(at 415.29 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 415.29 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 415.29 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 415.29 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e120b51a-2aed-43c1-880e-78e7a1a804c7")
+		)
+		(pin "2"
+			(uuid "043da1c1-dc85-4ace-812d-9920ee4822a8")
+		)
+		(instances
+			(project "USB-Sounder-v1_analog"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R76")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 415.29 146.05 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bff3baab-03f5-4862-8fc7-519065744bac")
+		(property "Reference" "#PWR068"
+			(at 415.29 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AGND"
+			(at 415.544 141.986 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 415.29 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 415.29 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
+			(at 415.29 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3d497bcd-06dd-45aa-857b-2d5556ff1476")
+		)
+		(instances
+			(project "USB-Sounder-v1_analog"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR068")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 442.595 248.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "84c1af58-c010-4af8-8252-c39919ec34b2")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 442.595 245.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "26a04b1a-de25-4683-a0cc-976c15c3a95d")
+		(property "Reference" "R77"
+			(at 443.865 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 443.865 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 440.815 245.11 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 442.595 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor. NE5532 non-inverting input DC bias to AGND."
+			(at 442.595 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 442.595 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 442.595 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
+			(at 442.595 245.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c65ebf26-c854-47d0-ac87-dd3ec3dcaa2f")
+		)
+		(pin "2"
+			(uuid "1a4f5984-3d58-430c-9014-0e4c1d17c805")
+		)
+		(instances
+			(project "USB-Sounder-v1_analog"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R77")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 442.595 241.3 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8f6ad7cb-e75c-45a0-b6f4-f175ac1cf9e5")
+		(property "Reference" "#PWR069"
+			(at 442.595 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AGND"
+			(at 442.849 237.236 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 442.595 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 442.595 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
+			(at 442.595 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "df1aaf89-9776-48c8-9922-16c2598d78bf")
+		)
+		(instances
+			(project "USB-Sounder-v1_analog"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)

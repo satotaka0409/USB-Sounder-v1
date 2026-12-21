@@ -110,8 +110,8 @@ void i2c_init(I2cBus bus, I2cSpeed speed) {
         gpio_config(kPortB, 11, kGpioAfOd);  // I2C2_SDA
     }
 
-    // PCLK1 = HCLK を仮定 (board::kSysClockHz)
-    constexpr std::uint32_t kPclk1Mhz = board::kSysClockHz / 1000000;
+    // I2C は APB1 (PCLK1)。CTLR2 の FREQ は MHz 単位 (36 以下)
+    constexpr std::uint32_t kPclk1Mhz = board::kPclk1Hz / 1000000;
     const std::uint32_t hz = static_cast<std::uint32_t>(speed);
 
     r(bus, kCtlr1) = kCtlr1Swrst;
@@ -119,10 +119,10 @@ void i2c_init(I2cBus bus, I2cSpeed speed) {
     r(bus, kCtlr2) = kPclk1Mhz;
     if (speed == I2cSpeed::kFast400k) {
         // Fm, DUTY=0: Thigh:Tlow = 1:2 → CCR = PCLK / (3 * f)
-        r(bus, kCkcfgr) = kCkcfgrFastMode | ((board::kSysClockHz + 3 * hz - 1) / (3 * hz));
+        r(bus, kCkcfgr) = kCkcfgrFastMode | ((board::kPclk1Hz + 3 * hz - 1) / (3 * hz));
         r(bus, kRtr) = (kPclk1Mhz * 300) / 1000 + 1;  // 立ち上がり最大 300ns
     } else {
-        r(bus, kCkcfgr) = (board::kSysClockHz + 2 * hz - 1) / (2 * hz);
+        r(bus, kCkcfgr) = (board::kPclk1Hz + 2 * hz - 1) / (2 * hz);
         r(bus, kRtr) = kPclk1Mhz + 1;  // 立ち上がり最大 1000ns
     }
     r(bus, kCtlr1) = kCtlr1Pe | kCtlr1Ack;

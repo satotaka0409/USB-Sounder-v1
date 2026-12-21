@@ -1,22 +1,24 @@
 ﻿基板ファイル名,コネクタ名,コネクタ番号(Jxx),ピン番号,ピン名称
-USB-Sounder-v1_soc.kicad_sch,MJ-179PH,J1,1,TIP
-USB-Sounder-v1_soc.kicad_sch,MJ-179PH,J1,2,SLEEVE
-USB-Sounder-v1_soc.kicad_sch,MJ-179PH,J1,3,SWITCH
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,1,DAT2
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,2,DAT3/CD
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,3,CMD
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,4,VDD
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,5,CLK
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,6,VSS
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,7,DAT0
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,8,DAT1
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,9,CD
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,10,CD
-USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J2,SH,SHIELD
-USB-Sounder-v1_soc.kicad_sch,SWD,J3,1,GND
-USB-Sounder-v1_soc.kicad_sch,SWD,J3,2,SWDIO
-USB-Sounder-v1_soc.kicad_sch,SWD,J3,3,SWCLK
-USB-Sounder-v1_soc.kicad_sch,SWD,J3,4,RESET
+USB-Sounder-v1_soc.kicad_sch,LABO,J1,1,INPUT
+USB-Sounder-v1_soc.kicad_sch,LABO,J1,2,GND
+USB-Sounder-v1_soc.kicad_sch,MJ-179PH,J2,1,TIP
+USB-Sounder-v1_soc.kicad_sch,MJ-179PH,J2,2,SLEEVE
+USB-Sounder-v1_soc.kicad_sch,MJ-179PH,J2,3,SWITCH
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,1,DAT2
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,2,DAT3/CD
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,3,CMD
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,4,VDD
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,5,CLK
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,6,VSS
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,7,DAT0
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,8,DAT1
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,9,CD
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,10,CD
+USB-Sounder-v1_soc.kicad_sch,DM3AT-SF-PEJM5,J3,SH,SHIELD
+USB-Sounder-v1_soc.kicad_sch,SWD,J4,1,GND
+USB-Sounder-v1_soc.kicad_sch,SWD,J4,2,SWDIO
+USB-Sounder-v1_soc.kicad_sch,SWD,J4,3,SWCLK
+USB-Sounder-v1_soc.kicad_sch,SWD,J4,4,RESET
 USB-Sounder-v1_soc.kicad_sch,UART,J6,1,RX
 USB-Sounder-v1_soc.kicad_sch,UART,J6,2,TX
 USB-Sounder-v1_soc.kicad_sch,UART,J6,3,GND
@@ -37,12 +39,10 @@ USB-Sounder-v1_soc.kicad_sch,5077CR-16-SMC2-BK-TR,J9,B12,GND
 USB-Sounder-v1_soc.kicad_sch,5077CR-16-SMC2-BK-TR,J9,SH,SHIELD
 USB-Sounder-v1_analog.kicad_sch,Line in,J1,1,IN1
 USB-Sounder-v1_analog.kicad_sch,Line in,J1,2,IN2
-USB-Sounder-v1_analog.kicad_sch,Line in,J1,3,DGND
-USB-Sounder-v1_analog.kicad_sch,LABO,J3,1,INPUT
-USB-Sounder-v1_analog.kicad_sch,LABO,J3,2,GND
-USB-Sounder-v1_analog.kicad_sch,Line out,J6,1,OUT1
-USB-Sounder-v1_analog.kicad_sch,Line out,J6,2,OUT2
-USB-Sounder-v1_analog.kicad_sch,Line out,J6,3,DGND
-USB-Sounder-v1_analog.kicad_sch,MJ-495,J7,T,TIP
-USB-Sounder-v1_analog.kicad_sch,MJ-495,J7,R,RING
-USB-Sounder-v1_analog.kicad_sch,MJ-495,J7,S,SLEEVE
+USB-Sounder-v1_analog.kicad_sch,Line in,J1,3,AGND
+USB-Sounder-v1_analog.kicad_sch,Line out,J4,1,OUT1
+USB-Sounder-v1_analog.kicad_sch,Line out,J4,2,OUT2
+USB-Sounder-v1_analog.kicad_sch,Line out,J4,3,AGND
+USB-Sounder-v1_analog.kicad_sch,MJ-495,J5,T,TIP
+USB-Sounder-v1_analog.kicad_sch,MJ-495,J5,R,RING
+USB-Sounder-v1_analog.kicad_sch,MJ-495,J5,S,SLEEVE

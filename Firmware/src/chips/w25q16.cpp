@@ -76,7 +76,7 @@ bool is_supported(const JedecId &id) {
 }
 
 bool init(JedecId *id) {
-    io::spi1_init(io::Spi1Clock::kPclkDiv16);
+    io::spi1_init(io::Spi1Clock::kPclkDiv8);  // 72MHz / 8 = 9MHz
 
     // パワーダウン状態から復帰させる
     select();

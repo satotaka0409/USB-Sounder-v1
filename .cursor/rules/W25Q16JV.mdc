@@ -28,7 +28,7 @@ Flash 上のメモリマップとデータ構造 (FONT / GAME / FIRM) は [外�
 - SPI は Mode 0 (CPOL=0, CPHA=0)、MSB first、8bit。MCU は NSS をソフトウェア管理する。
 - CS (PB2) のプルアップは、MCU 起動前 (GPIO がフローティング入力の間) に Flash が選択されないようにする。データシートも、電源投入時は /CS を VCC に追従させるよう求めている。
 - CS を Low にするのは常に SD カードか Flash のどちらか一方のみ。切り替え前に SCK を Mode 0 のアイドル (Low) にする。SD カードが CS=High で MISO を開放しない場合に備え、MISO にバッファ追加を検討する。
-- SPI1 の速度は SD カードに合わせた低い方で使う (SD 初期化時は 400kHz 以下、以降 12〜24MHz 程度)。Flash 側の上限は下表。
+- SPI1 の速度は SD カードに合わせた低い方で使う (SD 初期化時は 281kHz、以降 18MHz。Flash は 72MHz / 8 = 9MHz)。Flash 側の上限は下表。
 
 ## 使う命令
 

@@ -10,74 +10,74 @@ alwaysApply: true
 
 CH32V305CCT6 に存在しないピン: PC13/PC14/PC15 (LSE 用含む)、VBAT、BOOT0、SDIO 用の PC8/PC9。BOOT0 は内部で GND に接続されているため、フラッシュ起動固定になる。
 
-MCU は SoC 基板の U5。回路の正は `Circuit/USB-Sounder-v1_soc.kicad_sch` と `Circuit/USB-Sounder-v1_analog.kicad_sch`。基板間コネクタのピン割り当ては [USB-Sounder.mdc](./USB-Sounder.mdc) の「基板間コネクタ」。I2S の直列 22Ω はアナログ基板にある。I2C1 以外はデフォルト配置のペリフェラルで、リマップ不要。
+MCU は SoC 基板の U6。回路の正は `Circuit/USB-Sounder-v1_soc.kicad_sch` と `Circuit/USB-Sounder-v1_analog.kicad_sch`。基板間コネクタのピン割り当ては [USB-Sounder.mdc](./USB-Sounder.mdc) の「基板間コネクタ」。I2S の直列 22Ω はアナログ基板にある。I2C1 以外はデフォルト配置のペリフェラルで、リマップ不要。
 
 回路図の対応:
 
-- ピン番号は実機どおり (例: PB12=27、PB13=28、PB14=29、PB15=30、PB5=42、PB6=43、PB7=44、PB8=45、PB9=46)。
-- PB6 / PB7 は USBHS_DM / DP。U6 (USBLC6-2SC6) を経由して USB Type-C (J8) の D− / D+ へ。CC1 / CC2 は R33 / R34 各 5.1kΩ で DGND。
-- I2C1 は PB8 (SCL) / PB9 (SDA)。SoC 基板にプルアップは無く、基板間コネクタへ出る。プルアップはアナログ基板の R11 (SCL) と R13 (SDA)、各 4.7kΩ、+D3.3V。
-- I2C2 は PB10 (SCL) / PB11 (SDA)。OLED 受け J6 へ。プルアップは R31 / R32 各 4.7kΩ。
+- ピン番号は実機どおり (例: PB12=27、PB13=28、PB14=29、PB15=30、PB4=41、PB5=42、PB6=43、PB7=44、PB8=45、PB9=46)。
+- PB6 / PB7 は USBHS_DM / DP。U7 (USBLC6-2SC6) を経由して USB Type-C (J9) の D− / D+ へ。CC1 / CC2 は R41 / R42 各 5.1kΩ で DGND。
+- I2C1 は PB8 (SCL) / PB9 (SDA)。SoC 基板にプルアップは無く、基板間コネクタ J8 の 10 番 / 9 番へ出る。プルアップはアナログ基板の R11 (SCL) と R12 (SDA)、各 4.7kΩ、+D3.3V。
+- I2C2 は PB10 (SCL) / PB11 (SDA)。OLED 受け J7 へ。プルアップは R39 / R40 各 4.7kΩ。
 - 24.576MHz 発振器はアナログ基板の Y1。MCU には出さない。SoC 基板の Y1 は 8.000MHz 水晶。詳細は [TAC5212.mdc](./TAC5212.mdc)。
-- 表で「未接続」としたピン (PC3、PC6、PB1、PA11、PA12、PA15、PB3、PB4) は回路図上も未接続。PC5 は未接続ではない。
+- 表で「未接続」としたピン (PC3、PC6、PB1、PA11、PA12、PB14) は回路図上も未接続 (PB14 は No Connect マーカー付き)。PC5 は未接続ではない。
 
 番号順。48 ピンすべて。電源ピンを含む。
 
 | 番号 | ピン     | 接続                                                                                                                                                         |
 | ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1    | OSC_IN   | 8.000MHz 水晶 Y1 と C19 22pF。USB-HS の `init()` は HSE を起動する。システムクロックはリセット後の HSI 8MHz のまま (`board.hpp`) |
-| 2    | OSC_OUT  | Y1 のもう一端と C20 22pF                                                                                                                                     |
-| 3    | NRST     | SW5 で DGND へ。C29 0.1µF。デバッグヘッダ J3 の 4 番は R28 330Ω 経由。内蔵プルアップがあり、ヘッダ側の追加プルアップは無い                                    |
-| 4    | PC0      | VUSB_DET。VBUS を R22 10kΩ と R23 10kΩ で分圧し、C13 0.1µF。5V は直結しない。このピンから基板は給電しない。USB の有無で起動モードを分ける                     |
-| 5    | PC1      | DEBUG_LED。D6 を Q2 経由で +12V 駆動。詳細は [USB-Sounder.mdc](./USB-Sounder.mdc) の「デバッグ用LED」                                                         |
+| 1    | OSC_IN   | 8.000MHz 水晶 Y1 (YIC 8M10PB/XT324-10/80、秋月 130238。3.2×2.5mm の 4 パッドで、1 と 3 が水晶、2 と 4 が GND。CL=10pF、±10ppm、ESR 最大 300Ω。データシートは `UsedChips/8M10PB-XT324-10-80.pdf`) と C21 12pF。USB-HS の `init()` は HSE を起動する。システムクロックは `Board::init()` の最初に PLL で 144MHz にする (`board.cpp`。「システムクロック」) |
+| 2    | OSC_OUT  | Y1 のもう一端と C22 12pF                                                                                                                                     |
+| 3    | NRST     | SW6 で DGND へ。C31 0.1µF。デバッグヘッダ J4 の 4 番は R36 330Ω 経由。内蔵プルアップがあり、ヘッダ側の追加プルアップは無い                                    |
+| 4    | PC0      | VUSB_DET。VBUS を R30 10kΩ と R31 10kΩ で分圧し、C15 0.1µF。5V は直結しない。このピンから基板は給電しない。USB の有無で起動モードを分ける                     |
+| 5    | PC1      | DEBUG_LED。D8 を Q2 経由で +12V 駆動。詳細は [USB-Sounder.mdc](./USB-Sounder.mdc) の「デバッグ用LED」                                                         |
 | 6    | PC2      | SD_LED。D1 を Q1 経由で +12V 駆動。詳細は [SD-CARD.mdc](./SD-CARD.mdc)                                                                                        |
 | 7    | PC3      | 未接続。テストパッドに出してよい                                                                                                                             |
-| 8    | VSSA     | DGND。VSS_1 と VSS_3、USB / SD のシールド、Flash の GND も DGND。グラウンドは分けず、すべて同じ DGND にする                                                 |
-| 9    | VDDA     | C17 1µF と C21 0.1µF で DGND へ。電源コネクタ J4 の 1 番だけに繋がる。SoC 基板上で +D3.3V とは繋がっていない。フェライトも無い。LQFP48 で VREF+ が別ピンかは要確認 |
-| 10   | PA0      | SW2 MAIN。反対側は DGND。C11 0.1µF。外付けプルアップは無く、ファームウェアで内蔵プルアップ入力にする。モード決定。長押しとダブルクリックはファームウェア     |
-| 11   | PA1      | SW3 UP。PA0 と同じ。C14 0.1µF。押すと DGND、内蔵プルアップ                                                                                                   |
-| 12   | PA2      | SW4 DOWN。PA0 と同じ。C16 0.1µF。押すと DGND、内蔵プルアップ                                                                                                 |
-| 13   | PA3      | ADC1_IN3。SoC 基板では J7 の 17 番だけに繋がる。アッテネータとバイアスはアナログ基板。オーディオ入力とは兼用しない                                           |
+| 8    | VSSA     | AGND。J5 の 20 番からアナログ基板の AGND (J2 の 20 番) へ出る。VSS_1 と VSS_3、USB / SD のシールド、Flash の GND は DGND。DGND と AGND は基板間コネクタ J5 / J2 の偶数ピンと 20 番でつながる                                                 |
+| 9    | VDDA     | +A3.3V。J5 の 19 番 (アナログ基板の AZ1117 出力) から供給。C19 1µF と C23 0.1µF で VSSA へ。SoC 基板上で +D3.3V とは繋がっていない。フェライトも無い。AP63203 の EN 遅延のため、VDD_IO より先に立ち上がる (PA3 を駆動する U2 も +A3.3V。要確認)。LQFP48 で VREF+ が別ピンかは要確認 |
+| 10   | PA0      | SW3 MAIN。反対側は DGND。C13 0.1µF。外付けプルアップは無く、ファームウェアで内蔵プルアップ入力にする。モード決定。長押しとダブルクリックはファームウェア     |
+| 11   | PA1      | SW4 UP。PA0 と同じ。C16 0.1µF。押すと DGND、内蔵プルアップ                                                                                                   |
+| 12   | PA2      | SW5 DOWN。PA0 と同じ。C18 0.1µF。押すと DGND、内蔵プルアップ                                                                                                 |
+| 13   | PA3      | ADC1_IN3。SoC 基板の U2 (LMC6482) ボルテージフォロワの出力に直結する。基板間コネクタには出ない。D4 (BAT54S) で DGND と +A3.3V にクランプする。オーディオ入力とは兼用しない                                           |
 | 14   | PA4      | SD_CS。J3 の pin2 DAT3/CD。R19 10kΩ で +D3.3V にプルアップ。ハードウェア NSS は使わない                                                                      |
 | 15   | PA5      | SPI1_SCK。J3 の pin5 CLK と W25Q16JV の CLK。他の信号とは別ネット                                                                                            |
 | 16   | PA6      | SPI1_MISO。J3 の pin7 DAT0 と W25Q16JV の DO。R16 10kΩ で +D3.3V にプルアップ                                                                                |
 | 17   | PA7      | SPI1_MOSI。J3 の pin3 CMD と W25Q16JV の DI。R18 10kΩ で +D3.3V にプルアップ                                                                                 |
 | 18   | PC4      | SD_DET。J3 の pin9 から R32 1kΩ。pin9 は R12 10kΩ で +D3.3V にプルアップ。pin10 は DGND。詳細は [SD-CARD.mdc](./SD-CARD.mdc)                                   |
-| 19   | PC5      | TPS3711 (U1) の OUT。R27 100kΩ で +D3.3V にプルアップ。+12V を R4 10kΩ と R5 1.1kΩ で分圧して監視する。ファームウェアでの扱いは未記載                         |
-| 20   | PB0      | J7 の 13 番。SoC 基板に直列抵抗は無い。アナログ基板では R24 22Ω を経由して TAC5212 の GPO1。基板間の対応は未確定 (要確認)。詳細は [TAC5212.mdc](./TAC5212.mdc) |
+| 19   | PC5      | TPS3711 (U1) の OUT。R35 100kΩ で +D3.3V にプルアップ。+12V を R10 27kΩ と R11 1.1kΩ で分圧して監視する (しきい値 400mV の分圧比で約 10.2V。Low で電圧低下)。ファームウェアは未実装。扱いは「電源監視」                         |
+| 20   | PB0      | J8 の 11 番 → アナログ基板 J3 の 11 番 → R18 22Ω → TAC5212 の GPO1。SoC 基板に直列抵抗は無い。詳細は [TAC5212.mdc](./TAC5212.mdc) |
 | 21   | PB1      | 未接続。SD のカード検出には使わない (検出は PC4)。テストパッドに出してよい                                                                                   |
 | 22   | PB2      | FLASH_CS。W25Q16JV の /CS。R23 10kΩ で +D3.3V にプルアップ。BOOT1 兼用。BOOT0 は内部 GND なので起動モードは変わらない                                        |
-| 23   | PB10     | I2C2_SCL。J6 の 3 番。R31 4.7kΩ で +D3.3V にプルアップ                                                                                                       |
-| 24   | PB11     | I2C2_SDA。J6 の 4 番。R32 4.7kΩ で +D3.3V にプルアップ                                                                                                       |
+| 23   | PB10     | I2C2_SCL。J7 の 3 番。R39 4.7kΩ で +D3.3V にプルアップ                                                                                                       |
+| 24   | PB11     | I2C2_SDA。J7 の 4 番。R40 4.7kΩ で +D3.3V にプルアップ                                                                                                       |
 | 25   | VDD_IO_1 | +D3.3V (AP63203)                                                                                                                                             |
 | 26   | VSS_1    | DGND                                                                                                                                                         |
-| 27   | PB12     | I2S2_WS。J7 の 9 番。SoC 基板に直列抵抗は無い。アナログ基板の FSYNC 側は R21 22Ω。基板間の対応は未確定 (要確認)                                               |
-| 28   | PB13     | I2S2_CK。J7 の 4 番。アナログ基板の BCLK 側は R25 22Ω。基板間の対応は未確定 (要確認)                                                                          |
-| 29   | PB14     | I2S2ext_SD（受信ピン）。J7 の 8 番。アナログ基板の注記では DIN 側。基板間の対応は未確定 (要確認)                                                             |
-| 30   | PB15     | I2S2_SD（送信ピン）。J7 の 5 番。アナログ基板の注記では DOUT 側。基板間の対応は未確定 (要確認)                                                               |
+| 27   | PB12     | I2S2_WS。PA15 (I2S3_WS) と同じネット I2S_WS。J8 の 7 番 → アナログ基板 J3 の 7 番 → R15 22Ω → TAC5212 の FSYNC。SoC 基板に直列抵抗は無い                                               |
+| 28   | PB13     | I2S2_CK。PB3 (I2S3_CK) と同じネット I2S_BCLK。J8 の 2 番 → アナログ基板 J3 の 2 番 → R19 22Ω → TAC5212 の BCLK                                                                          |
+| 29   | PB14     | 未接続 (No Connect)。I2S2 のデータピンではない (I2S2 の SD は PB15 だけ。下の「I2S」)。SPI2_MISO。                                                             |
+| 30   | PB15     | I2S2_SD (送信)。J8 の 6 番 → アナログ基板 J3 の 6 番 → R20 22Ω → TAC5212 の DIN (DAC 入力)。ネット名 I2S_DIN。SoC 基板に直列抵抗は無い                                                               |
 | 31   | PC6      | 未接続。テストパッドに出してよい                                                                                                                             |
-| 32   | PA8      | LED_DATA (TIM1_CH1)。R29 47kΩ と R18 330Ω を経由して WS2812B の DIN。詳細は [WS2812B.mdc](./WS2812B.mdc)                                                     |
-| 33   | PA9      | USART1_TX。J5 の 2 番へ直結。3.3V。変換器とはクロス接続                                                                                                       |
-| 34   | PA10     | USART1_RX。J5 の 1 番。R30 10kΩ で +D3.3V にプルアップ。5V の変換器は接続しない                                                                               |
+| 32   | PA8      | LED_DATA (TIM1_CH1)。R26 330Ω を経由して WS2812B (D7) の DIN。R37 47kΩ で DGND へプルダウン。詳細は [WS2812B.mdc](./WS2812B.mdc)                                                     |
+| 33   | PA9      | USART1_TX。J6 の 2 番へ直結。3.3V。変換器とはクロス接続                                                                                                       |
+| 34   | PA10     | USART1_RX。J6 の 1 番。R38 10kΩ で +D3.3V にプルアップ。5V の変換器は接続しない                                                                               |
 | 35   | PA11     | 未接続 (OTG_FS_DM)。USB は PB6/PB7 の HS PHY を使う                                                                                                          |
 | 36   | PA12     | 未接続 (OTG_FS_DP)。同上                                                                                                                                     |
-| 37   | PA13     | SWDIO。J3 の 2 番へ直結。直列抵抗は入れない。GPIO にしない                                                                                                    |
-| 38   | PA14     | SWCLK。J3 の 3 番へ直結。直列抵抗は入れない。GPIO にしない                                                                                                    |
-| 39   | PA15     | 未接続。リセット後の主機能は GPIO。このチップの TDI ではない。テストパッドに出してよい                                                                       |
-| 40   | PB3      | 未接続。リセット後の主機能は GPIO。このチップの TDO ではない。テストパッドに出してよい                                                                       |
-| 41   | PB4      | 未接続。リセット後の主機能は GPIO。テストパッドに出してよい                                                                                                  |
-| 42   | PB5      | PWR_EN。J7 の 14 番へ直結。SoC 基板に直列抵抗とプルダウンは無い。アナログ基板の EN は J4 の 12 番。基板間の対応は未確定 (要確認)                               |
-| 43   | PB6      | USBHS_DM。U6 を経由して USB Type-C の D−                                                                                                                     |
-| 44   | PB7      | USBHS_DP。U6 を経由して USB Type-C の D+                                                                                                                     |
-| 45   | PB8      | I2C1_SCL (リマップ)。J7 の 12 番。プルアップはアナログ基板                                                                                                   |
-| 46   | PB9      | I2C1_SDA (リマップ)。J7 の 11 番。プルアップはアナログ基板                                                                                                   |
+| 37   | PA13     | SWDIO。J4 の 2 番へ直結。直列抵抗は入れない。GPIO にしない                                                                                                    |
+| 38   | PA14     | SWCLK。J4 の 3 番へ直結。直列抵抗は入れない。GPIO にしない                                                                                                    |
+| 39   | PA15     | I2S3_WS。PB12 (I2S2_WS) と同じネット I2S_WS。I2S3 の受信 (ADC) 用。入力で使う                                                                                  |
+| 40   | PB3      | I2S3_CK。PB13 (I2S2_CK) と同じネット I2S_BCLK。I2S3 の受信 (ADC) 用。入力で使う                                                                                |
+| 41   | PB4      | PWR_EN。J8 の 12 番 → アナログ基板 J3 の 12 番 → R1 / R3 (各 4.7kΩ) → ±9V LDO の EN。SoC 基板に直列抵抗とプルダウンは無い                               |
+| 42   | PB5      | I2S3_SD (受信)。J8 の 3 番 → アナログ基板 J3 の 3 番 → R16 22Ω → TAC5212 の DOUT (ADC 出力)。ネット名 I2S_DOUT。SoC 基板に直列抵抗は無い |
+| 43   | PB6      | USBHS_DM。U7 を経由して USB Type-C の D−                                                                                                                     |
+| 44   | PB7      | USBHS_DP。U7 を経由して USB Type-C の D+                                                                                                                     |
+| 45   | PB8      | I2C1_SCL (リマップ)。J8 の 10 番。プルアップはアナログ基板                                                                                                   |
+| 46   | PB9      | I2C1_SDA (リマップ)。J8 の 9 番。プルアップはアナログ基板                                                                                                   |
 | 47   | VSS_3    | DGND                                                                                                                                                         |
 | 48   | VDD_IO_3 | +D3.3V (AP63203)                                                                                                                                             |
 
 設計上の注意:
 
-- TAC5212 は 24.576MHz 発振器モジュールを GPI1 (CCLK 入力) に接続して動作するため、MCU には MCLK を出さない。I2S は TAC5212 をコントローラ (マスタ)、MCU をスレーブとして PB12/PB13 を入力で使う。詳細は [TAC5212.mdc](./TAC5212.mdc)。
-- CH32V305 は USB-HS PHY (480Mbps) を内蔵しており、ULPI や USB3300 などの外付け PHY は不要。D+/D- は USBLC6 を経由して Type-C へ出し、UAC2.0 (High-Speed) で 192kHz/24bit のステレオ入出力同時も帯域的に問題ない。
+- TAC5212 は 24.576MHz 発振器モジュールを GPI1 (CCLK 入力) に接続して動作するため、MCU には MCLK を出さない。I2S は TAC5212 をコントローラ (マスタ)、MCU をスレーブとして I2S2 (PB12/PB13) と I2S3 (PA15/PB3) の WS/CK を入力で使う。詳細は [TAC5212.mdc](./TAC5212.mdc)。
+- CH32V305 は USB-HS PHY (480Mbps) を内蔵しており、ULPI や USB3300 などの外付け PHY は不要。D+/D- は USBLC6 を経由して Type-C へ出し、UAC2.0 (High-Speed) で 192kHz/24bit のステレオ入出力同時も USB の帯域的には問題ない。ただし I2S2 は半二重で、同時入出力には I2S3 も要る (下の「I2S」)。
 - USB-HS 使用時の HSE は 8MHz 系のクロックが前提 (参考: [guiメモ](https://guiblo.hatenablog.com/entry/2024/02/27/113631) では 16MHz 水晶で `RCC_USBPLL_Div2` を設定)。USB-HS の基準クロックには精度が必要で、44.1kHz 系を MCU 側のクロックで作るのは難しいが、本機は TAC5212 が I2S コントローラで、24.576MHz 発振器 (GPI1 入力) から LRCK/BCLK を作るため、MCU 側のクロック制約は受けない。ただし USB と I2S のクロックが非同期になるため、UAC2.0 のフィードバックエンドポイントなどで補正が必要。
 - PC13 は CH32V305CCT6 に無いため、既存ファームウェアの動作確認用 LED を PC1 (ピン 5) に変更した。
 - 48ピン品に SDIO ピンは無いため、SDカードは SPI1 で接続する。FLAC/MP3 再生には十分な速度。
@@ -85,14 +85,14 @@ MCU は SoC 基板の U5。回路の正は `Circuit/USB-Sounder-v1_soc.kicad_sch
 
 ### ±9V LDO の EN (LT3045 / LT3094)
 
-+9V ネットはアナログ基板の LT3045 (U2)、−9V は LT3094 (U1)。EN/UV はアナログ基板 J4 の 12 番から、R3 4.7kΩ (LT3045) と R1 4.7kΩ (LT3094) を経由する。PB5 との基板間対応は未確定 (要確認)。SET 抵抗と出力電圧の食い違いは [USB-Sounder.mdc](./USB-Sounder.mdc) の電源構成。
++9V ネットはアナログ基板の LT3045 (U2)、−9V は LT3094 (U1)。EN/UV はアナログ基板 J3 の 12 番から、R3 4.7kΩ (LT3045) と R1 4.7kΩ (LT3094) を経由する。SoC 基板 J8 の 12 番 (PB4) と J3 の 12 番はピン番号どおりに繋がる。SET 抵抗は LT3045 が R4 90kΩ、LT3094 が R2 90kΩ で、どちらも 9.0V ([USB-Sounder.mdc](./USB-Sounder.mdc) の電源構成)。
 
 - どちらも EN/UV が GND 付近ならシャットダウン、正側のしきい値を超えると起動する。
   - LT3045: 立ち上がり 1.24V typ (1.18〜1.32V)、ヒステリシス 130mV (LT3045 データシート Rev. D)
   - LT3094: 正側 1.26V typ (1.20〜1.35V)、ヒステリシス 200mV。負側しきい値 (−1.26V) は使わない (LT3094 データシート Rev. B)
 - MCU の 3.3V 出力を EN/UV に出す想定。対 GND の絶対最大は ±22V なので、レベル変換は不要。
 - 現行回路図に EN のプルダウンは無い。リセット直後の GPIO はフローティング入力なので、±9V が不定になり得る (要確認)。
-- ファームウェアは起動時に PB5 を Low のプッシュプル出力にする。TAC5212 と MCP4651 (音量 0) の初期化が終わってから 100ms 後に `io::ch32v305::set_pwr_en(true)` で High にし、続く 100ms で MCP4651 を前回の音量へ戻す。音量は W25Q16 の設定ログ ([外付けFlash.mdc](./外付けFlash.mdc)。曲名とゲーム 16 件も同じスロット)。音量 0 にできなかったときは ±9V を起動しない。起動順は [USB-Sounder.mdc](./USB-Sounder.mdc) の電源起動順。
+- ファームウェアは起動時に PB4 を Low のプッシュプル出力にする。TAC5212 と MCP4651 (音量 0) の初期化が終わってから 100ms 後に `io::ch32v305::set_pwr_en(true)` で High にし、続く 100ms で MCP4651 を前回の音量へ戻す。音量は W25Q16 の設定ログ ([外付けFlash.mdc](./外付けFlash.mdc)。曲名とゲーム 16 件も同じスロット)。音量 0 にできなかったときは ±9V を起動しない。起動順は [USB-Sounder.mdc](./USB-Sounder.mdc) の電源起動順。
 
 ## CPU (FPU / 割り込み)
 
@@ -112,6 +112,22 @@ IRQ 番号は WCH 公式 EVT の `ch32v30x.h` (`IRQn_Type`、CH32V30x_D8C) で�
 | 53  | USART1           | RX 受信割り込み (RXNE)。`Uart::enable_rx_interrupt(true)` を呼ぶまで無効。使うかは未定               | `io/uart.cpp`       |
 | 85  | USBHS            | USB 高速デバイス                                                                                   | `io/usb_hs.cpp`     |
 
+## システムクロック
+
+HSE 8MHz (Y1) を内蔵 PLL で ×18 にして、SYSCLK = HCLK = 144MHz にする。`Board::init()` の最初に設定する (`board.cpp` の `set_system_clock()`、定数は `board.hpp`)。USB 使用時の CPU クロックは 48 / 96 / 144MHz に限られる (データシートのクロックツリー注記)。Flash は 144MHz までゼロウェイト (データシート)。
+
+| クロック | 周波数 | 分周 | 使うもの |
+| --- | --- | --- | --- |
+| SYSCLK / HCLK | 144MHz | - | CPU、SysTick (`board::millis()`)、DMA、I2S のマスタ時の基準 |
+| PCLK1 (APB1) | 36MHz | HCLK / 4 | I2C (FREQ を 36 以下にする)、I2S2 / I2S3、TIM2 |
+| PCLK2 (APB2) | 72MHz | HCLK / 2 | USART1、SPI1、ADC、TIM1 |
+| TIM1 / TIM2 のクロック | 144MHz / 72MHz | APB 分周が 1 でないので PCLK の 2 倍 | WS2812B (ARR=179)、SD LED タイマー |
+| ADC | 12MHz | PCLK2 / 6 | 上限 14MHz |
+
+- HSE が起動しない (PLL がロックしない) ときは HSI 8MHz のまま、PC1 のデバッグ LED をゆっくり点滅して止まる。
+- `board::millis()` は SysTick の 32bit カウンタを積算する。144MHz では約 29 秒で一周するので、それより短い間隔で呼ぶ。
+- USB-HS は HSE を専用の PLL (8MHz / 2 = 4MHz) の基準にするので、システムクロックの PLL とは別。
+
 ## 内蔵タイマーの使い方
 
 CH32V305 の内蔵タイマーは TIM1〜TIM8 (要確認。データシート参照) と SysTick。現在使っているのは TIM1・TIM2 と SysTick だけで、数は足りている。
@@ -120,7 +136,7 @@ CH32V305 の内蔵タイマーは TIM1〜TIM8 (要確認。データシート参
 | -------- | ---- | --------------------------------------------------------------------------------------------- | ------------------ |
 | SysTick  | 使用 | 自走カウントで `board::millis()` / `delay_ms()` の時間計測。割り込みは使わない                  | `board.cpp`        |
 | TIM1     | 使用 | PA8 (TIM1_CH1) の PWM を DMA1 ch2 で更新して WS2812B を駆動。MOE 必須                          | `chips/ws2812.cpp` |
-| TIM2     | 使用 | SD LED の消灯タイマー (1kHz のワンショット)。アクセス後 40ms、挿入時 200ms で更新割り込みから消灯  | `io/sd_detect.cpp` |
+| TIM2     | 使用 | SD LED の消灯タイマー (10kHz のワンショット)。アクセス後 40ms、挿入時 200ms で更新割り込みから消灯 | `io/sd_detect.cpp` |
 | TIM3     | 予約 | 内蔵 ADC (PA3、計測器モード) の変換トリガ (TRGO)。サンプルレートを決める                        | 未実装             |
 | TIM4〜8  | 空き | ゲームの Vsync タイマー ([GAME.mdc](./GAME.mdc)) などに使える                                    |                    |
 
@@ -136,14 +152,14 @@ CH32V305 の内蔵タイマーは TIM1〜TIM8 (要確認。データシート参
 | I2C1 (リマップ) | PB8 SCL / PB9 SDA   | TAC5212, MCP4651 | 400kHz (Fast mode) | TAC5212: 0x50 (ADDR=DGND), MCP4651: 0x28 (TSSOP-14、A2/A1/A0=DGND) |
 | I2C2            | PB10 SCL / PB11 SDA | OLED (SSD1306)   | 400kHz             | 0x3C (モジュールの設定で 0x3D の場合あり)                                    |
 
-- マスタ動作のみ。I2C1 のプルアップはアナログ基板の R11 / R13 (各 4.7kΩ、+D3.3V)。I2C2 のプルアップは SoC 基板の R31 / R32。I2C1 は TAC5212 の IOVDD (+D3.3V) と同電位。
+- マスタ動作のみ。I2C1 のプルアップはアナログ基板の R11 / R12 (各 4.7kΩ、+D3.3V)。I2C2 のプルアップは SoC 基板の R39 / R40。I2C1 は TAC5212 の IOVDD (+D3.3V) と同電位。
 - TAC5212 ADDR ピンによる I2C アドレスと、スリープ復帰後の待ち時間は [TAC5212.mdc](./TAC5212.mdc) を参照。MCP4651 (0x28) と TAC5212 (0x50〜0x53) でアドレス衝突なし。
 - MCP4651 の A0 は HVC/A0 兼用ピン。通常は GND/VDD に直結し、高電圧 (VIHH) を印加しない。
 - I2C1 の初期化は GPIO_PinRemapConfig(GPIO_Remap_I2C1, ENABLE) を実行 (PB8/PB9)。
 
 ### SPI
 
-- SPI1 (PA5 SCK / PA6 MISO / PA7 MOSI、APB2、最大 144MHz) を SD カードと SPI Flash で共有する想定。分周は firmware で設定する。
+- SPI1 (PA5 SCK / PA6 MISO / PA7 MOSI、APB2 = 72MHz) を SD カードと SPI Flash で共有する想定。分周は firmware で設定する。
 - SoC 回路図で SCK、MISO、MOSI は別ネットに分かれており、SD と Flash が共有する。CS は SD が PA4、Flash が PB2。
 - 接続、CS、Mode 0、クロックは [SD-CARD.mdc](./SD-CARD.mdc) と [W25Q16JV.mdc](./W25Q16JV.mdc)。
 
@@ -164,42 +180,56 @@ CH32V305 の内蔵タイマーは TIM1〜TIM8 (要確認。データシート参
 
 ### I2S
 
-- I2S2 で TAC5212 と接続する想定。ピン、クロック、起動は [TAC5212.mdc](./TAC5212.mdc)。直列 22Ω はアナログ基板（FSYNC=R21、BCLK=R25、DIN=R26、DOUT=R22）。MCU はスレーブで、MCLK は出さない。
-- SoC 基板では PB12 が J7 の 9 番、PB13 が 4 番、PB14 が 8 番、PB15 が 5 番。アナログ基板では FSYNC が J4 の 7 番、BCLK が 2 番、DIN が 6 番、DOUT が 3 番。コネクタのピン数が違うので、PB14 と DIN、PB15 と DOUT が結ばれるとは書けない (要確認)。
+- I2S2 (再生 = DAC 入力) と I2S3 (録音 = ADC 出力) で TAC5212 と接続する。ピン、クロック、起動は [TAC5212.mdc](./TAC5212.mdc)。直列 22Ω はアナログ基板 (FSYNC=R15、BCLK=R19、DIN=R20、DOUT=R16)。MCU はスレーブで、MCLK は出さない。
+- 基板間コネクタ (SoC 基板 J8 とアナログ基板 J3) は GND / 信号 / 未接続の並びが同じで、ピン番号どおりに繋ぐ前提。
+
+| J8 / J3 | SoC 基板のネット | MCU | TAC5212 |
+| --- | --- | --- | --- |
+| 2 | I2S_BCLK | PB13 (I2S2_CK)、PB3 (I2S3_CK) | BCLK (R19) |
+| 3 | I2S_DOUT | PB5 (I2S3_SD、受信) | DOUT (R16)。ADC 出力 |
+| 6 | I2S_DIN | PB15 (I2S2_SD、送信) | DIN (R20)。DAC 入力 |
+| 7 | I2S_WS | PB12 (I2S2_WS)、PA15 (I2S3_WS) | FSYNC (R15) |
+
+- **I2S は単方向 (半二重)。** 参照マニュアル V2.5 の 20.1.2 は「Support simplex communication」で、SD は MOSI ピンだけに割り当てられる。WCH 公式の `ch32v30x.h` に I2S2ext は無く、STM32 の I2S2ext_SD (PB14) に当たる機能は無い (PB14 は未接続)。同時入出力は I2S2 と I2S3 を 1 本ずつ使う (WCH サンプル `I2S/HostRx_SlaveTx`)。そのため BCLK と FSYNC は、I2S2 (PB13 / PB12) と I2S3 (PB3 / PA15) の両方へ入れる。どちらもスレーブで入力。
+- I2S2 は送信 (PB15 = DIN)、I2S3 は受信 (PB5 = DOUT) に使う。現行ファーム (`io/i2s_out.cpp`) の送信は PB15 のままで合っている。I2S3 の受信は未実装。
+- ADC と DAC の同時動作 (バイパスモード、USB の DAC/ADC モード) は、I2S2 の送信と I2S3 の受信を同時に動かして行う。どちらも TAC5212 の BCLK / FSYNC に従うスレーブなので、同じクロックで同期する。バイパスモードは I2S3 の受信バッファ (DMA2 ch1) から I2S2 の送信バッファ (DMA1 ch5) へ、MCU でコピーして通す。
+- I2S3 のピンはデフォルト配置 (リマップなし)。PA15 / PB3 のリセット後の主機能は GPIO。PWR_EN は PB5 から PB4 へ移した。
+- DMA (参照マニュアル Table 11-3): I2S2 の送信は DMA1 ch5 (受信は ch4)。USART1_TX (ch4) / USART1_RX (ch5) と共用なので、I2S2 を DMA で使う間は USART1 の DMA を使えない。I2S3 の受信は DMA2 ch1 (送信は ch2)。
 - DMA は受信/送信とも循環で、半分と全部の完了割り込みを使う。
+- I2S2 / I2S3 は APB1 (36MHz)。192kHz の BCLK (12.288MHz) はこれより遅い。スレーブ I2S の実機での動作は要確認。
 - USB とは非同期。実レートの通知は [USBConnect.mdc](./USBConnect.mdc)。
 
 ### UART
 
-コネクタは SoC 基板 J5（3.3V、1x3、直列抵抗なし）。[USB-Sounder.mdc](./USB-Sounder.mdc) の「UART 端子」。ピンは上のピン表 (PA9=TX、PA10=RX)。
+コネクタは SoC 基板 J6（3.3V、1x3、直列抵抗なし）。[USB-Sounder.mdc](./USB-Sounder.mdc) の「UART 端子」。ピンは上のピン表 (PA9=TX、PA10=RX)。
 
 - USART1、リマップなし、APB2。115200bps、8N1、フロー制御なし。
-- PCLK2 が 144MHz のとき BRR = 1250 で誤差 0%。HSE から PLL を作る場合も分周が整数になるようにする (要確認)。
+- USART1 は APB2 (PCLK2 72MHz)。115200bps で BRR = 625、誤差 0%。
 - ドライバは `io::Uart` ([uart.hpp](../../Firmware/src/io/uart.hpp))。送信は `write_byte` / `write` / `write_string`。受信は `available` / `try_read` / `read_byte` / `read` / `take_error` を用意済みで、現状はポーリング。受信機能は未サポート (使う製品機能は無い)。
 - 受信割り込みの入り口は実装済みで、既定は無効 (使うかは未定)。`Uart::enable_rx_interrupt(true)` で USART1 (IRQ 53) の RXNE 割り込みを許可する。ハンドラ (`USART1_IRQHandler`) は受信バイトを 64 バイトのリングバッファへ積むだけ (float 禁止)。許可中は `available` / `try_read` / `read_byte` / `read` がバッファから取り出す。満杯・受信エラーのバイトは捨てて `take_error()` が true を返す。
-- 起動直後の送信はポーリング。オーディオ/USB の処理中はリングバッファと DMA (USART1_TX は DMA1)。
+- 起動直後の送信はポーリング。オーディオ/USB の処理中はリングバッファと DMA (USART1_TX は DMA1 ch4。I2S2 の受信 DMA と共用)。
 - 受信は RXNE 割り込みまたは DMA。オーバーラン (ORE) は読み捨ててクリアする。
 - `_write` を USART1 へつなぐ。浮動小数点の printf は使わない。再生/録音中に大量のログは出さない。
 - 現在は出力のみ。入力コマンドは将来。
 
 ### デバッグ (WCH-LinkE)
 
-CH32V305 のデバッグは 2 線 SDI だけである (データシート 2.5.30。SWDIO と SWCLK)。リセット後は PA13 が SWDIO、PA14 が SWCLK になる。リファレンスマニュアルの AFIO `SW_CFG` は SDI を有効のままにするか GPIO に戻すかだけで、5 ピン JTAG を有効にする値は無い。PA15 / PB3 / PB4 のリセット後の主機能は GPIO で、TDI / TDO / TRST ではない。
+CH32V305 のデバッグは 2 線 SDI だけである (データシート 2.5.30。SWDIO と SWCLK)。リセット後は PA13 が SWDIO、PA14 が SWCLK になる。リファレンスマニュアルの AFIO `SW_CFG` は SDI を有効のままにするか GPIO に戻すかだけで、5 ピン JTAG を有効にする値は無い。PA15 / PB3 / PB4 のリセット後の主機能は GPIO で、TDI / TDO / TRST ではない。本機ではそれぞれ I2S_WS / I2S_BCLK / PWR_EN に使う。
 
 WCH-LinkE の説明書にある TMS=PA13、TCK=PA14、TDI=PA15、TDO=PB3 は STM32F10x の JTAG 表である。CH32V305 の書き込みとデバッグには使わない。ARM の JTAG / SWD プローブもこの SDI には繋がらない。使うのは WCH-LinkE の RISC-V (RV) モード。
 
-デバッグヘッダは SoC 基板 J3。2.54mm の 1x4。TDI / TDO / 電源ピンは出さない (本機は 12V アダプタで給電し、LinkE から給電しない)。WCH-LinkE の JP1 (1x10) へ繋ぐときは、下表の 4 本だけを対応させる。
+デバッグヘッダは SoC 基板 J4。2.54mm の 1x4。TDI / TDO / 電源ピンは出さない (本機は 12V アダプタで給電し、LinkE から給電しない)。WCH-LinkE の JP1 (1x10) へ繋ぐときは、下表の 4 本だけを対応させる。
 
-| J3 | 基板 | WCH-LinkE JP1 |
+| J4 | 基板 | WCH-LinkE JP1 |
 | --- | --- | --- |
 | 1 | DGND | 6 GND |
 | 2 | PA13 SWDIO 直結 | 4 SWDIO / TMS |
 | 3 | PA14 SWCLK 直結 | 2 SWCLK / TCK |
-| 4 | NRST。R28 330Ω 経由。SW5 は NRST に直結 | 9 RST |
+| 4 | NRST。R36 330Ω 経由。SW6 は NRST に直結 | 9 RST |
 
 - SWDIO / SWCLK に直列抵抗は入れない。
 - ファームウェアは `SW_CFG` を 100b (SDI を GPIO に戻す) にしない。PA13 / PA14 は GPIO にしない。
-- PA15 / PB3 / PB4 を GPIO やテストパッドにするとき、JTAG 無効化のリマップは不要。
+- PA15 / PB3 / PB4 を GPIO や I2S に使うとき、JTAG 無効化のリマップは不要。
 - 開発中はスリープに入れない (デバッグ接続が切れる)。
 - 書き込み中は +12V を入れたままにする。USB は繋がなくてよい。線は 30cm まで (WCH-Link の説明)。不安定なときは転送を遅くする。
 
@@ -235,11 +265,16 @@ I2C2 (PB10/PB11、0x3C)。コマンドと初期化は [SSD1306.mdc](./SSD1306.md
 
 ### 電源監視
 
-- 電源がOFFになったときに、いち早く電圧低下を検出して、出力側にポップノイズを出さないようにする
-- 電源OFF
-  - CH32V305に監視ICから割り込み入力
-  - デジタルボリュームを30usかけてミュートにする
-  - アナログ側LDOのEnableをDisableにする(Low ActiveなのでHighにする)
+電源を切ったとき、+9V が先に落ちて出力にポップノイズが出るのを避ける。
+
+- 検出は TPS3711 (U1)。OUT は PC5 へ (R35 100kΩ で +D3.3V にプルアップ。Low = 電圧低下)。+12V を R10 27kΩ と R11 1.1kΩ で分圧し、SENSE のしきい値 VIT− = 400mV (397〜403mV、ヒステリシス 5.5mV、伝搬遅延 約 10µs。TPS3711 データシート) で比較する。検出電圧は約 10.2V (下降)、復帰は約 10.4V (上昇)。
+- 猶予の見積もり。+9V (LT3045、入力 +12V、SET は R4 90kΩ) は +12V が約 9.3V まで下がると落ち始める。検出から約 1V の余裕。+12V の電解コンデンサは合計約 220µF、負荷は約 0.2A (推定。実測していない) なので、猶予は約 1ms。デジタル 3.3V (AP63203) は +12V が約 4V になるまで保つので、遮断中も MCU は動く。
+- 遮断順 (ファームウェア。未実装):
+  1. PC5 の立ち下がり (EXTI9_5 割り込み。IRQ 番号は `ch32v30x.h` で確認) でフラグを立てる。ISR では I2C を使わない。
+  2. メインループで MCP4651 の 2ch を音量 0 にする (400kHz で約 0.25ms)。TAC5212 のボリュームのランプダウンは 1ms に収まらない可能性があるので、あとに回す (要確認)。
+  3. PB4 を Low にして ±9V LDO を止める。EN は High で起動、Low でシャットダウン。
+  4. SD の読み込みを中止し、USB を切断する。
+- 起動時は PC5 が High になってから監視を有効にする。TPS3711 は VDD が 1.8V を超えて約 150µs たつまで、出力が入力を反映しない。
 
 ### 内蔵ADC(計測器モードの入力CH)
 
@@ -251,7 +286,7 @@ I2C2 (PB10/PB11、0x3C)。コマンドと初期化は [SSD1306.mdc](./SSD1306.md
 | 使用ADC                                 | ADC1 (単独、デュアルモードは使わない)                                        |
 | 分解能                                  | 12bit                                                                        |
 | 入力範囲                                | 0〜VREF+ (VREF+ ≤ VDDA、2.4V〜VDDA)。アナログ入力は VSSA〜VDDA               |
-| ADCクロック                             | 最大 14MHz (PCLK2 を 2/4/6/8 分周)                                           |
+| ADCクロック                             | 最大 14MHz (PCLK2 を 2/4/6/8 分周)。本機は 72MHz ÷ 6 = 12MHz                  |
 | サンプリング                            | 最大 1MHz (データシート Table 4-42)。変換時間 = サンプル時間 + 12.5 サイクル |
 | 精度 (fADC=14MHz, RAIN<10kΩ, VDDA=3.3V) | オフセット ±4LSB、DNL ±2LSB、INL ±2.5LSB (max)                               |
 
@@ -267,9 +302,10 @@ I2C2 (PB10/PB11、0x3C)。コマンドと初期化は [SSD1306.mdc](./SSD1306.md
 | 13.5 cycle   | 0.96µs | 11.4kΩ    | 26 cycle      | 538kS/s        |
 | 28.5 cycle   | 2.04µs | 25.2kΩ    | 41 cycle      | 341kS/s        |
 
-- 入力回路の実装はアナログ基板。J3 から C27 と R12、バイアス R28 / R29、SW1 の分圧、LMC6482 のフォロワ、J4 の 15 番。詳細は [USB-Sounder.mdc](./USB-Sounder.mdc) の「アナログ基板」。SoC 基板の PA3 には RC ローパスが無い。PA3 とアナログ基板 15 番の基板間対応は未確定 (要確認)。
-- 入力保護: アナログ側は PESD3V3L1BA (D6) と、フォロワ出力の BAT54S (D8)。
-- 電源: VDDA は J4 の 1 番。SoC 基板上で +D3.3V からフェライト分離していない。アナログ基板の電源コネクタに +A3.3V は出ていない。VSSA は DGND。
+- 入力回路の実装は SoC 基板。J1 (LABO) → C1 4.7µF と R4 100kΩ → バイアス R14 / R15 (各 10kΩ で約 1.65V) → LMC6482 (U2) のフォロワ → PA3。SW1 の 1〜5 番が R5〜R9 を DGND へ落として分圧する。SW1 の 6 番 (ピン 6 と 7) は C1 を短絡して DC 結合にする。ATT のレンジでバイアスが動くのは承知の上で、アプリの校正で扱う。詳細は [USB-Sounder.mdc](./USB-Sounder.mdc) の「測定入力 (LABO)」。SoC 基板の PA3 には RC ローパスが無い。
+- 入力保護: バイアス点に PESD3V3L1BA (D2)、フォロワ出力に BAT54S (D4)。
+- 電源: VDDA は +A3.3V (J5 の 19 番、アナログ基板の AZ1117)。U2 も +A3.3V。VSSA は J5 の 20 番からアナログ基板の AGND。SoC 基板上で +D3.3V とは繋がっていない。
+- ADC クロックは PCLK2 72MHz の /6 で 12MHz (`board::kAdcClockHz`。上限 14MHz。PCLK2 が 144MHz のまま /8 にすると 18MHz で超える)。fADC=12MHz なので 1 サンプル 14 サイクルで約 857kS/s が上限で、表の 1MS/s は出ない。
 - キャリブレーション: 起動時に ADC リセットキャリブレーション (ADC_ResetCalibration / StartCalibration) を実行してから使う。校正時間は 40 fADC サイクル。
 - 実効ビット数は INL/ノイズにより 10〜11bit 程度を想定。オシロスコープ用途として十分だが、オーディオ品質の測定は TAC5212 の ADC 側で行う場合に限る (要確認)。
 - VREF+ ピンの接続 (LQFP48 では VDDA 共通かどうか) はデータシートの 48 ピン表で要確認。

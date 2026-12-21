@@ -28,7 +28,7 @@ CH32V305CCT6 が SPI マスタ、カードがスレーブ。SPI1 のデフォル
 - SPI は Mode 0 (CPOL=0, CPHA=0)、MSB first、8bit。
 - CS を Low にするのは SD か Flash のどちらか一方のみ。SD を選ぶ前に Flash の CS (PB2) を High にし、切り替え前に SCK を Mode 0 のアイドル (Low) にする。
 - カードが CS=High で MISO を開放しない場合がある。Flash を読むときは SD の CS=High を確認し、問題があれば MISO に直列抵抗または 74LVC1G125 等のバッファを追加する (要実機確認)。
-- 初期化は 400kHz 以下、その後の転送は SPI モードの上限 25MHz まで (目安 12〜24MHz)。現ファームは HSI 8MHz のままなので、初期化は PCLK2/32 = 250kHz、初期化後は PCLK2/2 = 4MHz。システムクロックを上げたあとは分周を再計算する。
+- 初期化は 400kHz 以下、その後の転送は SPI モードの上限 25MHz まで。PCLK2 は 72MHz なので、初期化は 72MHz / 256 = 281kHz、初期化後は 72MHz / 4 = 18MHz。
 
 ## アクセス方法
 

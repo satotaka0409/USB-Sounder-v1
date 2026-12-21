@@ -70,7 +70,7 @@ void Uart::init(std::uint32_t baud) {
     gpio_config(kPortA, kTxPin, kGpioAfPp);
     gpio_config(kPortA, kRxPin, kGpioInFloat);
 
-    reg(kBrr) = (board::kSysClockHz + baud / 2) / baud;
+    reg(kBrr) = (board::kPclk2Hz + baud / 2) / baud;  // USART1 は APB2 (115200 で BRR = 625)
     reg(kCtlr1) = kCtlr1Ue | kCtlr1Te | kCtlr1Re;
 }
 

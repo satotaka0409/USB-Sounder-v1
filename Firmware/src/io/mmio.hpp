@@ -50,7 +50,7 @@ inline void gpio_write(Port port, unsigned pin, bool high) {
     reg(gpio_base(port) + 0x10) = 1u << (high ? pin : pin + 16);  // BSHR
 }
 
-// ペリフェラルのフラグ待ち用の上限回数 (HSI 8MHz で数十 ms 程度)
+// ペリフェラルのフラグ待ち用の上限回数 (HSI 8MHz で数十 ms。144MHz では数 ms 程度)
 constexpr std::uint32_t kSpinLimit = 200000;
 
 }  // namespace io::hw

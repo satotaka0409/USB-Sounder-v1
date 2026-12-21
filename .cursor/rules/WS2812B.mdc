@@ -4,19 +4,19 @@ alwaysApply: true
 
 # WS2812B (動作モード表示 LED)
 
-1Wire 方式のインテリジェント RGB LED。動作モードの表示に使う。実装は SoC 基板 D5。ピンは [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の PA8。
+1Wire 方式のインテリジェント RGB LED。動作モードの表示に使う。実装は SoC 基板 D7。ピンは [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の PA8。
 
 ## 回路
 
-- 電源: +12V → R19 820Ω → VDD。VDD と DGND の間にツェナー D4 (BZX384C4V3、SOD-323)。VDD のバイパスコンデンサは無い。
+- 電源: +12V → R27 820Ω → VDD。VDD と DGND の間にツェナー D6 (BZX384C4V3、SOD-323)。VDD のバイパスコンデンサは無い。
 - ツェナーで VDD は約 4.3V。データ入力の VIH (0.7×VDD ≒ 3.0V) を MCU の 3.3V 出力で駆動する。
-- データ線: PA8 (TIM1_CH1) から R29 47kΩ と R18 330Ω を直列に入れて DIN に接続する。DIN のプルダウンは無い。DOUT は未接続 (LED は 1 個)。R29 があるので、DIN の High は MCU 直結より鈍る (要確認)。
+- データ線: PA8 (TIM1_CH1) から R26 330Ω を直列に入れて DIN に接続する。PA8 と DGND の間に R37 47kΩ のプルダウンがあり、MCU のリセット中 (PA8 がフローティングの間) に DIN が不定にならない。DOUT は未接続 (LED は 1 個)。
 
 ## 信号 (ファームウェア)
 
 - PA8 の TIM1_CH1 PWM を DMA で更新し、1 ビットずつ出力する。実装は `Firmware/src/chips/ws2812.cpp`。
 - ビットレート 800kHz (1.25µs/bit)。"0" は High 約 0.4µs (duty 30%)、"1" は High 約 0.8µs (duty 60%)。
-  - 144MHz 動作時は ARR=179、CCR は "0" が 54、"1" が 108 (duty から計算)。TIM1 のクロック設定に応じて再計算される。
+  - 144MHz 動作時は ARR=179、CCR は "0" が 54、"1" が 108 (duty から計算)。TIM1 のクロックは 144MHz (APB2 が /2 なので PCLK2 72MHz の 2 倍)。`board::kTim1ClockHz` から再計算される。
 - データは GRB の順、各バイトは MSB から送る。
 - リセット: Low を 50µs 以上 (48 スロット = 60µs を送る)。
 - TIM1 は主出力有効 (BDTR.MOE) が必要。
@@ -28,7 +28,7 @@ alwaysApply: true
 
 ## DMA
 
-- DMA1 ch2 (TIM1_CH1 要求、DIER.CC1DE) を使う。DMA1 ch5 は I2S2 TX (SPI2_TX) が使うため避けている (Table 11-5)。
+- DMA1 ch2 (TIM1_CH1 要求、DIER.CC1DE) を使う。DMA1 ch5 は I2S2 TX (SPI2_TX) が使うため避けている (Table 11-5)。ch2 は SPI1_RX と共用なので、SD / Flash の SPI1 読み出しに DMA を使う場合は同時に使えない (参照マニュアル Table 11-3)。
 - CCR はプリロードなので、書いた値は次の周期から出力される。先頭に Low の 1 周期が入るが、WS2812B には影響しない。
 
 ## 要確認

@@ -85,7 +85,7 @@ Result init() {
     g_type = CardType::kNone;
     if (!card_present()) return res;
 
-    io::spi1_init(io::Spi1Clock::kPclkDiv32);  // 初期化中は 400kHz 以下
+    io::spi1_init(io::Spi1Clock::kPclkDiv256);  // 初期化中は 400kHz 以下 (PCLK2 72MHz / 256 = 281kHz)
 
     // CS=High で 74 クロック以上送ってカードを SPI モードへ
     io::hw::gpio_write(io::pins::kSdCsPort, io::pins::kSdCsPin, true);
@@ -136,7 +136,7 @@ Result init() {
     deselect();
 
     g_type = res.type;
-    io::spi1_init(io::Spi1Clock::kPclkDiv2);  // 初期化後は高速化
+    io::spi1_init(io::Spi1Clock::kPclkDiv4);  // 初期化後は高速化 (72MHz / 4 = 18MHz。SPI モードの上限 25MHz 以下)
     return res;
 }
 

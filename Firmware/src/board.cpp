@@ -25,6 +25,64 @@ std::uint32_t g_millis_last = 0;  // SysTick の前回値
 std::uint32_t g_millis_rem = 0;   // 1ms 未満の端数 (ティック)
 std::uint32_t g_millis = 0;
 
+// RCC。HSE 8MHz → PLL ×18 = 144MHz。分周は board.hpp の kPclk1Hz / kPclk2Hz / kAdcClockHz と合わせる
+constexpr std::uintptr_t kRccCtlr = kRcc + 0x00;
+constexpr std::uintptr_t kRccCfgr0 = kRcc + 0x04;
+constexpr std::uint32_t kCtlrHseOn = 1u << 16;
+constexpr std::uint32_t kCtlrHseRdy = 1u << 17;
+constexpr std::uint32_t kCtlrPllOn = 1u << 24;
+constexpr std::uint32_t kCtlrPllRdy = 1u << 25;
+constexpr std::uint32_t kCfgrSwMask = 0x3;
+constexpr std::uint32_t kCfgrSwPll = 0x2;
+constexpr std::uint32_t kCfgrSwsMask = 0xC;
+constexpr std::uint32_t kCfgrSwsPll = 0x8;
+// HPRE[7:4] / PPRE1[10:8] / PPRE2[13:11] / ADCPRE[15:14] / PLLSRC[16] / PLLXTPRE[17] / PLLMUL[21:18]
+constexpr std::uint32_t kCfgrBusMask = (0xFu << 4) | (0x7u << 8) | (0x7u << 11) | (0x3u << 14);
+constexpr std::uint32_t kCfgrPllMask = (1u << 16) | (1u << 17) | (0xFu << 18);
+constexpr std::uint32_t kCfgrPpre1Div4 = 0x5u << 8;   // PCLK1 = HCLK / 4
+constexpr std::uint32_t kCfgrPpre2Div2 = 0x4u << 11;  // PCLK2 = HCLK / 2
+constexpr std::uint32_t kCfgrAdcPreDiv6 = 0x2u << 14; // ADC = PCLK2 / 6
+constexpr std::uint32_t kCfgrPllSrcHse = 1u << 16;    // PLLXTPRE = 0 (HSE を分周しない)、PLLMUL = 0000 (CH32V305 は ×18)
+
+// HSE 起動待ちの上限 (HSI 8MHz で数十 ms)。起動しなければ false
+bool set_system_clock() {
+    reg(kRccCtlr) |= kCtlrHseOn;
+    std::uint32_t spin = kSpinLimit;
+    while (!(reg(kRccCtlr) & kCtlrHseRdy)) {
+        if (--spin == 0) return false;
+    }
+
+    // 分周を先に決める (まだ HSI で動いているので速度は上がらない)。PLL の設定は PLL 停止中に行う
+    std::uint32_t cfgr = reg(kRccCfgr0);
+    cfgr &= ~(kCfgrBusMask | kCfgrPllMask);
+    cfgr |= kCfgrPpre1Div4 | kCfgrPpre2Div2 | kCfgrAdcPreDiv6 | kCfgrPllSrcHse;
+    reg(kRccCfgr0) = cfgr;
+
+    reg(kRccCtlr) |= kCtlrPllOn;
+    spin = kSpinLimit;
+    while (!(reg(kRccCtlr) & kCtlrPllRdy)) {
+        if (--spin == 0) return false;
+    }
+
+    reg(kRccCfgr0) = (reg(kRccCfgr0) & ~kCfgrSwMask) | kCfgrSwPll;
+    spin = kSpinLimit;
+    while ((reg(kRccCfgr0) & kCfgrSwsMask) != kCfgrSwsPll) {
+        if (--spin == 0) return false;
+    }
+    return true;
+}
+
+// クロックを設定できなかったときの合図。HSI 8MHz のまま、LED をゆっくり点滅して止まる
+[[noreturn]] void clock_fault() {
+    reg(kRccApb2Enr) |= kApb2IopC;
+    gpio_config(kLedPortId, board::kLedPin, kGpioOutPp);
+    for (bool on = true;; on = !on) {
+        gpio_write(kLedPortId, board::kLedPin, on);
+        for (volatile std::uint32_t i = 0; i < 400000; ++i) {
+        }
+    }
+}
+
 }  // namespace
 
 extern "C" {
@@ -68,6 +126,8 @@ int _lseek(int, int, int) { return 0; }
 namespace board {
 
 void Board::init() {
+    if (!set_system_clock()) clock_fault();
+
     reg(kRccApb2Enr) |= kApb2Afio | kApb2IopC;
 
     g_uart.init(kUartBaud);

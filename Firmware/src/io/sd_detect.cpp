@@ -21,7 +21,9 @@ constexpr std::uintptr_t kExtiFtenr = kExti + 0x0C;
 constexpr std::uintptr_t kExtiIntfr = kExti + 0x14;
 constexpr std::uint32_t kExtiLine = 1u << pins::kSdDetPin;
 
-// TIM2 (APB1)。LED 点灯の長さを測るワンショットに使う
+// TIM2 (APB1)。LED 点灯の長さを測るワンショットに使う。PSC は 16bit なので 10kHz (0.1ms/カウント) にする
+constexpr std::uint32_t kTimTickHz = 10000;
+constexpr std::uint32_t kTicksPerMs = kTimTickHz / 1000;
 constexpr std::uintptr_t kTim2 = 0x40000000;
 constexpr std::uintptr_t kTimCtlr1 = kTim2 + 0x00;
 constexpr std::uintptr_t kTimDmaIntenr = kTim2 + 0x0C;
@@ -64,7 +66,7 @@ bool take_removed() {
 void pulse_led(unsigned ms) {
     reg(kTimCtlr1) &= ~kCtlrCen;
     reg(kTimCnt) = 0;
-    reg(kTimAtrlr) = ms;
+    reg(kTimAtrlr) = ms * kTicksPerMs;
     led(true);
     reg(kTimCtlr1) |= kCtlrCen;
 }
@@ -72,8 +74,8 @@ void pulse_led(unsigned ms) {
 void init() {
     reg(kRccApb1Enr) |= kApb1Tim2;
     reg(kTimCtlr1) = kCtlrOpm | kCtlrUrs;
-    reg(kTimPsc) = board::kSysClockHz / 1000 - 1;  // 1kHz
-    reg(kTimAtrlr) = kInsertLedMs;
+    reg(kTimPsc) = board::kTim2ClockHz / kTimTickHz - 1;  // 10kHz
+    reg(kTimAtrlr) = kInsertLedMs * kTicksPerMs;
     reg(kTimSwevgr) = 1;  // PSC を反映する (URS により割り込みフラグは立たない)
     reg(kTimIntfr) = 0;
     reg(kTimDmaIntenr) = 1;
