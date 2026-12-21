@@ -38,15 +38,15 @@ MCU は SoC 基板の U5。回路の正は `Circuit/USB-Sounder-v1_soc.kicad_sch
 | 11   | PA1      | SW3 UP。PA0 と同じ。C14 0.1µF。押すと DGND、内蔵プルアップ                                                                                                   |
 | 12   | PA2      | SW4 DOWN。PA0 と同じ。C16 0.1µF。押すと DGND、内蔵プルアップ                                                                                                 |
 | 13   | PA3      | ADC1_IN3。SoC 基板では J7 の 17 番だけに繋がる。アッテネータとバイアスはアナログ基板。オーディオ入力とは兼用しない                                           |
-| 14   | PA4      | SD_CS。J2 の pin2 DAT3/CD。R11 10kΩ で +D3.3V にプルアップ。ハードウェア NSS は使わない                                                                      |
-| 15   | PA5      | SPI1_SCK のつもり。現行回路図では PA7、J2 の CMD と CLK、Flash の DI と CLK と同一ネット。R10 10kΩ でプルアップ。この配線では SPI として使えない (要確認)   |
-| 16   | PA6      | SPI1_MISO。J2 の pin7 DAT0 と W25Q16JV の DO。R8 10kΩ で +D3.3V にプルアップ                                                                                 |
-| 17   | PA7      | SPI1_MOSI のつもり。PA5 と同じネット (要確認)                                                                                                                |
-| 18   | PC4      | SD_DET。J2 の pin9 から R24 1kΩ。pin9 は R6 10kΩ で +D3.3V にプルアップ。pin10 は DGND。詳細は [SD-CARD.mdc](./SD-CARD.mdc)                                   |
+| 14   | PA4      | SD_CS。J3 の pin2 DAT3/CD。R19 10kΩ で +D3.3V にプルアップ。ハードウェア NSS は使わない                                                                      |
+| 15   | PA5      | SPI1_SCK。J3 の pin5 CLK と W25Q16JV の CLK。他の信号とは別ネット                                                                                            |
+| 16   | PA6      | SPI1_MISO。J3 の pin7 DAT0 と W25Q16JV の DO。R16 10kΩ で +D3.3V にプルアップ                                                                                |
+| 17   | PA7      | SPI1_MOSI。J3 の pin3 CMD と W25Q16JV の DI。R18 10kΩ で +D3.3V にプルアップ                                                                                 |
+| 18   | PC4      | SD_DET。J3 の pin9 から R32 1kΩ。pin9 は R12 10kΩ で +D3.3V にプルアップ。pin10 は DGND。詳細は [SD-CARD.mdc](./SD-CARD.mdc)                                   |
 | 19   | PC5      | TPS3711 (U1) の OUT。R27 100kΩ で +D3.3V にプルアップ。+12V を R4 10kΩ と R5 1.1kΩ で分圧して監視する。ファームウェアでの扱いは未記載                         |
 | 20   | PB0      | J7 の 13 番。SoC 基板に直列抵抗は無い。アナログ基板では R24 22Ω を経由して TAC5212 の GPO1。基板間の対応は未確定 (要確認)。詳細は [TAC5212.mdc](./TAC5212.mdc) |
 | 21   | PB1      | 未接続。SD のカード検出には使わない (検出は PC4)。テストパッドに出してよい                                                                                   |
-| 22   | PB2      | FLASH_CS。W25Q16JV の /CS。R15 10kΩ で +D3.3V にプルアップ。BOOT1 兼用。BOOT0 は内部 GND なので起動モードは変わらない                                        |
+| 22   | PB2      | FLASH_CS。W25Q16JV の /CS。R23 10kΩ で +D3.3V にプルアップ。BOOT1 兼用。BOOT0 は内部 GND なので起動モードは変わらない                                        |
 | 23   | PB10     | I2C2_SCL。J6 の 3 番。R31 4.7kΩ で +D3.3V にプルアップ                                                                                                       |
 | 24   | PB11     | I2C2_SDA。J6 の 4 番。R32 4.7kΩ で +D3.3V にプルアップ                                                                                                       |
 | 25   | VDD_IO_1 | +D3.3V (AP63203)                                                                                                                                             |
@@ -144,7 +144,7 @@ CH32V305 の内蔵タイマーは TIM1〜TIM8 (要確認。データシート参
 ### SPI
 
 - SPI1 (PA5 SCK / PA6 MISO / PA7 MOSI、APB2、最大 144MHz) を SD カードと SPI Flash で共有する想定。分周は firmware で設定する。
-- 現行の SoC 回路図では PA5 と PA7、SD の CMD と CLK、Flash の DI と CLK が同一ネット。分離されるまで SPI は成立しない (要確認)。
+- SoC 回路図で SCK、MISO、MOSI は別ネットに分かれており、SD と Flash が共有する。CS は SD が PA4、Flash が PB2。
 - 接続、CS、Mode 0、クロックは [SD-CARD.mdc](./SD-CARD.mdc) と [W25Q16JV.mdc](./W25Q16JV.mdc)。
 
 #### 曲切り替え時の処理順序 (SD と Flash の共有)
@@ -231,7 +231,7 @@ I2C2 (PB10/PB11、0x3C)。コマンドと初期化は [SSD1306.mdc](./SSD1306.md
 
 ### SDカード
 
-接続、SPI アクセス、抜き差し検出は [SD-CARD.mdc](./SD-CARD.mdc)。ピンは上のピン表。PA5 と PA7 は現行回路図で短絡している (要確認)。
+接続、SPI アクセス、抜き差し検出は [SD-CARD.mdc](./SD-CARD.mdc)。ピンは上のピン表。
 
 ### 電源監視
 

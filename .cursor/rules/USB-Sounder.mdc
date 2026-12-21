@@ -50,7 +50,7 @@ alwaysApply: true
 - SDカードの曲を再生することが可能
 - 再生中は、表示装置にファイル名を表示する
 - 書き込みは、現在のところ未対応
-- スロットは SoC 基板 J2、Hirose DM3AT-SF-PEJM5。検出スイッチは PC4。接続、SPI アクセス、抜き差し検出は [SD-CARD.mdc](./SD-CARD.mdc)。ピン番号の正は `CH32V305CCT6.mdc`
+- スロットは SoC 基板 J3、Hirose DM3AT-SF-PEJM5。検出スイッチは PC4。接続、SPI アクセス、抜き差し検出は [SD-CARD.mdc](./SD-CARD.mdc)。ピン番号の正は `CH32V305CCT6.mdc`
 - ファイルシステム (`Firmware/src/file_sys/`)
   - `BlockDevice` (512B セクタの抽象) → `SdBlockDevice` (SPI モードの SD) → `Fat32` (FAT32 + VFAT 長いファイル名)
   - `Fat32::format()` で MBR + FAT32 パーティションを作成 (約 33MB 以上のカード。クラスタサイズは容量で自動選択)
@@ -132,7 +132,7 @@ alwaysApply: true
     - エラー: 赤の点滅回数で種別を示す (1回=SD 異常、2回=ファイル形式/CRC 不正、3回=書き込み/ベリファイ失敗)。そのあと自動で再試行する
 - 注意
   - Flash の WP/HOLD は [W25Q16JV.mdc](./W25Q16JV.mdc) のとおり VCC へプルアップして High に固定する
-  - 現行の SoC 回路図では、SD の CMD と CLK、Flash の DI と CLK、PA5 と PA7 が同一ネットになっている。SPI として分離されるまで、この配線では SD と Flash を読めない (要確認)
+  - SoC 回路図では SCK、MISO、MOSI が別ネットに分かれており、SD と Flash が SPI1 を共有する
   - 書き込みモードと裏モードでは DAC/ADC 動作は行わない
   - SPI1 は SD と Flash で共有しているため、書き込みは SD の読み出しと Flash の書き込みを 4KB ごとに交互に行う
   - 書き込み用の作業バッファ (4KB) と FAT32 は `.arena` 領域に置く

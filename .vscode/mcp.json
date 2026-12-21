@@ -1,0 +1,20 @@
+{
+    "servers": {
+        "KiCAD-MCP-Server": {
+            "type": "stdio",
+            "command": "node",
+            "args": [
+                "C:\\winbin\\kicad-mcp-server\\dist\\index.js"
+            ],
+            "env": {
+                "NODE_ENV": "production",
+                "PYTHONPATH": "C:\\Program Files\\KiCad\\10.0\\bin\\Lib\\site-packages",
+                "KICAD_PYTHON": "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe",
+                "LOG_LEVEL": "error",
+                "KICAD_AUTO_LAUNCH": "false",
+                "KICAD_MCP_DEV": "0",
+                "KICAD_MCP_COMMAND_TIMEOUT_MS": "120000"
+            }
+        }
+    }
+}
