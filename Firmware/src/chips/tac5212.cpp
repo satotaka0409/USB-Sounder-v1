@@ -25,8 +25,10 @@ bool init(Status *status, bool mono) {
     if (!wr(kDevMiscCfg, kSleepEnz | kSleepExitVrefEn)) return false;
     board::delay_ms(kConfigWaitMs);
 
-    // 2. クロック / ASI 設定
-    bool ok = true;
+    // 2. 基準電圧 (VREF = 1.375V)
+    bool ok = wr(kVrefMicbiasCfg, kVrefFscale1p375V);
+
+    // 3. クロック / ASI 設定
     if (kControllerMode) {
         ok &= wr(kGpio1Cfg0, kGpio1CfgDisabled);
         ok &= wr(kGpiCfg, kGpi1CfgEn);
@@ -42,14 +44,14 @@ bool init(Status *status, bool mono) {
     ok &= wr(kPasiCfg0, kPasiFormatI2s | kPasiWlen32);
     ok &= wr(kPasiRxCh2Cfg, kPasiRxChEn | (mono ? kPasiRxCh2SlotMono : kPasiRxCh2SlotStereo));
 
-    // 3. 入出力設定: 入力はシングルエンド、出力 OUT1/OUT2 は DAC の差動出力
+    // 4. 入出力設定: 入力はシングルエンド、出力 OUT1/OUT2 は DAC の差動出力
     ok &= wr(kAdcCh1Cfg0, kAdcInSingleEnded);
     ok &= wr(kAdcCh2Cfg0, kAdcInSingleEnded);
     ok &= wr(kOut1xCfg0, kOutSrcDac | kOutCfgDifferential);
     ok &= wr(kOut2xCfg0, kOutSrcDac | kOutCfgDifferential);
     if (!ok) return false;
 
-    // 4. チャンネル有効化 → 最後にパワーアップ
+    // 5. チャンネル有効化 → 最後にパワーアップ
     if (!wr(kChEn, kInCh1En | kInCh2En | kOutCh1En | kOutCh2En)) return false;
     if (!wr(kPwrCfg, kAdcPdz | kDacPdz)) return false;
 

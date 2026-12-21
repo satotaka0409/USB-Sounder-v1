@@ -43,14 +43,6 @@
 		(uuid "c7308bce-55a9-494e-8f2e-e69eb8da3ad0")
 	)
 	(fp_rect
-		(start -11.6 -0.3)
-		(end -8.3 5.3)
-		(stroke (width 0.12) (type solid))
-		(fill none)
-		(layer "F.SilkS")
-		(uuid "796747fd-6090-40f9-abe1-8944b757fb32")
-	)
-	(fp_rect
 		(start -8.5 -3.5)
 		(end 2.5 8.5)
 		(stroke (width 0.1) (type default))

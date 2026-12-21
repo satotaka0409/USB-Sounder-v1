@@ -48,11 +48,10 @@
 		(layer "F.Fab")
 		(uuid "a5a9b393-3132-46de-b662-f6f0de79842f")
 	)
-	(fp_rect
-		(start -10.22 -1.64)
+	(fp_line
+		(start -1.48 -1.64)
 		(end -1.48 24.50)
 		(stroke (width 0.12) (type solid))
-		(fill none)
 		(layer "F.SilkS")
 		(uuid "f23e0579-b9b7-4d89-863c-1616b2f08d90")
 	)

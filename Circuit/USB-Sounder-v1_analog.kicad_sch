@@ -3181,7 +3181,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:LT3094xDD"
+		(symbol "USB-Sounder:LT3094xDD"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -8435,12 +8435,6 @@
 		(uuid "8f113474-7336-4e39-a4bf-4879363d1a42")
 	)
 	(junction
-		(at 383.54 158.75)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8fdb1d5c-041f-4f44-b62a-61779fd10e0f")
-	)
-	(junction
 		(at 147.32 250.19)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8999,10 +8993,6 @@
 	(no_connect
 		(at 106.68 127)
 		(uuid "4c2ced76-c43b-4387-938d-813cb2e09e9d")
-	)
-	(no_connect
-		(at 401.32 156.21)
-		(uuid "5f217265-bf83-4d2c-beec-bff54f75a69f")
 	)
 	(no_connect
 		(at 228.6 193.04)
@@ -10609,6 +10599,46 @@
 			(type default)
 		)
 		(uuid "337a3238-af8d-4c21-b2cb-217d8db8aeed")
+	)
+	(wire
+		(pts
+			(xy 386.08 158.75) (xy 386.08 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "883a4f16-c067-49f6-87fa-207e37cc769b")
+	)
+	(wire
+		(pts
+			(xy 386.08 163.83) (xy 403.86 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d397a4b7-ea69-4b2f-a913-81a6744600b7")
+	)
+	(wire
+		(pts
+			(xy 403.86 163.83) (xy 403.86 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc142b51-4b3d-41b7-9f65-0e67431839ff")
+	)
+	(wire
+		(pts
+			(xy 403.86 156.21) (xy 401.32 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fc1b4e7-8238-4f56-a145-872be37b3c4b")
 	)
 	(wire
 		(pts
@@ -12629,16 +12659,6 @@
 			(type default)
 		)
 		(uuid "75c801ee-9332-4ac3-80d2-af42bc3c3c37")
-	)
-	(wire
-		(pts
-			(xy 383.54 158.75) (xy 386.08 158.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "767d9c7d-2881-4e67-8d4b-2f0e85dd427b")
 	)
 	(wire
 		(pts
@@ -28535,75 +28555,6 @@
 			"a0ZpDWtYw6rChZcFW8Ma1vBjjf8fnERqVfy6ZMwAAAAASUVORK5CYII="
 		)
 	)
-	(label "-12V"
-		(at 96.52 92.71 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "12ffe914-8752-4881-a016-dcb60fff6ca5")
-		(property "+D3.3V" ""
-			(at 96.52 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "+D3.3V"
-		(at 64.77 66.04 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "38f4df80-4460-4dd5-b5e7-df50587c6678")
-		(property "+D3.3V" ""
-			(at 64.77 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "+12V"
-		(at 83.82 31.75 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "89252c30-eaec-4db8-b0f2-0ce4f159930c")
-		(property "+D3.3V" ""
-			(at 83.82 33.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-	)
 	(symbol
 		(lib_id "Device:C_Small")
 		(at 295.91 127 90)
@@ -30462,7 +30413,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 127 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -30473,7 +30424,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 127 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -30484,7 +30435,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 127 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -30495,7 +30446,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF330JT5E"
+		(property "MPN" "RT0603BRD0710KL"
 			(at 127 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -30506,7 +30457,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23140"
+		(property "LCSC" "C95204"
 			(at 127 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -31109,7 +31060,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 125.73 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -31120,7 +31071,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 125.73 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -31131,7 +31082,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 125.73 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -31142,7 +31093,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF330JT5E"
+		(property "MPN" "RT0603BRD0710KL"
 			(at 125.73 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -31153,7 +31104,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23140"
+		(property "LCSC" "C95204"
 			(at 125.73 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -31650,7 +31601,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C728588.pdf"
 			(at 281.94 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -31661,7 +31612,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 281.94 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -31672,7 +31623,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 281.94 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -31683,7 +31634,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2001T5E"
+		(property "MPN" "RT0603BRD072KL"
 			(at 281.94 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -31694,7 +31645,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22975"
+		(property "LCSC" "C728588"
 			(at 281.94 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -32178,7 +32129,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 355.6 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -32189,7 +32140,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 355.6 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -32200,7 +32151,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 355.6 163.068 0)
 			(hide yes)
 			(show_name no)
@@ -32211,7 +32162,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "RT0603BRD0710KL"
 			(at 355.6 163.068 0)
 			(hide yes)
 			(show_name no)
@@ -32222,7 +32173,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C95204"
 			(at 355.6 163.068 0)
 			(hide yes)
 			(show_name no)
@@ -32596,7 +32547,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C861232.pdf"
 			(at 295.91 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -32607,7 +32558,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 295.91 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -32618,7 +32569,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 295.91 145.288 0)
 			(hide yes)
 			(show_name no)
@@ -32629,7 +32580,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2200T5E"
+		(property "MPN" "RT0603BRD07220RL"
 			(at 295.91 145.288 0)
 			(hide yes)
 			(show_name no)
@@ -32640,7 +32591,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22962"
+		(property "LCSC" "C861232"
 			(at 295.91 145.288 0)
 			(hide yes)
 			(show_name no)
@@ -32913,7 +32864,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C728588.pdf"
 			(at 270.51 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -32924,7 +32875,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 270.51 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -32935,7 +32886,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 270.51 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -32946,7 +32897,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2001T5E"
+		(property "MPN" "RT0603BRD072KL"
 			(at 270.51 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -32957,7 +32908,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22975"
+		(property "LCSC" "C728588"
 			(at 270.51 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -33449,7 +33400,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C309653.pdf"
 			(at 414.02 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -33460,7 +33411,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 414.02 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -33471,7 +33422,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 414.02 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -33482,7 +33433,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "RT0603BRD073K3L"
 			(at 414.02 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -33493,7 +33444,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C309653"
 			(at 414.02 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -35802,7 +35753,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C705760.pdf"
 			(at 264.16 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -35813,7 +35764,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 264.16 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -35824,7 +35775,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 264.16 250.698 0)
 			(hide yes)
 			(show_name no)
@@ -35835,7 +35786,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2701T5E"
+		(property "MPN" "RT0603BRD072K7L"
 			(at 264.16 250.698 0)
 			(hide yes)
 			(show_name no)
@@ -35846,7 +35797,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13167"
+		(property "LCSC" "C705760"
 			(at 264.16 250.698 0)
 			(hide yes)
 			(show_name no)
@@ -36247,7 +36198,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 139.7 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -36258,7 +36209,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 139.7 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -36269,7 +36220,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 139.7 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -36280,7 +36231,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "RT0603BRD0710KL"
 			(at 139.7 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -36291,7 +36242,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C95204"
 			(at 139.7 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -36462,7 +36413,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 137.16 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -36473,7 +36424,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 137.16 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -36484,7 +36435,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 137.16 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -36495,7 +36446,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "RT0603BRD0710KL"
 			(at 137.16 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -36506,7 +36457,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C95204"
 			(at 137.16 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -36883,7 +36834,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C309653.pdf"
 			(at 337.82 269.24 0)
 			(hide yes)
 			(show_name no)
@@ -36894,7 +36845,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 337.82 269.24 0)
 			(hide yes)
 			(show_name no)
@@ -36905,7 +36856,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 337.82 269.24 0)
 			(hide yes)
 			(show_name no)
@@ -36916,7 +36867,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "RT0603BRD073K3L"
 			(at 337.82 269.24 0)
 			(hide yes)
 			(show_name no)
@@ -36927,7 +36878,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C309653"
 			(at 337.82 269.24 0)
 			(hide yes)
 			(show_name no)
@@ -38107,7 +38058,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C728588.pdf"
 			(at 306.07 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -38118,7 +38069,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 306.07 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -38129,7 +38080,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 306.07 268.478 0)
 			(hide yes)
 			(show_name no)
@@ -38140,7 +38091,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2001T5E"
+		(property "MPN" "RT0603BRD072KL"
 			(at 306.07 268.478 0)
 			(hide yes)
 			(show_name no)
@@ -38151,7 +38102,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22975"
+		(property "LCSC" "C728588"
 			(at 306.07 268.478 0)
 			(hide yes)
 			(show_name no)
@@ -38778,7 +38729,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 345.44 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -38789,8 +38740,41 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 345.44 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 345.44 146.558 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD0710KL"
+			(at 345.44 146.558 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C95204"
+			(at 345.44 146.558 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40577,7 +40561,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:LT3094xDD")
+		(lib_id "USB-Sounder:LT3094xDD")
 		(at 85.09 295.91 0)
 		(mirror x)
 		(unit 1)
@@ -41025,7 +41009,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 353.06 227.33 0)
 			(hide yes)
 			(show_name no)
@@ -41036,7 +41020,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 353.06 227.33 0)
 			(hide yes)
 			(show_name no)
@@ -41047,7 +41031,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 353.06 229.108 0)
 			(hide yes)
 			(show_name no)
@@ -41058,7 +41042,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "RT0603BRD0710KL"
 			(at 353.06 229.108 0)
 			(hide yes)
 			(show_name no)
@@ -41069,7 +41053,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C95204"
 			(at 353.06 229.108 0)
 			(hide yes)
 			(show_name no)
@@ -42241,7 +42225,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C705760.pdf"
 			(at 264.16 254 0)
 			(hide yes)
 			(show_name no)
@@ -42252,7 +42236,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 264.16 254 0)
 			(hide yes)
 			(show_name no)
@@ -42263,7 +42247,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 264.16 255.778 0)
 			(hide yes)
 			(show_name no)
@@ -42274,7 +42258,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2701T5E"
+		(property "MPN" "RT0603BRD072K7L"
 			(at 264.16 255.778 0)
 			(hide yes)
 			(show_name no)
@@ -42285,7 +42269,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13167"
+		(property "LCSC" "C705760"
 			(at 264.16 255.778 0)
 			(hide yes)
 			(show_name no)
@@ -42314,6 +42298,7 @@
 	(symbol
 		(lib_id "USB-Sounder:OPA1644")
 		(at 355.6 236.22 0)
+		(mirror x)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -44193,6 +44178,7 @@
 	(symbol
 		(lib_id "USB-Sounder:OPA1644")
 		(at 350.52 170.18 0)
+		(mirror x)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -45100,7 +45086,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 336.55 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -45111,7 +45097,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 336.55 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -45122,7 +45108,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 336.55 169.418 0)
 			(hide yes)
 			(show_name no)
@@ -45133,7 +45119,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "RT0603BRD0710KL"
 			(at 336.55 169.418 0)
 			(hide yes)
 			(show_name no)
@@ -45144,7 +45130,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C95204"
 			(at 336.55 169.418 0)
 			(hide yes)
 			(show_name no)
@@ -48381,7 +48367,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C728588.pdf"
 			(at 313.69 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -48392,7 +48378,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 313.69 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -48403,7 +48389,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 313.69 160.528 0)
 			(hide yes)
 			(show_name no)
@@ -48414,7 +48400,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2001T5E"
+		(property "MPN" "RT0603BRD072KL"
 			(at 313.69 160.528 0)
 			(hide yes)
 			(show_name no)
@@ -48425,7 +48411,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22975"
+		(property "LCSC" "C728588"
 			(at 313.69 160.528 0)
 			(hide yes)
 			(show_name no)
@@ -48593,7 +48579,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C861232.pdf"
 			(at 284.48 254 0)
 			(hide yes)
 			(show_name no)
@@ -48604,7 +48590,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 284.48 254 0)
 			(hide yes)
 			(show_name no)
@@ -48615,7 +48601,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 284.48 255.778 0)
 			(hide yes)
 			(show_name no)
@@ -48626,7 +48612,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2200T5E"
+		(property "MPN" "RT0603BRD07220RL"
 			(at 284.48 255.778 0)
 			(hide yes)
 			(show_name no)
@@ -48637,7 +48623,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22962"
+		(property "LCSC" "C861232"
 			(at 284.48 255.778 0)
 			(hide yes)
 			(show_name no)
@@ -48896,7 +48882,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 448.31 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -48907,8 +48893,41 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 448.31 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 448.31 263.398 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD0710KL"
+			(at 448.31 263.398 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C95204"
+			(at 448.31 263.398 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50250,7 +50269,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C705760.pdf"
 			(at 275.59 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -50261,7 +50280,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 275.59 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -50272,7 +50291,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 275.59 145.288 0)
 			(hide yes)
 			(show_name no)
@@ -50283,7 +50302,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2701T5E"
+		(property "MPN" "RT0603BRD072K7L"
 			(at 275.59 145.288 0)
 			(hide yes)
 			(show_name no)
@@ -50294,7 +50313,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13167"
+		(property "LCSC" "C705760"
 			(at 275.59 145.288 0)
 			(hide yes)
 			(show_name no)
@@ -52025,7 +52044,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 341.63 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -52036,7 +52055,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 341.63 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -52047,7 +52066,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 341.63 235.458 0)
 			(hide yes)
 			(show_name no)
@@ -52058,7 +52077,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "RT0603BRD0710KL"
 			(at 341.63 235.458 0)
 			(hide yes)
 			(show_name no)
@@ -52069,7 +52088,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C95204"
 			(at 341.63 235.458 0)
 			(hide yes)
 			(show_name no)
@@ -52251,7 +52270,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 421.64 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -52262,8 +52281,41 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 421.64 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 421.64 168.148 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD0710KL"
+			(at 421.64 168.148 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C95204"
+			(at 421.64 168.148 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -52288,6 +52340,7 @@
 			)
 		)
 	)
+
 	(symbol
 		(lib_id "Device:R")
 		(at 440.69 266.7 0)
@@ -52333,7 +52386,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C309653.pdf"
 			(at 440.69 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -52344,7 +52397,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 440.69 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -52355,7 +52408,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 440.69 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -52366,7 +52419,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "RT0603BRD073K3L"
 			(at 440.69 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -52377,7 +52430,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C309653"
 			(at 440.69 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -52910,7 +52963,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C309653.pdf"
 			(at 336.55 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -52921,7 +52974,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 336.55 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -52932,7 +52985,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 336.55 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -52943,7 +52996,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "RT0603BRD073K3L"
 			(at 336.55 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -52954,7 +53007,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C309653"
 			(at 336.55 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -52980,6 +53033,7 @@
 			)
 		)
 	)
+
 	(symbol
 		(lib_id "Device:R")
 		(at 275.59 138.43 90)
@@ -53022,7 +53076,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C705760.pdf"
 			(at 275.59 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -53033,7 +53087,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 275.59 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -53044,7 +53098,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 275.59 140.208 0)
 			(hide yes)
 			(show_name no)
@@ -53055,7 +53109,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2701T5E"
+		(property "MPN" "RT0603BRD072K7L"
 			(at 275.59 140.208 0)
 			(hide yes)
 			(show_name no)
@@ -53066,7 +53120,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13167"
+		(property "LCSC" "C705760"
 			(at 275.59 140.208 0)
 			(hide yes)
 			(show_name no)
@@ -54176,7 +54230,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C861232.pdf"
 			(at 295.91 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -54187,7 +54241,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 295.91 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -54198,7 +54252,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 295.91 140.208 0)
 			(hide yes)
 			(show_name no)
@@ -54209,7 +54263,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2200T5E"
+		(property "MPN" "RT0603BRD07220RL"
 			(at 295.91 140.208 0)
 			(hide yes)
 			(show_name no)
@@ -54220,7 +54274,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22962"
+		(property "LCSC" "C861232"
 			(at 295.91 140.208 0)
 			(hide yes)
 			(show_name no)
@@ -54246,6 +54300,7 @@
 			)
 		)
 	)
+
 	(symbol
 		(lib_id "Device:R")
 		(at 347.98 262.89 90)
@@ -54288,7 +54343,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
 			(at 347.98 262.89 0)
 			(hide yes)
 			(show_name no)
@@ -54299,8 +54354,41 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 347.98 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 347.98 264.668 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD0710KL"
+			(at 347.98 264.668 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C95204"
+			(at 347.98 264.668 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55207,7 +55295,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C861232.pdf"
 			(at 284.48 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -55218,7 +55306,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Thin film resistor 0.1% 25ppm"
 			(at 284.48 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -55229,7 +55317,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "YAGEO"
 			(at 284.48 250.698 0)
 			(hide yes)
 			(show_name no)
@@ -55240,7 +55328,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2200T5E"
+		(property "MPN" "RT0603BRD07220RL"
 			(at 284.48 250.698 0)
 			(hide yes)
 			(show_name no)
@@ -55251,7 +55339,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22962"
+		(property "LCSC" "C861232"
 			(at 284.48 250.698 0)
 			(hide yes)
 			(show_name no)
@@ -56652,14 +56740,14 @@
 		)
 	)
 	(junction
-		(at 442.595 248.92)
+		(at 441.96 248.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "84c1af58-c010-4af8-8252-c39919ec34b2")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 442.595 245.11 0)
+		(at 441.96 245.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -56669,7 +56757,7 @@
 		(dnp no)
 		(uuid "26a04b1a-de25-4683-a0cc-976c15c3a95d")
 		(property "Reference" "R77"
-			(at 443.865 243.84 0)
+			(at 443.23 243.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -56680,7 +56768,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 443.865 246.38 0)
+			(at 443.23 246.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -56702,7 +56790,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
-			(at 442.595 245.11 0)
+			(at 441.96 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56713,7 +56801,7 @@
 			)
 		)
 		(property "Description" "Resistor. NE5532 non-inverting input DC bias to AGND."
-			(at 442.595 245.11 0)
+			(at 441.96 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56724,7 +56812,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 442.595 245.11 0)
+			(at 441.96 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56735,7 +56823,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1003T5E"
-			(at 442.595 245.11 0)
+			(at 441.96 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56746,7 +56834,7 @@
 			)
 		)
 		(property "LCSC" "C25803"
-			(at 442.595 245.11 0)
+			(at 441.96 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56773,7 +56861,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 442.595 241.3 180)
+		(at 441.96 241.3 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -56783,7 +56871,7 @@
 		(dnp no)
 		(uuid "8f6ad7cb-e75c-45a0-b6f4-f175ac1cf9e5")
 		(property "Reference" "#PWR069"
-			(at 442.595 247.65 0)
+			(at 441.96 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56804,7 +56892,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 442.595 241.3 0)
+			(at 441.96 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56815,7 +56903,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 442.595 241.3 0)
+			(at 441.96 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -56826,7 +56914,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
-			(at 442.595 241.3 0)
+			(at 441.96 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

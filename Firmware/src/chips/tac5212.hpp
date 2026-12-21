@@ -28,6 +28,7 @@ enum Reg : std::uint8_t {
     kCntClkCfg2 = 0x37,
     kCntClkCfg3 = 0x38,
     kCntClkCfg4 = 0x39,
+    kVrefMicbiasCfg = 0x4D,
     kAdcCh1Cfg0 = 0x50,
     kAdcCh2Cfg0 = 0x55,
     kOut1xCfg0 = 0x64,
@@ -41,9 +42,15 @@ enum Reg : std::uint8_t {
 // SW_RESET (0x01)
 constexpr std::uint8_t kSwResetBit = 1u << 0;
 
-// DEV_MISC_CFG (0x02)
+// DEV_MISC_CFG (0x02)。AVDD_MODE (bit2) / IOVDD_IO_MODE (bit1) は 0 のまま = AVDD・IOVDD とも 3.3V 動作
 constexpr std::uint8_t kSleepEnz = 1u << 0;           // 1=スリープ解除
 constexpr std::uint8_t kSleepExitVrefEn = 1u << 3;    // 復帰時に VREF も有効化
+
+// VREF_MICBIAS_CFG (0x4D): bit1:0 = VREF_FSCALE (0 = 2.75V 既定, 1 = 2.5V, 2 = 1.375V)。
+// VREF は U7D でバッファして MCP4651 (VDD 3.3V、端子電圧 0〜3.3V) のバイアスにしているため、
+// 上下の余裕がとれる 1.375V にする。DAC フルスケールは約 1Vrms 差動 (出力コモンモード 0.654 x VREF ≒ 0.9V)、
+// ADC シングルエンド入力のフルスケールは 0.5Vrms になる。
+constexpr std::uint8_t kVrefFscale1p375V = 2u << 0;
 
 // GPIO1_CFG0 (0x0A): bit7:4 = GPIO1_CFG。0 = 無効 (Hi-Z)。回路は 10kΩ プルアップのみ。
 constexpr std::uint8_t kGpio1CfgDisabled = 0;
