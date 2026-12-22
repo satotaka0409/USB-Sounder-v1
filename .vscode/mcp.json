@@ -4,7 +4,7 @@
             "type": "stdio",
             "command": "node",
             "args": [
-                "C:\\winbin\\kicad-mcp-server\\dist\\index.js"
+                "C:\\Winbin\\kicad-mcp-server\\dist\\index.js"
             ],
             "env": {
                 "NODE_ENV": "production",

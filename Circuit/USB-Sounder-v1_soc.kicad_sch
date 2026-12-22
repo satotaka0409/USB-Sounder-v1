@@ -11615,7 +11615,7 @@
 	)
 	(text "OLED Display"
 		(exclude_from_sim no)
-		(at 453.644 117.602 0)
+		(at 483.616 153.924 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11642,6 +11642,17 @@
 			)
 		)
 		(uuid "9e32562a-6fcb-4498-875a-92094f16114b")
+	)
+	(text "OLED (J7) pin-order select: 0R jumpers, hand-soldered (not in BOM/CPL)\nDefault = current PCB: R43,R45,R47,R49 fitted -> 1:+D3.3V 2:GND 3:SCL 4:SDA\nGND/VCC swapped module: fit R44,R46 / remove R43,R45\nSDA/SCL swapped module: fit R48,R50 / remove R47,R49\nNever fit both resistors of the same pin (short circuit)"
+		(exclude_from_sim no)
+		(at 492.76 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "acd49989-242f-404d-b92e-d97f1b055cfd")
 	)
 	(text "Reset Switch"
 		(exclude_from_sim no)
@@ -11853,6 +11864,12 @@
 		(uuid "166df008-805a-4271-93b4-25b5b079d141")
 	)
 	(junction
+		(at 292.1 68.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1915a57d-716a-4ac2-8273-bac79aad1d8a")
+	)
+	(junction
 		(at 349.25 128.27)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11881,6 +11898,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2063711f-a854-47cf-a47e-2eb4c0e35255")
+	)
+	(junction
+		(at 372.11 110.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "20a63cf1-230c-44be-bc37-626fd997fdf8")
 	)
 	(junction
 		(at 153.67 57.15)
@@ -11923,6 +11946,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2d9410de-92a3-4009-80d5-47eeaf9feb61")
+	)
+	(junction
+		(at 466.09 128.27)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2eee65b4-10d5-4e05-8745-c24cd0164b54")
 	)
 	(junction
 		(at 453.39 91.44)
@@ -12081,6 +12110,12 @@
 		(uuid "559faea2-9797-4f9e-a723-df8499411b98")
 	)
 	(junction
+		(at 461.01 139.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "568d661f-9c24-4b10-a51f-9ad16eecdd71")
+	)
+	(junction
 		(at 347.98 72.39)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -12109,6 +12144,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5cb32b8f-052c-4472-b8b4-902f80cbb587")
+	)
+	(junction
+		(at 458.47 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6225b993-1b08-4602-a125-d5983dcea10d")
 	)
 	(junction
 		(at 381 182.88)
@@ -12177,6 +12218,12 @@
 		(uuid "789e95fe-d729-4419-9d63-6b04f9e75edc")
 	)
 	(junction
+		(at 454.66 128.27)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "78ad3994-dcf1-402c-88a8-0b5406b289d6")
+	)
+	(junction
 		(at 280.67 187.96)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -12211,6 +12258,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7f67ec5c-ab45-4d6b-8438-b13c02622b08")
+	)
+	(junction
+		(at 468.63 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8279d665-132a-468a-9c56-230e0b0ddfcf")
 	)
 	(junction
 		(at 255.27 219.71)
@@ -12249,6 +12302,12 @@
 		(uuid "97aa7162-0ef1-4a3f-a898-039bebab771a")
 	)
 	(junction
+		(at 461.01 128.27)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9884f37d-5dfd-4b69-bfbe-676a7bd98ea3")
+	)
+	(junction
 		(at 331.47 185.42)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -12265,6 +12324,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9dde26e2-9922-40bb-9b1a-5386f032c78c")
+	)
+	(junction
+		(at 228.6 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a1c3e249-2c4f-40b2-8017-39f4327e165a")
 	)
 	(junction
 		(at 412.75 123.19)
@@ -12301,6 +12366,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ad62df2f-b76b-4755-bd33-f901c7b004fe")
+	)
+	(junction
+		(at 474.98 128.27)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ada8802d-03af-4451-b3d6-d89e822dac00")
 	)
 	(junction
 		(at 147.32 109.22)
@@ -12343,6 +12414,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b8823c5b-9a95-4ea8-8ba7-d78e766423dd")
+	)
+	(junction
+		(at 466.09 139.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b8a092f2-9132-44a8-b704-94a489dba59c")
 	)
 	(junction
 		(at 429.26 196.85)
@@ -12645,6 +12722,12 @@
 		(uuid "f8fd4038-1688-4671-a0ce-fdd777b70ec0")
 	)
 	(junction
+		(at 228.6 77.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fc897423-4335-48eb-99bf-aef860788a3e")
+	)
+	(junction
 		(at 294.64 194.31)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -12685,6 +12768,10 @@
 	(no_connect
 		(at 336.55 102.87)
 		(uuid "716cb25e-04b2-4f1a-9408-b6882a7b5498")
+	)
+	(no_connect
+		(at 336.55 118.11)
+		(uuid "93de5206-7de0-453b-886d-6864a501780e")
 	)
 	(no_connect
 		(at 431.8 194.31)
@@ -13000,6 +13087,16 @@
 	)
 	(wire
 		(pts
+			(xy 452.12 128.27) (xy 454.66 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a37d4aa-91ce-45ef-8cd5-7230c3d93ca9")
+	)
+	(wire
+		(pts
 			(xy 168.91 109.22) (xy 173.99 109.22)
 		)
 		(stroke
@@ -13080,6 +13177,16 @@
 	)
 	(wire
 		(pts
+			(xy 472.44 130.81) (xy 472.44 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "101d4703-6e9b-4c45-b26a-fc02965f2482")
+	)
+	(wire
+		(pts
 			(xy 381 180.34) (xy 377.19 180.34)
 		)
 		(stroke
@@ -13107,6 +13214,16 @@
 			(type default)
 		)
 		(uuid "112cf9de-7041-4ebe-9513-9732f73f093d")
+	)
+	(wire
+		(pts
+			(xy 458.47 138.43) (xy 458.47 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11af5a9b-d6ad-498b-b2c3-47615b405ead")
 	)
 	(wire
 		(pts
@@ -13230,13 +13347,13 @@
 	)
 	(wire
 		(pts
-			(xy 389.89 95.25) (xy 389.89 110.49)
+			(xy 441.96 142.24) (xy 441.96 119.38)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1716ea67-f7fe-49b0-b79a-d6df1f2849c2")
+		(uuid "15b688e8-019d-4b21-b389-c33db73f5afd")
 	)
 	(wire
 		(pts
@@ -13410,6 +13527,16 @@
 	)
 	(wire
 		(pts
+			(xy 461.01 128.27) (xy 461.01 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ded7908-5a9e-449d-aad7-051d944197a2")
+	)
+	(wire
+		(pts
 			(xy 100.33 46.99) (xy 102.87 46.99)
 		)
 		(stroke
@@ -13467,6 +13594,16 @@
 			(type default)
 		)
 		(uuid "225464f0-8d37-4d27-9089-c491339f4ad1")
+	)
+	(wire
+		(pts
+			(xy 458.47 130.81) (xy 458.47 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "229c4f59-644c-4e1d-8ce6-a98b65c02060")
 	)
 	(wire
 		(pts
@@ -13650,6 +13787,16 @@
 	)
 	(wire
 		(pts
+			(xy 463.55 123.19) (xy 463.55 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2de3c079-0ad4-4b66-a149-f3fe78d3db74")
+	)
+	(wire
+		(pts
 			(xy 345.44 195.58) (xy 355.6 195.58)
 		)
 		(stroke
@@ -13737,6 +13884,16 @@
 			(type default)
 		)
 		(uuid "31fe945a-7144-41f8-ae1b-526d1baf121c")
+	)
+	(wire
+		(pts
+			(xy 452.12 139.7) (xy 461.01 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3258901a-dd89-44d0-bafc-43f7cc6d2aae")
 	)
 	(wire
 		(pts
@@ -13880,6 +14037,16 @@
 	)
 	(wire
 		(pts
+			(xy 468.63 142.24) (xy 468.63 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36c1f3f5-03f9-4030-a396-74fb3127c0c0")
+	)
+	(wire
+		(pts
 			(xy 347.98 185.42) (xy 361.95 185.42)
 		)
 		(stroke
@@ -13970,6 +14137,16 @@
 	)
 	(wire
 		(pts
+			(xy 443.23 120.65) (xy 466.09 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38cdd57c-47ed-4e08-9b7f-6e79f0e9f1b0")
+	)
+	(wire
+		(pts
 			(xy 403.86 123.19) (xy 403.86 128.27)
 		)
 		(stroke
@@ -14040,6 +14217,16 @@
 	)
 	(wire
 		(pts
+			(xy 466.09 139.7) (xy 466.09 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b41a29c-9f7a-4862-9474-4903af2ca33e")
+	)
+	(wire
+		(pts
 			(xy 452.12 196.85) (xy 452.12 201.93)
 		)
 		(stroke
@@ -14067,6 +14254,16 @@
 			(type default)
 		)
 		(uuid "3be45514-5ad7-493c-bba9-6aa2744246b5")
+	)
+	(wire
+		(pts
+			(xy 472.44 138.43) (xy 472.44 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3bee196a-5eb1-4f22-a482-093b77f50e54")
 	)
 	(wire
 		(pts
@@ -14140,6 +14337,16 @@
 	)
 	(wire
 		(pts
+			(xy 461.01 139.7) (xy 463.55 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "404239ad-226f-4f0f-a3bf-8c1c621efcfb")
+	)
+	(wire
+		(pts
 			(xy 439.42 78.74) (xy 455.93 78.74)
 		)
 		(stroke
@@ -14167,6 +14374,16 @@
 			(type default)
 		)
 		(uuid "410aa24f-f337-4fcf-a0ab-50bf8955a43f")
+	)
+	(wire
+		(pts
+			(xy 468.63 130.81) (xy 468.63 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41164369-8ef3-4b54-b769-0d38fe320a4f")
 	)
 	(wire
 		(pts
@@ -14370,6 +14587,16 @@
 	)
 	(wire
 		(pts
+			(xy 461.01 139.7) (xy 461.01 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "497727fd-654c-43f6-a6cc-266dee093bd2")
+	)
+	(wire
+		(pts
 			(xy 294.64 90.17) (xy 294.64 147.32)
 		)
 		(stroke
@@ -14387,6 +14614,16 @@
 			(type default)
 		)
 		(uuid "4a112eeb-ecec-4b5f-92f2-831003a80674")
+	)
+	(wire
+		(pts
+			(xy 468.63 138.43) (xy 468.63 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4af96aa3-99ea-426f-9e55-3101a53bc04a")
 	)
 	(wire
 		(pts
@@ -14550,6 +14787,16 @@
 	)
 	(wire
 		(pts
+			(xy 472.44 128.27) (xy 474.98 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "522aeae7-a9b6-40e5-862f-89eef4a759e0")
+	)
+	(wire
+		(pts
 			(xy 138.43 209.55) (xy 138.43 219.71)
 		)
 		(stroke
@@ -14587,6 +14834,16 @@
 			(type default)
 		)
 		(uuid "55a8ae78-3b00-4996-8a10-179fb2419f40")
+	)
+	(wire
+		(pts
+			(xy 474.98 142.24) (xy 474.98 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "561da1dd-630f-41cf-ae12-d15baed291f5")
 	)
 	(wire
 		(pts
@@ -14837,6 +15094,16 @@
 			(type default)
 		)
 		(uuid "5f924159-9fc3-4ee1-bb38-a79f37bc31c1")
+	)
+	(wire
+		(pts
+			(xy 454.66 142.24) (xy 458.47 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fa730f2-92d3-4d88-a5d0-0cb997ac7a0a")
 	)
 	(wire
 		(pts
@@ -15220,6 +15487,16 @@
 	)
 	(wire
 		(pts
+			(xy 443.23 143.51) (xy 443.23 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "705d6b07-4870-4018-a9d6-526f15f4f209")
+	)
+	(wire
+		(pts
 			(xy 355.6 177.8) (xy 355.6 180.34)
 		)
 		(stroke
@@ -15257,6 +15534,16 @@
 			(type default)
 		)
 		(uuid "71e59f8a-9c7e-40ae-b208-ba4a3d7f4461")
+	)
+	(wire
+		(pts
+			(xy 295.91 68.58) (xy 292.1 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7253fd41-91d0-49af-b508-42c7c4d27db0")
 	)
 	(wire
 		(pts
@@ -15330,6 +15617,16 @@
 	)
 	(wire
 		(pts
+			(xy 452.12 130.81) (xy 452.12 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75dc685a-00a8-44dd-9b2e-22f43f2e783b")
+	)
+	(wire
+		(pts
 			(xy 289.56 105.41) (xy 289.56 132.08)
 		)
 		(stroke
@@ -15337,6 +15634,16 @@
 			(type default)
 		)
 		(uuid "76f340a9-f2d4-484c-b90d-a1cec844cc8a")
+	)
+	(wire
+		(pts
+			(xy 466.09 138.43) (xy 466.09 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78897779-2013-4fa0-94f3-d602ea772f99")
 	)
 	(wire
 		(pts
@@ -15437,6 +15744,16 @@
 			(type default)
 		)
 		(uuid "7c9db8bd-efa7-428a-a4a9-ec759572e8bb")
+	)
+	(wire
+		(pts
+			(xy 224.79 77.47) (xy 228.6 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ca8a60a-8cee-49b0-b4b0-d5f22736d644")
 	)
 	(wire
 		(pts
@@ -15600,6 +15917,16 @@
 	)
 	(wire
 		(pts
+			(xy 461.01 123.19) (xy 463.55 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81cb5b37-6b54-4f10-8e76-5674602dbcf2")
+	)
+	(wire
+		(pts
 			(xy 293.37 72.39) (xy 292.1 72.39)
 		)
 		(stroke
@@ -15617,6 +15944,16 @@
 			(type default)
 		)
 		(uuid "8304c650-f075-4658-b003-7a27414f4b8a")
+	)
+	(wire
+		(pts
+			(xy 468.63 128.27) (xy 466.09 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "832f1667-6589-42f6-ba5b-949266e18b52")
 	)
 	(wire
 		(pts
@@ -15677,6 +16014,16 @@
 			(type default)
 		)
 		(uuid "86c64850-04db-4c78-a594-d7ac8c50b0c0")
+	)
+	(wire
+		(pts
+			(xy 149.86 59.69) (xy 149.86 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86cc73c4-72d0-494c-a2f4-bfbc93e8528a")
 	)
 	(wire
 		(pts
@@ -16160,6 +16507,26 @@
 	)
 	(wire
 		(pts
+			(xy 474.98 119.38) (xy 474.98 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96c575f8-b126-4543-8ea7-5ce5436b4fe7")
+	)
+	(wire
+		(pts
+			(xy 472.44 139.7) (xy 466.09 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "975c1084-ae82-4b72-ae96-e60961e7aad6")
+	)
+	(wire
+		(pts
 			(xy 116.84 46.99) (xy 118.11 46.99)
 		)
 		(stroke
@@ -16170,6 +16537,16 @@
 	)
 	(wire
 		(pts
+			(xy 458.47 142.24) (xy 461.01 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97d6dfe1-e525-4e5d-873e-aef67d396da6")
+	)
+	(wire
+		(pts
 			(xy 118.11 54.61) (xy 119.38 54.61)
 		)
 		(stroke
@@ -16177,6 +16554,16 @@
 			(type default)
 		)
 		(uuid "980977c8-78c7-4334-b06c-8f18c4543703")
+	)
+	(wire
+		(pts
+			(xy 452.12 138.43) (xy 452.12 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98f0882e-32e5-4a72-adf2-4418aaaaa29d")
 	)
 	(wire
 		(pts
@@ -16287,6 +16674,16 @@
 			(type default)
 		)
 		(uuid "9d52745f-c461-485b-a730-b7636ae6551c")
+	)
+	(wire
+		(pts
+			(xy 461.01 123.19) (xy 461.01 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d96e975-4ed8-41e7-bc91-fa0c75a470e8")
 	)
 	(wire
 		(pts
@@ -16540,6 +16937,26 @@
 	)
 	(wire
 		(pts
+			(xy 224.79 87.63) (xy 224.79 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8900a71-83b2-4bab-8048-6c3a2ee496ea")
+	)
+	(wire
+		(pts
+			(xy 466.09 120.65) (xy 466.09 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8d071a4-fb20-48c3-954a-0fdb8740816d")
+	)
+	(wire
+		(pts
 			(xy 118.11 49.53) (xy 118.11 52.07)
 		)
 		(stroke
@@ -16550,13 +16967,23 @@
 	)
 	(wire
 		(pts
-			(xy 403.86 142.24) (xy 408.94 142.24)
+			(xy 403.86 142.24) (xy 441.96 142.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "a985ccb3-1a93-4803-9393-7beb31aeaf77")
+	)
+	(wire
+		(pts
+			(xy 441.96 119.38) (xy 474.98 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9a72497-d152-4d11-82c2-9bb7cf0c396f")
 	)
 	(wire
 		(pts
@@ -17270,6 +17697,16 @@
 	)
 	(wire
 		(pts
+			(xy 474.98 142.24) (xy 468.63 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca163f7b-36ea-4c58-a0be-a8ae4959bd4b")
+	)
+	(wire
+		(pts
 			(xy 320.04 176.53) (xy 323.85 176.53)
 		)
 		(stroke
@@ -17400,7 +17837,7 @@
 	)
 	(wire
 		(pts
-			(xy 389.89 48.26) (xy 389.89 87.63)
+			(xy 389.89 48.26) (xy 389.89 110.49)
 		)
 		(stroke
 			(width 0)
@@ -17460,6 +17897,16 @@
 	)
 	(wire
 		(pts
+			(xy 454.66 125.73) (xy 454.66 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d065ca3f-51a9-4984-8052-d9cbe03ab5d8")
+	)
+	(wire
+		(pts
 			(xy 147.32 59.69) (xy 149.86 59.69)
 		)
 		(stroke
@@ -17467,6 +17914,16 @@
 			(type default)
 		)
 		(uuid "d069b826-f8d8-4ed5-8329-c7c770297176")
+	)
+	(wire
+		(pts
+			(xy 454.66 142.24) (xy 454.66 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d144b105-bd4f-4c46-b627-9c2e2d765fc5")
 	)
 	(wire
 		(pts
@@ -17530,6 +17987,16 @@
 	)
 	(wire
 		(pts
+			(xy 224.79 92.71) (xy 228.6 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3d368e6-aca3-42a1-a8eb-268a998ee6e9")
+	)
+	(wire
+		(pts
 			(xy 349.25 128.27) (xy 353.06 128.27)
 		)
 		(stroke
@@ -17537,6 +18004,16 @@
 			(type default)
 		)
 		(uuid "d40d849e-2850-42cd-bd8a-ca51808b9897")
+	)
+	(wire
+		(pts
+			(xy 461.01 142.24) (xy 461.01 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d42f1ed2-112a-48f9-9157-ae6bdfc495ce")
 	)
 	(wire
 		(pts
@@ -17587,6 +18064,16 @@
 			(type default)
 		)
 		(uuid "d7d6b7de-00c7-469e-bbe3-f8034d6b68ec")
+	)
+	(wire
+		(pts
+			(xy 224.79 82.55) (xy 224.79 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9b17c9b-4923-4951-9f63-cab9393badef")
 	)
 	(wire
 		(pts
@@ -18100,7 +18587,7 @@
 	)
 	(wire
 		(pts
-			(xy 398.78 143.51) (xy 419.1 143.51)
+			(xy 398.78 143.51) (xy 443.23 143.51)
 		)
 		(stroke
 			(width 0)
@@ -18327,6 +18814,16 @@
 			(type default)
 		)
 		(uuid "f433bb2a-8c5d-42be-beb8-7bcaf9f3f93d")
+	)
+	(wire
+		(pts
+			(xy 463.55 139.7) (xy 463.55 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4cd2a26-7ad8-47dd-80a5-c3b04614a439")
 	)
 	(wire
 		(pts
@@ -18597,6 +19094,16 @@
 			(type default)
 		)
 		(uuid "fd8ff00b-a8ba-4b82-99f4-76f7face64c6")
+	)
+	(wire
+		(pts
+			(xy 458.47 128.27) (xy 461.01 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdd22f2e-6be8-4fe2-a491-a5009b57530c")
 	)
 	(wire
 		(pts
@@ -24954,7 +25461,7 @@
 		)
 	)
 	(image
-		(at 473.71 127)
+		(at 483.87 163.83)
 		(scale 1.37725)
 		(uuid "d8750f6b-b335-46fc-9117-5a35ef125295")
 		(data "iVBORw0KGgoAAAANSUhEUgAAAI0AAACPCAYAAADHlliuAAAABHNCSVQICAgIfAhkiAAAIABJREFU"
@@ -29039,6 +29546,16 @@
 			"Qo2ayahGNarvS/3/gUaGJYpRKlIAAAAASUVORK5CYII="
 		)
 	)
+	(label "I2S_DIN"
+		(at 410.21 158.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "13988670-7bf5-4774-a8eb-660dc5a9cdc1")
+	)
 	(label "+D3.3V"
 		(at 168.91 109.22 0)
 		(fields_autoplaced yes)
@@ -29084,6 +29601,16 @@
 				(justify left)
 			)
 		)
+	)
+	(label "I2S_DOUT"
+		(at 415.29 181.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3a468df9-281b-41bb-941b-d9027ab4eb2c")
 	)
 	(label "+D3.3V"
 		(at 212.09 83.82 0)
@@ -29131,6 +29658,66 @@
 			)
 		)
 	)
+	(label "I2S_BCLK"
+		(at 336.55 90.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "729db4db-91d3-480e-9c84-ccf402eae35b")
+	)
+	(label "I2S_DIN"
+		(at 336.55 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "83e92a1b-9f4e-4520-8168-57170b012b23")
+	)
+	(label "I2S_BCLK"
+		(at 336.55 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a2ad4cf7-b815-46f3-a23c-63adef4c517c")
+	)
+	(label "I2S_WS"
+		(at 336.55 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aa61e12a-7956-4a68-b75b-91152d668fa8")
+	)
+	(label "PWR_EN"
+		(at 430.53 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "bcb8d2a9-5541-448f-befe-a3923bd36155")
+	)
+	(label "PWR_EN"
+		(at 336.55 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ccc3361a-b890-4cec-a802-49c4bc3e8322")
+	)
 	(label "+D3.3V"
 		(at 415.29 119.38 0)
 		(fields_autoplaced yes)
@@ -29153,6 +29740,16 @@
 				(justify left)
 			)
 		)
+	)
+	(label "I2S_WS"
+		(at 336.55 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc2a284b-642a-4471-8b6b-8395dfa4dcce")
 	)
 	(label "+D3.3V"
 		(at 353.06 128.27 0)
@@ -29177,6 +29774,16 @@
 			)
 		)
 	)
+	(label "I2S_DOUT"
+		(at 336.55 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ec51ffe8-d0dc-4ad0-993b-0059181e5eb9")
+	)
 	(label "+D3.3V"
 		(at 347.98 64.77 0)
 		(fields_autoplaced yes)
@@ -29200,1521 +29807,6 @@
 			)
 		)
 	)
-	(label "I2C2_SCL"
-		(at 419.1 143.51 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ca16bc94-4b6e-4cd7-96aa-16a821f34763")
-	)
-	(label "I2C2_SDA"
-		(at 408.94 142.24 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "03490b60-85b5-4454-9498-b82c86f50e0d")
-	)
-	(wire
-		(pts
-			(xy 558.8 116.84) (xy 563.88 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ba1d7240-3c4f-4f2d-80e5-1a888f69acf0")
-	)
-	(label "OLED_P1"
-		(at 558.8 116.84 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "741d40c0-af56-4555-9dd9-cf77ca93ed66")
-	)
-	(wire
-		(pts
-			(xy 558.8 119.38) (xy 563.88 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e328cce0-1b51-46ca-ace5-c81a9888d5b8")
-	)
-	(label "OLED_P2"
-		(at 558.8 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "636500c9-aea0-4617-a397-b29298f09f46")
-	)
-	(wire
-		(pts
-			(xy 558.8 121.92) (xy 563.88 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ae356d38-7868-47e7-8601-a416f64c3890")
-	)
-	(label "OLED_P3"
-		(at 558.8 121.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "45d8b9c7-ee78-4773-89c4-cbd5e6767ed3")
-	)
-	(wire
-		(pts
-			(xy 558.8 124.46) (xy 563.88 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca023777-24af-4b31-8e52-6b28068b60fd")
-	)
-	(label "OLED_P4"
-		(at 558.8 124.46 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3340e3b2-4b1c-4d79-85d8-e10f51e69d69")
-	)
-	(symbol
-		(lib_id "power:+15V")
-		(at 497.84 105.41 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e0eb83c1-c788-4519-8c4f-76e3ab4676af")
-		(property "Reference" "#PWR051"
-			(at 497.84 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+D3.3V"
-			(at 497.84 101.854 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 497.84 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 497.84 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+15V\""
-			(at 497.84 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7509ceb1-ce10-4394-aee2-ba9f232b2a5d")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR051")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 497.84 105.41) (xy 500.38 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "42b01dac-a05f-4048-8d52-051d8110f815")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 504.19 105.41 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "2351c483-a917-41ef-96a2-2a1218521343")
-		(property "Reference" "R43"
-			(at 504.19 100.838 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0"
-			(at 503.682 102.87 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 504.19 107.188 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
-			(at 504.19 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 504.19 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 504.19 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 504.19 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
-			(at 504.19 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "35fc9755-1e7c-4d71-a479-fc2f2873550e")
-		)
-		(pin "2"
-			(uuid "863845a8-365e-4daf-ab9e-7ff7501baf35")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R43")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 508 105.41) (xy 523.24 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3eca998e-c635-4d61-95f7-bc7e292bb1cb")
-	)
-	(label "OLED_P1"
-		(at 509.27 105.41 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "eba1b381-02cf-4fd3-a58f-ef46da6687a2")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 527.05 105.41 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
-		(uuid "c89949ca-4c36-4a6e-99e8-dd817bfa1a96")
-		(property "Reference" "R44"
-			(at 527.05 100.838 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0"
-			(at 526.542 102.87 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 527.05 107.188 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
-			(at 527.05 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 527.05 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 527.05 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 527.05 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
-			(at 527.05 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6815cdc4-19a9-4123-9991-b953e0071298")
-		)
-		(pin "2"
-			(uuid "39999596-3f19-49f0-944a-41e425772557")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R44")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 530.86 105.41) (xy 533.4 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19728a64-f847-407f-a6d4-61750f7df484")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 533.4 105.41 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "56e148f4-ee0e-4333-895d-dd78c0c506b3")
-		(property "Reference" "#PWR052"
-			(at 533.4 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "DGND"
-			(at 533.654 109.474 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 533.4 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 533.4 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
-			(at 533.4 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1132bd88-d4be-43f7-b425-9fa29001a06e")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR052")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 497.84 115.57 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "81a1dea3-9a55-400d-9045-72aea864eaa9")
-		(property "Reference" "#PWR053"
-			(at 497.84 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "DGND"
-			(at 498.094 119.634 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 497.84 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 497.84 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
-			(at 497.84 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "babc4286-7965-4d68-968c-76ab3dd12ea3")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR053")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 497.84 115.57) (xy 500.38 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4b9cb8e-9363-48d7-9f02-fa279de4f6a1")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 504.19 115.57 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "183ffffa-a58d-43c7-98f7-eba6ab717503")
-		(property "Reference" "R45"
-			(at 504.19 110.998 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0"
-			(at 503.682 113.03 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 504.19 117.348 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
-			(at 504.19 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 504.19 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 504.19 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 504.19 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
-			(at 504.19 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e30776d0-bcfb-4269-b4c5-3361d478fc65")
-		)
-		(pin "2"
-			(uuid "0447518a-ea9e-4e51-87e1-330f04ae5729")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R45")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 508 115.57) (xy 523.24 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3f0edfc6-de0a-402b-8474-c395510df817")
-	)
-	(label "OLED_P2"
-		(at 509.27 115.57 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f9f93a8a-a0da-4392-9edf-69dd50882c25")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 527.05 115.57 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
-		(uuid "d76a67a0-6da2-4ad6-ace4-512dede1f165")
-		(property "Reference" "R46"
-			(at 527.05 110.998 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0"
-			(at 526.542 113.03 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 527.05 117.348 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
-			(at 527.05 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 527.05 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 527.05 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 527.05 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
-			(at 527.05 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7b084821-b8e4-4635-ad73-76758d1c9f28")
-		)
-		(pin "2"
-			(uuid "09fdc7b9-5d19-4ca9-838f-9a9f8fcec33a")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R46")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 530.86 115.57) (xy 533.4 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2aefde8d-2847-4bd6-a7b9-b801b66b169b")
-	)
-	(symbol
-		(lib_id "power:+15V")
-		(at 533.4 115.57 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "60147c94-0d25-42ca-ada3-91a0413c3ec4")
-		(property "Reference" "#PWR054"
-			(at 533.4 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+D3.3V"
-			(at 533.4 112.014 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 533.4 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 533.4 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+15V\""
-			(at 533.4 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9d704445-037f-41ad-92d9-43cdab118d24")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR054")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "I2C2_SCL"
-		(at 497.84 125.73 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7900e01d-937c-4de0-89ef-cc8c8b7ef00a")
-	)
-	(wire
-		(pts
-			(xy 497.84 125.73) (xy 500.38 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f4e88fe-5c3c-4e7f-951d-34456806a0bc")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 504.19 125.73 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "7b40f973-c16b-4f85-bab5-18b69eb76ad2")
-		(property "Reference" "R47"
-			(at 504.19 121.158 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0"
-			(at 503.682 123.19 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 504.19 127.508 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
-			(at 504.19 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 504.19 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 504.19 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 504.19 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
-			(at 504.19 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2077f692-788f-4d01-9204-2957d10cbfcc")
-		)
-		(pin "2"
-			(uuid "7805c738-c900-4592-855a-ec0a66de0e23")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R47")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 508 125.73) (xy 523.24 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "83745bc6-6849-4884-8f19-ddf0912d10a2")
-	)
-	(label "OLED_P3"
-		(at 509.27 125.73 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1b44f031-f4ce-4b77-85db-88ebdb339e08")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 527.05 125.73 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
-		(uuid "3d0dad04-da9f-458a-816b-2f60cfd8be76")
-		(property "Reference" "R48"
-			(at 527.05 121.158 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0"
-			(at 526.542 123.19 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 527.05 127.508 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
-			(at 527.05 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 527.05 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 527.05 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 527.05 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
-			(at 527.05 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b3a27c80-5250-45e7-b7a1-149b48cbe085")
-		)
-		(pin "2"
-			(uuid "c89fbb2c-ec49-4ca4-9e03-cd8e071124a3")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R48")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 530.86 125.73) (xy 533.4 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc85a0e3-b807-4cbb-a793-5b5fc20e2d17")
-	)
-	(label "I2C2_SDA"
-		(at 533.4 125.73 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "52629bab-717e-43da-a058-a5594710d8ed")
-	)
-	(label "I2C2_SDA"
-		(at 497.84 135.89 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "88b1b2a1-18d8-452c-9045-26ae89f743d2")
-	)
-	(wire
-		(pts
-			(xy 497.84 135.89) (xy 500.38 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c31078ca-a534-4a78-8ca8-a09a03638ca6")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 504.19 135.89 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "3d18f07e-3e63-4392-b102-ab864cdc4f52")
-		(property "Reference" "R49"
-			(at 504.19 131.318 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0"
-			(at 503.682 133.35 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 504.19 137.668 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
-			(at 504.19 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 504.19 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 504.19 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 504.19 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
-			(at 504.19 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "71dbe1c4-617a-4b85-a173-e66ddaa744f0")
-		)
-		(pin "2"
-			(uuid "a63e1483-eca0-4036-b7b3-78e6622e5821")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R49")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 508 135.89) (xy 523.24 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ef5d930-e712-43e6-80f4-e19f3ce8bc19")
-	)
-	(label "OLED_P4"
-		(at 509.27 135.89 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a80c79b0-6225-47c6-901d-0c12b6689b77")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 527.05 135.89 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
-		(uuid "012b6847-65ab-4608-b7c3-d6d38d941d55")
-		(property "Reference" "R50"
-			(at 527.05 131.318 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0"
-			(at 526.542 133.35 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 527.05 137.668 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
-			(at 527.05 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 527.05 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 527.05 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1001T5E"
-			(at 527.05 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C21190"
-			(at 527.05 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cefd5144-fa6b-4b05-bede-88db749268b4")
-		)
-		(pin "2"
-			(uuid "57ee00de-1a1d-48dd-82a5-aaa091159610")
-		)
-		(instances
-			(project "USB-Sounder-v1_soc"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R50")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 530.86 135.89) (xy 533.4 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "324502ac-c99a-4eab-afe5-b238c05d0876")
-	)
-	(label "I2C2_SCL"
-		(at 533.4 135.89 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "02bbe381-0a04-47cc-b225-bd9c58edaa25")
-	)
-	(text "OLED (J7) pin-order select: 0R jumpers, hand-soldered (not in BOM/CPL)\nDefault = current PCB: R43,R45,R47,R49 fitted -> 1:+D3.3V 2:GND 3:SCL 4:SDA\nGND/VCC swapped module: fit R44,R46 / remove R43,R45\nSDA/SCL swapped module: fit R48,R50 / remove R47,R49\nNever fit both resistors of the same pin (short circuit)"
-		(exclude_from_sim no)
-		(at 492.76 95.25 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "acd49989-242f-404d-b92e-d97f1b055cfd")
-	)
 	(symbol
 		(lib_id "power:GND")
 		(at 471.17 111.76 0)
@@ -30726,7 +29818,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "003ecd8d-0f36-4809-bb85-481e5b581fb4")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR052"
 			(at 471.17 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -30738,7 +29830,7 @@
 			)
 		)
 		(property "Value" "DGND"
-			(at 471.424 115.824 0)
+			(at 471.17 115.824 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30786,7 +29878,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR048")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -31031,7 +30123,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "03569d2e-f90e-4f1b-9735-d59224a11b0e")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR029"
 			(at 306.07 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -31091,7 +30183,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR028")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -31705,7 +30797,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0a30edb6-ceba-4e8a-ac2e-d0edab3d4313")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR045"
 			(at 415.29 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -31765,7 +30857,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR043")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -31782,7 +30874,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0a4ea383-1f69-4156-b9da-ea195aa59442")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR039"
 			(at 367.03 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -31842,7 +30934,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR038")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -32502,6 +31594,120 @@
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
 					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 454.66 134.62 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1c7e4bb8-0fab-4e69-90ba-b839158d49bd")
+		(property "Reference" "R44"
+			(at 456.692 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 455.422 134.874 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 456.44 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 454.66 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 454.66 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 454.66 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 454.66 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 454.66 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d87245a2-7f5c-4fd6-b433-e4d094ecccf5")
+		)
+		(pin "2"
+			(uuid "164704d0-e698-4e83-8d12-b325c6e2df4c")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R44")
 					(unit 1)
 				)
 			)
@@ -33623,7 +32829,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "308a19fe-dedb-4b3e-b4ca-1642ce98af66")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR018"
 			(at 240.03 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -33683,7 +32889,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR017")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -34154,7 +33360,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "37e2da72-d111-4a52-8f28-bcb935bc96bb")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR046"
 			(at 422.91 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -34214,7 +33420,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR044")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -34308,7 +33514,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3b05cf5e-de7a-4476-83c5-49d48bcb5bda")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR030"
 			(at 337.82 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -34368,7 +33574,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR029")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -34713,7 +33919,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "434afa66-2004-47f7-8887-fa8f71a245ed")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR020"
 			(at 240.03 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -34773,7 +33979,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR019")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -34870,7 +34076,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "490a005d-197b-4525-bfe6-5420bb91f498")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR013"
 			(at 173.99 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -34930,7 +34136,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR012")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -35339,6 +34545,120 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 474.98 134.62 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4f9b2fce-5658-4764-9c87-6a8a9eddaca7")
+		(property "Reference" "R50"
+			(at 477.774 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 475.742 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 476.76 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 474.98 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 474.98 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 474.98 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 474.98 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 474.98 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "18fa7353-8990-449b-80f2-8f7eb0d4f64f")
+		)
+		(pin "2"
+			(uuid "cec42926-073d-4cc7-9249-cdc42928d8ea")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R50")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "USB-Sounder:DM3AT-SF-PEJM5")
 		(at 114.3 129.54 0)
 		(mirror y)
@@ -35592,7 +34912,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "545b7a5d-bef3-4236-aa82-e93fcf739e8d")
-		(property "Reference" "#FLG05"
+		(property "Reference" "#FLG04"
 			(at 184.15 196.215 0)
 			(hide yes)
 			(show_name no)
@@ -35652,7 +34972,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG05")
+					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -35751,7 +35071,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5645ba8f-6721-4a4a-a02a-45d65a0f982f")
-		(property "Reference" "J8"
+		(property "Reference" "J7"
 			(at 438.15 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35877,7 +35197,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "J8")
+					(reference "J7")
 					(unit 1)
 				)
 			)
@@ -36431,7 +35751,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5d683e95-ab46-4bf7-9f7d-7e816581a246")
-		(property "Reference" "R32"
+		(property "Reference" "R30"
 			(at 274.32 137.668 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36526,7 +35846,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R32")
+					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -37067,6 +36387,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 149.86 62.23 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "61b171c3-3e08-41eb-9add-016ba1c65a25")
+		(property "Reference" "#PWR08"
+			(at 149.86 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DGND"
+			(at 150.114 66.294 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
+			(at 149.86 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "234f8ed4-b200-4171-b339-adc09d458dda")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 422.91 73.66 0)
 		(unit 1)
@@ -37419,7 +36816,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6391aa5a-59f4-4a8b-be83-edd3f835590c")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR035"
 			(at 355.6 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -37479,7 +36876,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR034")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -37610,7 +37007,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "66a927aa-07e2-43c2-b325-618bece39ba8")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR037"
 			(at 355.6 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -37670,7 +37067,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR036")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -38142,6 +37539,120 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 472.44 134.62 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6dec6fb2-9c13-4cdf-91da-0c8328aca770")
+		(property "Reference" "R49"
+			(at 472.694 131.064 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 473.202 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 474.22 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 472.44 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 472.44 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 472.44 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 472.44 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 472.44 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "900765fe-e819-4533-8f44-90b0acac8779")
+		)
+		(pin "2"
+			(uuid "bd3d4854-caa0-4ecc-bb96-a0a43bf16b37")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R49")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 166.37 228.6 0)
 		(unit 1)
@@ -38152,7 +37663,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6eea35d6-4901-44a2-a7f5-209b740760bd")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR012"
 			(at 166.37 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -38212,7 +37723,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR011")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -38316,7 +37827,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "70c4b032-f1d7-4ce3-b0c1-3a3a985e1aa7")
-		(property "Reference" "#FLG06"
+		(property "Reference" "#FLG05"
 			(at 242.57 205.105 0)
 			(hide yes)
 			(show_name no)
@@ -38376,7 +37887,121 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG06")
+					(reference "#FLG05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 224.79 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "72a28074-1b0f-44e9-9359-8bc35cefacc6")
+		(property "Reference" "C35"
+			(at 221.742 81.534 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1u"
+			(at 221.234 83.312 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 224.79 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C14663.html"
+			(at 224.79 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 50V X7R 0603. PC0 VBUS divider filter, 3.3V. LCSC C14663."
+			(at 224.79 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 224.79 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 224.79 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 224.79 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "2e4dc921-bc6f-42e8-8bd6-6b01902dbbd3")
+		)
+		(pin "1"
+			(uuid "5983f429-4e1f-4bb5-9645-73840434e2c3")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "C35")
 					(unit 1)
 				)
 			)
@@ -38393,7 +38018,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "730e4f7b-ad10-4e7b-97e1-3b609f54f690")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR032"
 			(at 349.25 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -38453,7 +38078,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR031")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -38470,7 +38095,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "73e8528f-dd54-4a15-ae30-d818c3b79387")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR043"
 			(at 398.78 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -38530,7 +38155,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR041")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -38659,7 +38284,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7aaaa14f-e8ce-47ee-9e3a-1cb20622cf2f")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR07"
 			(at 149.86 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -38719,7 +38344,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR08")
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -38850,7 +38475,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7db5e17d-d861-476a-89c4-5a5012c5b760")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR026"
 			(at 278.13 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -38910,7 +38535,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR024")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -39031,6 +38656,120 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 466.09 134.62 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "81ecf9b3-3ae0-4947-93eb-85723d706075")
+		(property "Reference" "R47"
+			(at 467.614 131.064 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 466.852 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 467.87 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 466.09 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 466.09 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 466.09 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 466.09 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 466.09 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a8335990-6407-43d7-837e-f66db0ede98b")
+		)
+		(pin "2"
+			(uuid "3e30fb09-2a50-40cd-948b-fa7b4c63382a")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 184.15 49.53 0)
 		(unit 1)
@@ -39041,7 +38780,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "82237fac-62ae-42fb-a514-57140a563231")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR014"
 			(at 184.15 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -39101,7 +38840,84 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR013")
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 372.11 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8465a197-0e4d-477d-ab62-3a091040594e")
+		(property "Reference" "#PWR040"
+			(at 372.11 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DGND"
+			(at 372.364 122.174 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 372.11 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 372.11 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
+			(at 372.11 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e157c228-e3fe-44dc-a694-6e067faf3aea")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -39118,7 +38934,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "84e36ecf-4a1e-4548-88a8-db915b542af7")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR047"
 			(at 427.99 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -39178,7 +38994,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR045")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -39608,6 +39424,120 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 458.47 134.62 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8cae4247-28a9-4f2e-bff6-cf5f8bae8db8")
+		(property "Reference" "R45"
+			(at 460.248 131.064 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 458.978 134.874 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 460.25 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 458.47 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 458.47 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 458.47 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 458.47 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 458.47 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d1031888-22bc-42a7-8b8c-6f720b6fdac9")
+		)
+		(pin "2"
+			(uuid "e65a1a4c-1718-43ff-9cfa-e912acf3e7ab")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 120.65 185.42 0)
 		(unit 1)
@@ -39807,7 +39737,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "902c64b9-b6e6-49bc-9fc2-7661953e1227")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR015"
 			(at 184.15 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -39867,7 +39797,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR014")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -39998,7 +39928,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "90cb30a6-a30d-43ef-82b2-943a46096d97")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR033"
 			(at 349.25 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -40058,7 +39988,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR032")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -40651,7 +40581,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9aa0e358-6a03-4444-baa7-d2fcf42b8d75")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR028"
 			(at 289.56 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -40711,7 +40641,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR027")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -40923,7 +40853,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9f617fd2-b8d7-4038-88e7-ed8bc0190559")
-		(property "Reference" "R31"
+		(property "Reference" "R32"
 			(at 279.654 84.074 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41020,7 +40950,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R31")
+					(reference "R32")
 					(unit 1)
 				)
 			)
@@ -41243,7 +41173,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a1ae1679-8acd-448d-b62c-3a6fe124b5dc")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR042"
 			(at 398.78 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -41303,7 +41233,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR040")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -41434,7 +41364,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a2d6ac3a-cf2c-487b-8fb6-ab69424f47da")
-		(property "Reference" "#FLG08"
+		(property "Reference" "#FLG07"
 			(at 290.83 179.705 0)
 			(hide yes)
 			(show_name no)
@@ -41494,7 +41424,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG08")
+					(reference "#FLG07")
 					(unit 1)
 				)
 			)
@@ -41737,7 +41667,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "aa9d3987-cd9d-4581-babb-86360e60263f")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR036"
 			(at 355.6 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -41797,7 +41727,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR035")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -41891,7 +41821,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "abcbc375-4a05-4e7f-98a3-dbcbd3282280")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR038"
 			(at 363.22 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -41951,7 +41881,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR037")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -42066,6 +41996,197 @@
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
 					(reference "R42")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+15V")
+		(at 454.66 125.73 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "acd31653-28c7-4c9a-b19a-84227393f3fd")
+		(property "Reference" "#PWR050"
+			(at 454.66 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+D3.3V"
+			(at 454.66 122.174 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 454.66 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 454.66 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+15V\""
+			(at 454.66 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e042627-46aa-4310-bdd0-dc2793baa077")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR050")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 452.12 134.62 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ad079e49-7f26-45d6-a346-a012bceca1a7")
+		(property "Reference" "R43"
+			(at 452.374 131.318 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 452.882 134.874 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 453.9 134.62 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 452.12 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 452.12 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 452.12 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 452.12 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 452.12 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "18bc99cf-02b6-493f-92b5-a90c7d5663e4")
+		)
+		(pin "2"
+			(uuid "ffa760a4-3da0-46ec-b64c-d1405e11faa3")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R43")
 					(unit 1)
 				)
 			)
@@ -42236,7 +42357,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b022242f-29c2-41e6-85e4-57cc6c374f44")
-		(property "Reference" "R30"
+		(property "Reference" "R31"
 			(at 279.654 71.374 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42333,7 +42454,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "R30")
+					(reference "R31")
 					(unit 1)
 				)
 			)
@@ -42804,7 +42925,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b3f755d2-a49a-4ead-a8ed-07e2be4a75f8")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR044"
 			(at 407.67 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -42864,7 +42985,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR042")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -42980,7 +43101,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b9476245-cdca-4c24-b7ca-bf0b9889039d")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR024"
 			(at 262.89 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -43040,7 +43161,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR022")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -43296,7 +43417,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "baffc6dd-e68b-4875-8723-4cba21a0d1fb")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR034"
 			(at 353.06 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -43356,7 +43477,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR033")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -43487,7 +43608,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bea3b7fe-5e3e-468e-89c4-5c3b96e59a1a")
-		(property "Reference" "#FLG04"
+		(property "Reference" "#FLG03"
 			(at 144.78 107.315 0)
 			(hide yes)
 			(show_name no)
@@ -43547,7 +43668,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG04")
+					(reference "#FLG03")
 					(unit 1)
 				)
 			)
@@ -43660,7 +43781,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c1e6b465-95c1-44ae-89ad-196acd3f3cb2")
-		(property "Reference" "#FLG07"
+		(property "Reference" "#FLG06"
 			(at 245.11 75.565 0)
 			(hide yes)
 			(show_name no)
@@ -43720,7 +43841,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG07")
+					(reference "#FLG06")
 					(unit 1)
 				)
 			)
@@ -43851,7 +43972,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c7d7f31e-2a1b-4fcf-b013-4f4983faedb2")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR011"
 			(at 153.67 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -43911,7 +44032,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR07")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -44487,7 +44608,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cb00e02f-2b96-4651-a8e3-c61cd2ff423e")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR023"
 			(at 256.54 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -44547,7 +44668,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR021")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -44679,7 +44800,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cc71f474-34b4-4049-b53e-07fc3a177c7b")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR041"
 			(at 381 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -44739,7 +44860,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR039")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -44756,7 +44877,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ccbcfb19-5adc-47eb-a887-91d258ff5316")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR031"
 			(at 347.98 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -44816,7 +44937,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR030")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -45576,7 +45697,7 @@
 	)
 	(symbol
 		(lib_id "USB-Sounder:10534YB")
-		(at 454.66 127 90)
+		(at 464.82 163.83 90)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -45587,7 +45708,7 @@
 		(dnp no)
 		(uuid "d6f87193-1c0d-4222-ab45-7f8c662aa3d8")
 		(property "Reference" "DS1"
-			(at 451.866 125.73 0)
+			(at 462.026 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -45598,7 +45719,7 @@
 			)
 		)
 		(property "Value" "10534YB"
-			(at 453.644 125.73 0)
+			(at 463.804 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -45609,7 +45730,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
-			(at 459.74 127 0)
+			(at 469.9 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45620,7 +45741,7 @@
 			)
 		)
 		(property "Datasheet" "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf"
-			(at 462.28 127 0)
+			(at 472.44 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45631,7 +45752,7 @@
 			)
 		)
 		(property "Description" "0.96 inch 128x64 I2C OLED module, SSD1306, blue+yellow. Seller SKU 10534YB / 10534W, label Shenzhen Weichuangda. Top 16 rows yellow, one blank row, remaining rows blue. Address 0x3C. Supply 3.3-5V. Pin numbers 1 VCC, 2 GND, 3 SCL, 4 SDA."
-			(at 464.82 127 0)
+			(at 474.98 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45642,7 +45763,7 @@
 			)
 		)
 		(property "Manufacturer" "Shenzhen Weichuangda Technology"
-			(at 454.66 127 0)
+			(at 464.82 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45653,7 +45774,7 @@
 			)
 		)
 		(property "MPN" "10534YB"
-			(at 454.66 127 0)
+			(at 464.82 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45776,7 +45897,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d86566b7-7384-4433-83dd-31f0edf9574b")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR049"
 			(at 452.12 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -45836,7 +45957,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR047")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -45853,7 +45974,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d8a888fa-3969-4c26-996a-8cf2ef184b42")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR025"
 			(at 271.78 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -45913,7 +46034,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR023")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -46044,7 +46165,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d8f572cc-83bf-459b-836f-25e21e9258d4")
-		(property "Reference" "#FLG09"
+		(property "Reference" "#FLG08"
 			(at 361.95 156.845 0)
 			(hide yes)
 			(show_name no)
@@ -46105,7 +46226,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#FLG09")
+					(reference "#FLG08")
 					(unit 1)
 				)
 			)
@@ -46333,7 +46454,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "df2469f6-e832-40ab-b570-5661d0fd7f21")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR019"
 			(at 240.03 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -46393,7 +46514,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR018")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -46410,7 +46531,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "df3a0259-5b16-44b7-8c19-6f1e66078c93")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR048"
 			(at 435.61 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -46470,7 +46591,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR046")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -46478,7 +46599,8 @@
 	)
 	(symbol
 		(lib_id "USB-Sounder:FH-1x4SG_RH")
-		(at 568.96 120.65 0)
+		(at 464.82 148.59 90)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -46487,8 +46609,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e13d8ff2-a2be-41de-b8ad-39ef6c53648b")
-		(property "Reference" "J7"
-			(at 567.69 127.762 0)
+		(property "Reference" "J8"
+			(at 458.216 151.892 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46499,7 +46621,7 @@
 			)
 		)
 		(property "Value" "OLED SSD1306"
-			(at 567.69 129.794 0)
+			(at 474.218 151.384 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -46510,7 +46632,7 @@
 			)
 		)
 		(property "Footprint" "USB-Sounder:FH-1x4SG_RH"
-			(at 568.96 120.65 0)
+			(at 464.82 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46521,7 +46643,7 @@
 			)
 		)
 		(property "Datasheet" "https://akizukidenshi.com/goodsaffix/FH-1X00SGRH.pdf"
-			(at 568.96 120.65 0)
+			(at 464.82 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46532,7 +46654,7 @@
 			)
 		)
 		(property "Description" "Chang Enn FH-1x4SG/RH 2.54mm single-row straight female socket, 1x4, gold, 3A. Housing 10.56x2.50mm, height 8.5mm, lead 3.2mm, pin 0.64x0.40mm, recommended hole 1.02mm. Pin 1 at one end. Akizuki 110099. KiCad name uses underscore because slash is not allowed."
-			(at 568.96 120.65 0)
+			(at 464.82 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46543,7 +46665,7 @@
 			)
 		)
 		(property "Manufacturer" "Chang Enn"
-			(at 568.96 120.65 0)
+			(at 464.82 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46554,7 +46676,7 @@
 			)
 		)
 		(property "MPN" "FH-1x4SG/RH"
-			(at 568.96 120.65 0)
+			(at 464.82 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46579,7 +46701,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "J7")
+					(reference "J8")
 					(unit 1)
 				)
 			)
@@ -46691,6 +46813,83 @@
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
 					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 463.55 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e3b61985-dfa0-4ccb-b531-993705fbeebb")
+		(property "Reference" "#PWR051"
+			(at 463.55 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DGND"
+			(at 463.55 128.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 463.55 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 463.55 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
+			(at 463.55 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "894df276-ba11-48b7-a504-3874bfb6beea")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -46898,7 +47097,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e5db7501-e009-4564-a343-9547d4c24db2")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR021"
 			(at 252.73 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -46958,7 +47157,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR026")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -46975,7 +47174,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e608746e-ab0f-4bc5-a63d-d9f1054ab085")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR017"
 			(at 194.31 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -47035,7 +47234,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR016")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -47494,7 +47693,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "efbfaa65-79da-4183-a631-7bd5db6d6f6a")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR016"
 			(at 194.31 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -47554,7 +47753,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR015")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -47805,7 +48004,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f6008442-e201-4e8b-bef5-47785739149e")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR022"
 			(at 256.54 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -47865,7 +48064,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR020")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -47882,7 +48081,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f85f9404-e476-4456-97da-aa5265ee349a")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR027"
 			(at 280.67 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -47942,7 +48141,7 @@
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR025")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -48062,19 +48261,9 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 149.86 59.69) (xy 149.86 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "86cc73c4-72d0-494c-a2f4-bfbc93e8528a")
-	)
 	(symbol
-		(lib_id "power:GND")
-		(at 149.86 62.23 0)
+		(lib_id "Device:R")
+		(at 461.01 134.62 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -48082,9 +48271,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "61b171c3-3e08-41eb-9add-016ba1c65a25")
-		(property "Reference" "#PWR049"
-			(at 149.86 55.88 0)
+		(uuid "fa10e591-c07f-42f4-a077-5c699169d626")
+		(property "Reference" "R46"
+			(at 463.042 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 461.772 134.874 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 462.79 134.62 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48094,18 +48305,8 @@
 				)
 			)
 		)
-		(property "Value" "DGND"
-			(at 150.114 66.294 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 149.86 62.23 0)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 461.01 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48115,8 +48316,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 149.86 62.23 0)
+		(property "Description" "Resistor"
+			(at 461.01 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48126,8 +48327,30 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
-			(at 149.86 62.23 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 461.01 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 461.01 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 461.01 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48138,36 +48361,23 @@
 			)
 		)
 		(pin "1"
-			(uuid "234f8ed4-b200-4171-b339-adc09d458dda")
+			(uuid "0cbd8376-ce6e-4c79-a3e3-7cb5bc5d0387")
+		)
+		(pin "2"
+			(uuid "e5461255-0124-49c0-b451-8999b219eec3")
 		)
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR049")
+					(reference "R46")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 389.89 87.63) (xy 389.89 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c959d44-7006-46fc-96df-bbac467eda7a")
-	)
-	(junction
-		(at 372.11 110.49)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "20a63cf1-230c-44be-bc37-626fd997fdf8")
-	)
 	(symbol
-		(lib_id "power:GND")
-		(at 372.11 118.11 0)
+		(lib_id "Device:R")
+		(at 468.63 134.62 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -48175,9 +48385,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8465a197-0e4d-477d-ab62-3a091040594e")
-		(property "Reference" "#PWR050"
-			(at 372.11 111.76 0)
+		(uuid "fe6762e3-4cae-4740-8a85-f50ae194e43c")
+		(property "Reference" "R48"
+			(at 469.9 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 469.392 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 470.41 134.62 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48187,18 +48419,8 @@
 				)
 			)
 		)
-		(property "Value" "DGND"
-			(at 372.364 122.174 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 372.11 118.11 0)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 468.63 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48208,8 +48430,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 372.11 118.11 0)
+		(property "Description" "Resistor"
+			(at 468.63 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48219,8 +48441,30 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
-			(at 372.11 118.11 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 468.63 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5101T5E"
+			(at 468.63 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
+			(at 468.63 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -48231,136 +48475,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "e157c228-e3fe-44dc-a694-6e067faf3aea")
+			(uuid "4329707a-69fe-404f-a48e-51eaffa9e215")
+		)
+		(pin "2"
+			(uuid "cfe98f43-ae6c-4215-b868-471176f0b7cc")
 		)
 		(instances
 			(project "USB-Sounder-v1_soc"
 				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "#PWR050")
+					(reference "R48")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(no_connect
-		(at 336.55 118.11)
-		(uuid "93de5206-7de0-453b-886d-6864a501780e")
-	)
-	(label "I2S_DIN"
-		(at 336.55 115.57 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "83e92a1b-9f4e-4520-8168-57170b012b23")
-	)
-	(label "I2S_DOUT"
-		(at 336.55 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ec51ffe8-d0dc-4ad0-993b-0059181e5eb9")
-	)
-	(label "PWR_EN"
-		(at 336.55 87.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ccc3361a-b890-4cec-a802-49c4bc3e8322")
-	)
-	(label "I2S_WS"
-		(at 336.55 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "aa61e12a-7956-4a68-b75b-91152d668fa8")
-	)
-	(label "I2S_WS"
-		(at 336.55 92.71 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dc2a284b-642a-4471-8b6b-8395dfa4dcce")
-	)
-	(label "I2S_BCLK"
-		(at 336.55 120.65 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a2ad4cf7-b815-46f3-a23c-63adef4c517c")
-	)
-	(label "I2S_BCLK"
-		(at 336.55 90.17 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "729db4db-91d3-480e-9c84-ccf402eae35b")
-	)
-	(label "I2S_DOUT"
-		(at 415.29 181.61 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3a468df9-281b-41bb-941b-d9027ab4eb2c")
-	)
-	(label "I2S_DIN"
-		(at 410.21 158.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "13988670-7bf5-4774-a8eb-660dc5a9cdc1")
-	)
-	(label "PWR_EN"
-		(at 430.53 160.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "bcb8d2a9-5541-448f-befe-a3923bd36155")
-	)
-	(wire
-		(pts
-			(xy 295.91 68.58) (xy 292.1 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7253fd41-91d0-49af-b508-42c7c4d27db0")
-	)
-	(junction
-		(at 292.1 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1915a57d-716a-4ac2-8273-bac79aad1d8a")
 	)
 	(sheet_instances
 		(path "/"
