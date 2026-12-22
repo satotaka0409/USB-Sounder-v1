@@ -12,6 +12,7 @@ class FileSource final : public ByteSource {
 public:
     // 開いた File を包む。
     // 引数: file = 読み出し対象 (開いた状態。FileSource より長く生きていること)
+    // 戻り値: なし
     explicit FileSource(file_sys::File &file) : file_(file) {}
 
     // 現在位置から最大 len バイトを読む。

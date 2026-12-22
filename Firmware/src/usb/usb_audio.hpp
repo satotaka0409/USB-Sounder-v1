@@ -76,6 +76,7 @@ public:
 
     // 通知先を指定して作る。
     // 引数: listener = 通知先 (NULL 可。後から set_listener() で設定してもよい)
+    // 戻り値: なし
     explicit UsbAudioDevice(UsbAudioListener *listener = nullptr) : listener_(listener) {}
 
     // 通知先を設定する。

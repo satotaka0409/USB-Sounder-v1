@@ -21,7 +21,12 @@ MAX_SIZE = 0x70000  # フォントは 0x000000〜0x06FFFF。0x070000〜0x07FFFF 
 
 
 def read_bdf(path):
-    """ENCODING -> 行ごとの整数リスト (BBX は全て文字セル全体を使う前提で、幅は FONTBOUNDINGBOX)。"""
+    """BDF を読み、ENCODING -> 行ごとの整数リストの辞書を作る (BBX は全て文字セル全体を使う前提で、幅は FONTBOUNDINGBOX)。
+
+    引数: path = BDF ファイルのパス (Path)
+    戻り値: (width, height, glyphs)。width / height = 文字セルの幅と高さ (ピクセル)、
+            glyphs = {ENCODING: [行のビット列 (int、左詰め・バイト境界)] }
+    """
     glyphs = {}
     width = height = 0
     enc = None
@@ -51,7 +56,11 @@ def read_bdf(path):
 
 
 def pack_rows(rows, width, height):
-    """BDF の行 (左詰め、バイト境界) をそのままバイト列にする。"""
+    """BDF の行 (左詰め、バイト境界) をそのままバイト列にする。
+
+    引数: rows = 行ごとのビット列 (int のリスト)、width = 文字の幅 (ピクセル)、height = 文字の高さ (行数)
+    戻り値: 1 文字分のバイト列 (1 行 = (width + 7) // 8 バイト、ビッグエンディアン)。行数が合わなければ終了する
+    """
     if len(rows) != height:
         raise SystemExit("行数が合わない")
     nbytes = (width + 7) // 8
@@ -62,6 +71,13 @@ def pack_rows(rows, width, height):
 
 
 def build():
+    """東雲フォントの BDF 3 本から、FONT.BIN のヘッダ以外の部分 (半角・索引・全角) を作る。
+
+    引数: なし
+    戻り値: (half_chars, index, body, index_off, full_off)。half_chars = 半角の文字コード (Unicode) のリスト、
+            index = (Unicode, 全角グリフ番号) の昇順リスト、body = ヘッダの後ろに置くバイト列、
+            index_off / full_off = 索引 / 全角グリフの先頭オフセット (ファイル先頭から、バイト)
+    """
     w1, h1, ascii_g = read_bdf(SRC / "shnm6x12a.bdf")
     _, _, kana_g = read_bdf(SRC / "shnm6x12r.bdf")
     w2, h2, kanji_g = read_bdf(SRC / "shnmk12.bdf")
@@ -111,6 +127,12 @@ def build():
 
 
 def make(version):
+    """ヘッダ (CRC 付き) を付けて FONT.BIN 全体を作る。
+
+    引数: version = ヘッダに書くフォントのバージョン番号 (0〜65535)
+    戻り値: (blob, half_chars, index)。blob = FONT.BIN の全バイト列、half_chars / index = build() と同じ。
+            MAX_SIZE を超えたら終了する
+    """
     half_chars, index, body, index_off, full_off = build()
     total = HEADER_SIZE + len(body)
     if total > MAX_SIZE:
@@ -123,7 +145,12 @@ def make(version):
 
 
 def verify(blob):
-    """読み戻して CRC と「あ」「音」「A」の引きを確認する。"""
+    """読み戻して CRC と「あ」「音」「A」の引きを確認する。
+
+    引数: blob = make() で作った FONT.BIN の全バイト列
+    戻り値: (full_glyph, half_glyph, count)。full_glyph / half_glyph = 文字からグリフのバイト列を引く関数、
+            count = 全角の文字数。検査に失敗したら AssertionError
+    """
     magic, ver, total, dcrc, ioff, foff = struct.unpack_from("<4sHIIII", blob, 0)
     (hcrc,) = struct.unpack_from("<I", blob, 28)
     assert magic == MAGIC and total == len(blob)
@@ -134,6 +161,11 @@ def verify(blob):
     assert [u for u, _ in table] == sorted(u for u, _ in table)
 
     def full_glyph(ch):
+        """全角文字のグリフを索引の二分探索で引く。
+
+        引数: ch = 全角文字 (1 文字の str)
+        戻り値: 24 バイトのグリフ。索引に無ければ AssertionError
+        """
         u = ord(ch)
         lo, hi = 0, count - 1
         while lo <= hi:
@@ -148,6 +180,11 @@ def verify(blob):
         raise AssertionError(f"{ch} が索引に無い")
 
     def half_glyph(ch):
+        """半角文字のグリフを引く。
+
+        引数: ch = ASCII (0x20〜0x7E) または半角カナ (U+FF61〜FF9F) の 1 文字
+        戻り値: 12 バイトのグリフ
+        """
         u = ord(ch)
         i = u - 0x20 if u < 0x7F else 95 + (u - 0xFF61)
         return blob[HEADER_SIZE + 12 * i: HEADER_SIZE + 12 * (i + 1)]
@@ -156,6 +193,11 @@ def verify(blob):
 
 
 def show(glyph, width):
+    """グリフを '#' と '.' で標準出力に描く (確認用)。
+
+    引数: glyph = グリフのバイト列 (12 行分)、width = 文字の幅 (6 または 12 ピクセル)
+    戻り値: なし
+    """
     nb = (width + 7) // 8
     for y in range(12):
         v = int.from_bytes(glyph[y * nb:(y + 1) * nb], "big")
@@ -163,6 +205,11 @@ def show(glyph, width):
 
 
 def main():
+    """コマンドライン引数を読んで FONT.BIN を作り、検査してから書き出す。
+
+    引数: なし (sys.argv を使う)
+    戻り値: None (終了コード 0)
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", "--output", default="FONT.BIN")
     ap.add_argument("--version", type=int, default=1)

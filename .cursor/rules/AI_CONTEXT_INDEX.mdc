@@ -37,6 +37,8 @@ alwaysApply: true
   - `.cursor/rules/測定器アプリ.mdc`
 - ゲームの候補
   - `.cursor/rules/GAME.mdc`
+- コードのコメント規約 (メソッドと引数・戻り値のコメント)
+  - `.cursor/rules/コーディング規約.mdc`
 
 ## AIへの依頼テンプレート
 

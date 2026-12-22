@@ -5,6 +5,8 @@
 #include "../io/i2s_out.hpp"
 #include "../usb/usb_audio.hpp"
 
+namespace sound {
+
 // USB 再生 (PC → DAC) と I2S 送信をつなぐ橋渡し。
 // I2S (TAC5212 側のクロック) がマスターで、USB は非同期モード (フィードバック付き) で追従する。
 //   USB 受信 (割り込み)  → リングバッファ → service() (メインループ) → I2sOut の空き面
@@ -13,8 +15,6 @@
 //   - 開始時や枯渇後は、目標量が溜まるまで無音を出す (プリバッファ)
 //   - 枯渇 (underrun) / 溢れ (overrun) は回数を数える
 // 使い方: UsbAudioDevice::set_listener(&playback) とし、メインループで service(i2s) を呼ぶ
-namespace sound {
-
 class UsbPlayback final : public usb::UsbAudioListener {
 public:
     static constexpr std::uint32_t kRingFrames = 2048;  // 2 のべき乗。192kHz で約 10.7ms
@@ -22,6 +22,7 @@ public:
 
     // UsbAudioDevice に紐付けて作る。公称フィードバック値を現在のサンプルレートから求めて設定する。
     // 引数: device = フィードバック値の設定先 (呼び出し側が寿命を保証する)
+    // 戻り値: なし
     explicit UsbPlayback(usb::UsbAudioDevice &device);
 
     // メインループから呼ぶ。I2sOut の空き面があればリングから埋める (なければ何もしない)。

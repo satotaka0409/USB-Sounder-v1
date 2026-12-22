@@ -35520,7 +35520,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+15V")
+		(lib_id "power:+3.3V")
 		(at 196.85 234.95 0)
 		(mirror y)
 		(unit 1)
@@ -35542,7 +35542,7 @@
 				)
 			)
 		)
-		(property "Value" "+D3.3V"
+		(property "Value" "+A3.3V"
 			(at 196.85 231.394 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35574,7 +35574,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+15V\""
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
 			(at 196.85 234.95 0)
 			(hide yes)
 			(show_name no)

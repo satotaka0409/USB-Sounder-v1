@@ -24,6 +24,7 @@ public:
     // 一覧用のバッファを受け取る (一覧は空の状態で始まる。scan() で作る)。
     // 引数: buf = 一覧の保存先 (呼び出し側が確保し、TrackList より長く有効なこと)、
     //       size = buf のバイト数 (kRecommendedBufferSize が目安。最大 65534 バイトまで使い、奇数なら切り捨てる)
+    // 戻り値: なし
     TrackList(std::uint8_t *buf, std::size_t size);
 
     // 一覧を作り直す。パス全体 (ディレクトリ名を含む) の降順 (ASCII の大文字小文字は区別しない、UTF-8 のバイト順) に並べる。

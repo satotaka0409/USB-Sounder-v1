@@ -19,6 +19,7 @@ public:
 
     // コントローラを指定して作る。
     // 引数: port = USB デバイスコントローラ (呼び出し側が寿命を保証する)
+    // 戻り値: なし
     explicit UsbDevice(UsbPort &port) : port_(port) {}
 
     // fn を機能として接続する (ホストから見えるようになる)。

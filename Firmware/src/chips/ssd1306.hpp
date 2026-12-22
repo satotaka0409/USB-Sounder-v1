@@ -107,11 +107,15 @@ enum class ScrollDirection : std::uint8_t {
 bool scroll(ScrollDirection dir, unsigned start_page = 0, unsigned end_page = kPages - 1,
             ScrollSpeed speed = ScrollSpeed::kFrames5);
 
-// 左右スクロールの短縮形 (scroll() の方向を固定したもの)。
+// 左スクロールの短縮形 (scroll() の方向を左に固定したもの)。
 // 引数: start_page = 開始ページ、end_page = 終了ページ、speed = スクロール速度 (意味は scroll() と同じ)
 // 戻り値: scroll() と同じ
 bool scroll_left(unsigned start_page = 0, unsigned end_page = kPages - 1,
                  ScrollSpeed speed = ScrollSpeed::kFrames5);
+
+// 右スクロールの短縮形 (scroll() の方向を右に固定したもの)。
+// 引数: start_page = 開始ページ、end_page = 終了ページ、speed = スクロール速度 (意味は scroll() と同じ)
+// 戻り値: scroll() と同じ
 bool scroll_right(unsigned start_page = 0, unsigned end_page = kPages - 1,
                   ScrollSpeed speed = ScrollSpeed::kFrames5);
 

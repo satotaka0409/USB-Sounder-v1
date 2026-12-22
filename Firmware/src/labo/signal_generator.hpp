@@ -43,6 +43,7 @@ public:
 
     // 初期状態は、左右とも 1kHz・正弦波・-6dBFS・デューティー 50%・右の位相オフセット 0。
     // 引数: sample_rate_hz = サンプルレート (Hz。周波数の上限 = この半分の計算に使う)
+    // 戻り値: なし
     explicit SignalGenerator(std::uint32_t sample_rate_hz = kDefaultSampleRate);
 
     // ---- チャンネル別の設定 ----

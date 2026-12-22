@@ -203,8 +203,9 @@ private:
     friend class File;
     friend class Dir;
 
-    // ディレクトリエントリ (論理: LFN + 短縮名を 1 つにまとめたもの)
     static constexpr unsigned kNameBuf = 260;  // LFN 最大 20 エントリ x 13 文字
+
+    // ディレクトリエントリ (論理: LFN + 短縮名を 1 つにまとめたもの)
     struct Entry {
         char16_t name[kNameBuf];     // UTF-16 の名前 (LFN があればそれ、無ければ短縮名から復元)
         std::uint16_t name_len;      // name の文字数

@@ -3,6 +3,9 @@
 
 #include "board.hpp"
 
+// startup.S から呼ばれる。1 秒周期 (500ms ごとに反転) で LED を点滅させ、UART へカウンタ付きで出力し続ける。
+// 引数: なし
+// 戻り値: 戻らない (int だが、return に到達しない)
 int main() {
     board::Board brd;
     brd.init();

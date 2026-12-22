@@ -39,10 +39,12 @@ struct Regs {
     volatile std::uint32_t uep0_dma;     // 0x1C: EP0 の DMA バッファアドレス
     volatile std::uint32_t rx_dma[15];  // EP1〜15
     volatile std::uint32_t tx_dma[15];  // EP1〜15
+    // 0x98: エンドポイントごとの最大パケットサイズ (EP0〜15、4 バイト間隔)
     struct {
         volatile std::uint16_t max_len;  // 最大パケットサイズ (OUT の受信上限)
         std::uint16_t reserved;
     } max_len[16];
+    // 0xD8: エンドポイントごとの送信長と応答制御 (EP0〜15、4 バイト間隔)
     struct {
         volatile std::uint16_t tx_len;   // 送信バイト数
         volatile std::uint8_t tx_ctrl;   // IN の応答 (ACK / NAK / STALL) とデータトグル
