@@ -33,4 +33,10 @@ ModeId select_power_on_mode(bool usb_connected, bool sd_inserted);
 // 戻り値: 戻らない
 [[noreturn]] void reset_into(ModeId mode);
 
+// 起動要求を残さずにソフトウェアリセットする。リセット後は電源投入時と同じく、USB (PC 接続) と SD カードの有無で
+// 起動モードが決まる (select_power_on_mode())。
+// 引数: なし
+// 戻り値: 戻らない
+[[noreturn]] void reset_power_on();
+
 }  // namespace app

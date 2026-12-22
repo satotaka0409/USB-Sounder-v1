@@ -27,22 +27,27 @@ static_assert(game::kRamSize + sizeof(GameModeMem) <= util::kOverlayBytes, "ゲ�
 constexpr int kRowHeight = 12;        // 選択画面の 1 行の高さ (px)
 constexpr unsigned kVisibleRows = 4;  // 選択画面に同時に出す行数
 
-// ゲーム選択画面を描いて表示装置へ反映する。ゲームが 1 つもなければ「NO GAME」を出す。
+// ゲーム選択画面の項目数 (ゲーム + 末尾の「戻る」)。
+// 引数: m = ゲームモードのメモリ (ゲーム数の取得に使う)
+// 戻り値: 項目数 (1 以上)
+unsigned item_count(const GameModeMem &m) { return m.bundle.count() + 1; }
+
+// ゲーム選択画面を描いて表示装置へ反映する。項目は、ゲームの名前と、末尾の「戻る」(モード選択へ戻る)。
+// ゲームが 1 つもなければ見出しに「NO GAME」も出す。
 // 選択中の行が見えるようにスクロールし、その行の左に「>」を付ける。
-// 引数: d = 描画先の表示装置、m = ゲームモードのメモリ (一覧の取得に使う)、selected = 選択中のゲームの番号 (0 始まり)
+// 引数: d = 描画先の表示装置、m = ゲームモードのメモリ (一覧の取得に使う)、selected = 選択中の項目の番号 (0 始まり)
 // 戻り値: なし
 void draw_list(display::Display &d, const GameModeMem &m, unsigned selected) {
     d.clear();
     d.draw_text(0, 0, "GAME");
-    if (m.bundle.count() == 0) {
-        d.draw_text(0, 20, "NO GAME");
-    } else {
-        const unsigned first = selected >= kVisibleRows ? selected - kVisibleRows + 1 : 0;
-        for (unsigned row = 0; row < kVisibleRows && first + row < m.bundle.count(); ++row) {
-            const int y = 14 + static_cast<int>(row) * kRowHeight;
-            if (first + row == selected) d.draw_text(0, y, ">");
-            d.draw_text(8, y, m.bundle.name(first + row));
-        }
+    if (m.bundle.count() == 0) d.draw_text(40, 0, "NO GAME");
+    const unsigned n = item_count(m);
+    const unsigned first = selected >= kVisibleRows ? selected - kVisibleRows + 1 : 0;
+    for (unsigned row = 0; row < kVisibleRows && first + row < n; ++row) {
+        const unsigned i = first + row;
+        const int y = 14 + static_cast<int>(row) * kRowHeight;
+        if (i == selected) d.draw_text(0, y, ">");
+        d.draw_text(8, y, i < m.bundle.count() ? m.bundle.name(i) : "戻る");
     }
     d.flush();
 }
@@ -68,24 +73,25 @@ void run_game_mode(Env &env) {
     while (true) {
         draw_list(env.display, *m, selected);
 
-        // ゲーム選択: UP/DOWN で選び、メインのクリックで開始、長押しでモード選択へ
+        // ゲーム選択: UP/DOWN で選び、メインのクリックで決定。末尾の「戻る」を決定するとモード選択へ戻る
         bool start = false;
         while (!start) {
             env.buttons.update(board::millis());
-            if (env.buttons.long_pressed()) reset_into(ModeId::kMenu);
 
-            const unsigned n = m->bundle.count();
+            const unsigned n = item_count(*m);
             const std::uint32_t p = env.buttons.pressed();
-            if (n > 0 && (p & io::kBtnUp)) {
+            if (p & io::kBtnUp) {
                 selected = (selected + n - 1) % n;
                 draw_list(env.display, *m, selected);
-            } else if (n > 0 && (p & io::kBtnDown)) {
+            } else if (p & io::kBtnDown) {
                 selected = (selected + 1) % n;
                 draw_list(env.display, *m, selected);
             }
-            start = n > 0 && (env.buttons.clicked() & io::kBtnMain);
+            start = env.buttons.clicked() & io::kBtnMain;
             board::delay_ms(5);
         }
+
+        if (selected >= m->bundle.count()) reset_into(ModeId::kMenu);  // 「戻る」
 
         const int result = m->bundle.run(selected, game::bind_host(ctx));
         m->synth.stop_all();

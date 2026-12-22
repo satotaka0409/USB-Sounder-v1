@@ -8,16 +8,12 @@ namespace game {
 namespace {
 
 HostContext g_ctx{};                // bind_host() で結線した本体の資源
-bool g_exit = false;                // メインボタンの長押しによる終了要求 (poll() が立てる)
 std::uint32_t g_rand = 2463534242u;  // xorshift32 の状態 (bind_host() で時刻を混ぜる)
 
-// ボタンを更新し、メインの長押しを終了要求として覚える。
+// ボタンを更新する。
 // 引数: なし
 // 戻り値: なし
-void poll() {
-    g_ctx.buttons->update(board::millis());
-    if (g_ctx.buttons->long_pressed()) g_exit = true;
-}
+void poll() { g_ctx.buttons->update(board::millis()); }
 
 // API clear: フレームバッファを消す。
 // 引数: なし
@@ -60,14 +56,14 @@ std::uint32_t api_buttons() {
 // 戻り値: 経過時間 (ミリ秒、board::millis() の値。約 49.7 日で 0 に戻る)
 std::uint32_t api_millis() { return board::millis(); }
 
-// API delay_ms: ms ミリ秒待つ。待つ間もボタンを更新し、終了要求が立ったら途中で戻る。
+// API delay_ms: ms ミリ秒待つ。待つ間もボタンを更新する。
 // 引数: ms = 待つ時間 (ミリ秒。0 でもボタンは 1 回更新する)
 // 戻り値: なし
 void api_delay_ms(std::uint32_t ms) {
     const std::uint32_t start = board::millis();
     do {
         poll();
-    } while (!g_exit && board::millis() - start < ms);
+    } while (board::millis() - start < ms);
 }
 
 // API random: 疑似乱数 (xorshift32) を返す。
@@ -101,12 +97,13 @@ void api_tone_ex(int ch, int wave, std::uint32_t freq_hz, int volume, std::uint3
     g_ctx.synth->tone(static_cast<unsigned>(ch), w, freq_hz, static_cast<std::uint8_t>(volume), ms);
 }
 
-// API should_exit: ボタンを更新して、終了要求 (メインボタンの長押し) があるかを返す。
+// API should_exit: ボタンを更新して 0 を返す。本体からゲームへの終了要求は無い (ゲームを抜けるのは、ゲームが自分で終わるか、
+// 3 ボタンの 4 秒長押しによる本体のリセットだけ)。API 表の並びを変えないために残してある。
 // 引数: なし
-// 戻り値: 1 = 終了要求がある (game_main から戻ること)、0 = 無い
+// 戻り値: 常に 0
 int api_should_exit() {
     poll();
-    return g_exit ? 1 : 0;
+    return 0;
 }
 
 // API 表。初期化子の並びは GameHostApi (host_api.h) のメンバ順と一致させること。
@@ -131,11 +128,8 @@ const GameHostApi kApi = {
 
 const GameHostApi &bind_host(const HostContext &ctx) {
     g_ctx = ctx;
-    g_exit = false;
     g_rand ^= board::millis() | 1u;
     return kApi;
 }
-
-bool exit_requested() { return g_exit; }
 
 }  // namespace game

@@ -12243,12 +12243,6 @@
 		(uuid "959e4dd1-5e7c-4372-944a-5053958921e0")
 	)
 	(junction
-		(at 415.29 123.19)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9692a3be-08b7-4d78-9e21-b7d0d9efb08e")
-	)
-	(junction
 		(at 194.31 198.12)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -12535,12 +12529,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e1ec4799-ff2e-445d-a362-cd3005e53fbb")
-	)
-	(junction
-		(at 412.75 134.62)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e1f78620-810e-4726-a90a-50f9099497dc")
 	)
 	(junction
 		(at 181.61 180.34)
@@ -13689,16 +13677,6 @@
 			(type default)
 		)
 		(uuid "2e14a60e-7974-4469-b38e-4bbe0d46bbb8")
-	)
-	(wire
-		(pts
-			(xy 419.1 143.51) (xy 419.1 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2eb19256-76b6-46c0-b50f-a278d1e8163a")
 	)
 	(wire
 		(pts
@@ -15112,16 +15090,6 @@
 	)
 	(wire
 		(pts
-			(xy 416.56 125.73) (xy 416.56 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69bc5b7c-dfc9-49f2-a2e8-0e861c49efe8")
-	)
-	(wire
-		(pts
 			(xy 274.32 77.47) (xy 274.32 82.55)
 		)
 		(stroke
@@ -15589,16 +15557,6 @@
 			(type default)
 		)
 		(uuid "802585ed-0f29-48eb-8607-550e021f5cc1")
-	)
-	(wire
-		(pts
-			(xy 417.83 142.24) (xy 417.83 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "802d1e67-348f-4d95-a7db-22db8970a0ee")
 	)
 	(wire
 		(pts
@@ -16502,16 +16460,6 @@
 	)
 	(wire
 		(pts
-			(xy 419.1 128.27) (xy 421.64 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a46d98d9-f283-4223-bcbd-a5c583bd722d")
-	)
-	(wire
-		(pts
 			(xy 176.53 59.69) (xy 176.53 68.58)
 		)
 		(stroke
@@ -16602,7 +16550,7 @@
 	)
 	(wire
 		(pts
-			(xy 403.86 142.24) (xy 417.83 142.24)
+			(xy 403.86 142.24) (xy 408.94 142.24)
 		)
 		(stroke
 			(width 0)
@@ -17182,16 +17130,6 @@
 	)
 	(wire
 		(pts
-			(xy 416.56 134.62) (xy 412.75 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5018a68-cc58-4c69-999e-27829f237bf5")
-	)
-	(wire
-		(pts
 			(xy 208.28 180.34) (xy 208.28 182.88)
 		)
 		(stroke
@@ -17319,16 +17257,6 @@
 			(type default)
 		)
 		(uuid "c9869864-633d-4367-9fcc-6d9d52cb7791")
-	)
-	(wire
-		(pts
-			(xy 415.29 123.19) (xy 421.64 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca095a19-da19-41c7-ad7b-f75cc50b998e")
 	)
 	(wire
 		(pts
@@ -18372,16 +18300,6 @@
 	)
 	(wire
 		(pts
-			(xy 421.64 125.73) (xy 416.56 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3825aab-275b-4c57-8bf2-9fa4b033c32d")
-	)
-	(wire
-		(pts
 			(xy 347.98 182.88) (xy 347.98 185.42)
 		)
 		(stroke
@@ -18439,16 +18357,6 @@
 			(type default)
 		)
 		(uuid "f5fb8d4b-2195-428d-ac81-0c47b25d5fbb")
-	)
-	(wire
-		(pts
-			(xy 417.83 130.81) (xy 421.64 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f69364b0-96bc-4e66-9933-c5c9c96d39b7")
 	)
 	(wire
 		(pts
@@ -29292,6 +29200,1521 @@
 			)
 		)
 	)
+	(label "I2C2_SCL"
+		(at 419.1 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ca16bc94-4b6e-4cd7-96aa-16a821f34763")
+	)
+	(label "I2C2_SDA"
+		(at 408.94 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "03490b60-85b5-4454-9498-b82c86f50e0d")
+	)
+	(wire
+		(pts
+			(xy 558.8 116.84) (xy 563.88 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba1d7240-3c4f-4f2d-80e5-1a888f69acf0")
+	)
+	(label "OLED_P1"
+		(at 558.8 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "741d40c0-af56-4555-9dd9-cf77ca93ed66")
+	)
+	(wire
+		(pts
+			(xy 558.8 119.38) (xy 563.88 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e328cce0-1b51-46ca-ace5-c81a9888d5b8")
+	)
+	(label "OLED_P2"
+		(at 558.8 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "636500c9-aea0-4617-a397-b29298f09f46")
+	)
+	(wire
+		(pts
+			(xy 558.8 121.92) (xy 563.88 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae356d38-7868-47e7-8601-a416f64c3890")
+	)
+	(label "OLED_P3"
+		(at 558.8 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "45d8b9c7-ee78-4773-89c4-cbd5e6767ed3")
+	)
+	(wire
+		(pts
+			(xy 558.8 124.46) (xy 563.88 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca023777-24af-4b31-8e52-6b28068b60fd")
+	)
+	(label "OLED_P4"
+		(at 558.8 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3340e3b2-4b1c-4d79-85d8-e10f51e69d69")
+	)
+	(symbol
+		(lib_id "power:+15V")
+		(at 497.84 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e0eb83c1-c788-4519-8c4f-76e3ab4676af")
+		(property "Reference" "#PWR051"
+			(at 497.84 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+D3.3V"
+			(at 497.84 101.854 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 497.84 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 497.84 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+15V\""
+			(at 497.84 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7509ceb1-ce10-4394-aee2-ba9f232b2a5d")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 497.84 105.41) (xy 500.38 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42b01dac-a05f-4048-8d52-051d8110f815")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 504.19 105.41 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "2351c483-a917-41ef-96a2-2a1218521343")
+		(property "Reference" "R43"
+			(at 504.19 100.838 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 503.682 102.87 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 504.19 107.188 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 504.19 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 504.19 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 504.19 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 504.19 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 504.19 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "35fc9755-1e7c-4d71-a479-fc2f2873550e")
+		)
+		(pin "2"
+			(uuid "863845a8-365e-4daf-ab9e-7ff7501baf35")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R43")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 508 105.41) (xy 523.24 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3eca998e-c635-4d61-95f7-bc7e292bb1cb")
+	)
+	(label "OLED_P1"
+		(at 509.27 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eba1b381-02cf-4fd3-a58f-ef46da6687a2")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 527.05 105.41 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "c89949ca-4c36-4a6e-99e8-dd817bfa1a96")
+		(property "Reference" "R44"
+			(at 527.05 100.838 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 526.542 102.87 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 527.05 107.188 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 527.05 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 527.05 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 527.05 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 527.05 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 527.05 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6815cdc4-19a9-4123-9991-b953e0071298")
+		)
+		(pin "2"
+			(uuid "39999596-3f19-49f0-944a-41e425772557")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 530.86 105.41) (xy 533.4 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19728a64-f847-407f-a6d4-61750f7df484")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 533.4 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "56e148f4-ee0e-4333-895d-dd78c0c506b3")
+		(property "Reference" "#PWR052"
+			(at 533.4 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DGND"
+			(at 533.654 109.474 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 533.4 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 533.4 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
+			(at 533.4 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1132bd88-d4be-43f7-b425-9fa29001a06e")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 497.84 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "81a1dea3-9a55-400d-9045-72aea864eaa9")
+		(property "Reference" "#PWR053"
+			(at 497.84 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DGND"
+			(at 498.094 119.634 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 497.84 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 497.84 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" ,"
+			(at 497.84 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "babc4286-7965-4d68-968c-76ab3dd12ea3")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 497.84 115.57) (xy 500.38 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4b9cb8e-9363-48d7-9f02-fa279de4f6a1")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 504.19 115.57 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "183ffffa-a58d-43c7-98f7-eba6ab717503")
+		(property "Reference" "R45"
+			(at 504.19 110.998 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 503.682 113.03 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 504.19 117.348 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 504.19 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 504.19 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 504.19 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 504.19 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 504.19 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e30776d0-bcfb-4269-b4c5-3361d478fc65")
+		)
+		(pin "2"
+			(uuid "0447518a-ea9e-4e51-87e1-330f04ae5729")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 508 115.57) (xy 523.24 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f0edfc6-de0a-402b-8474-c395510df817")
+	)
+	(label "OLED_P2"
+		(at 509.27 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f9f93a8a-a0da-4392-9edf-69dd50882c25")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 527.05 115.57 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "d76a67a0-6da2-4ad6-ace4-512dede1f165")
+		(property "Reference" "R46"
+			(at 527.05 110.998 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 526.542 113.03 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 527.05 117.348 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 527.05 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 527.05 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 527.05 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 527.05 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 527.05 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7b084821-b8e4-4635-ad73-76758d1c9f28")
+		)
+		(pin "2"
+			(uuid "09fdc7b9-5d19-4ca9-838f-9a9f8fcec33a")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 530.86 115.57) (xy 533.4 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2aefde8d-2847-4bd6-a7b9-b801b66b169b")
+	)
+	(symbol
+		(lib_id "power:+15V")
+		(at 533.4 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "60147c94-0d25-42ca-ada3-91a0413c3ec4")
+		(property "Reference" "#PWR054"
+			(at 533.4 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+D3.3V"
+			(at 533.4 112.014 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 533.4 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 533.4 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+15V\""
+			(at 533.4 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9d704445-037f-41ad-92d9-43cdab118d24")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "I2C2_SCL"
+		(at 497.84 125.73 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7900e01d-937c-4de0-89ef-cc8c8b7ef00a")
+	)
+	(wire
+		(pts
+			(xy 497.84 125.73) (xy 500.38 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f4e88fe-5c3c-4e7f-951d-34456806a0bc")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 504.19 125.73 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "7b40f973-c16b-4f85-bab5-18b69eb76ad2")
+		(property "Reference" "R47"
+			(at 504.19 121.158 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 503.682 123.19 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 504.19 127.508 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 504.19 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 504.19 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 504.19 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 504.19 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 504.19 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2077f692-788f-4d01-9204-2957d10cbfcc")
+		)
+		(pin "2"
+			(uuid "7805c738-c900-4592-855a-ec0a66de0e23")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 508 125.73) (xy 523.24 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83745bc6-6849-4884-8f19-ddf0912d10a2")
+	)
+	(label "OLED_P3"
+		(at 509.27 125.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1b44f031-f4ce-4b77-85db-88ebdb339e08")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 527.05 125.73 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "3d0dad04-da9f-458a-816b-2f60cfd8be76")
+		(property "Reference" "R48"
+			(at 527.05 121.158 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 526.542 123.19 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 527.05 127.508 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 527.05 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 527.05 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 527.05 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 527.05 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 527.05 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3a27c80-5250-45e7-b7a1-149b48cbe085")
+		)
+		(pin "2"
+			(uuid "c89fbb2c-ec49-4ca4-9e03-cd8e071124a3")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R48")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 530.86 125.73) (xy 533.4 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc85a0e3-b807-4cbb-a793-5b5fc20e2d17")
+	)
+	(label "I2C2_SDA"
+		(at 533.4 125.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "52629bab-717e-43da-a058-a5594710d8ed")
+	)
+	(label "I2C2_SDA"
+		(at 497.84 135.89 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "88b1b2a1-18d8-452c-9045-26ae89f743d2")
+	)
+	(wire
+		(pts
+			(xy 497.84 135.89) (xy 500.38 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c31078ca-a534-4a78-8ca8-a09a03638ca6")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 504.19 135.89 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "3d18f07e-3e63-4392-b102-ab864cdc4f52")
+		(property "Reference" "R49"
+			(at 504.19 131.318 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 503.682 133.35 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 504.19 137.668 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 504.19 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 504.19 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 504.19 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 504.19 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 504.19 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "71dbe1c4-617a-4b85-a173-e66ddaa744f0")
+		)
+		(pin "2"
+			(uuid "a63e1483-eca0-4036-b7b3-78e6622e5821")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R49")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 508 135.89) (xy 523.24 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ef5d930-e712-43e6-80f4-e19f3ce8bc19")
+	)
+	(label "OLED_P4"
+		(at 509.27 135.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a80c79b0-6225-47c6-901d-0c12b6689b77")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 527.05 135.89 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "012b6847-65ab-4608-b7c3-d6d38d941d55")
+		(property "Reference" "R50"
+			(at 527.05 131.318 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 526.542 133.35 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 527.05 137.668 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+			(at 527.05 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 527.05 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 527.05 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 527.05 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 527.05 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cefd5144-fa6b-4b05-bede-88db749268b4")
+		)
+		(pin "2"
+			(uuid "57ee00de-1a1d-48dd-82a5-aaa091159610")
+		)
+		(instances
+			(project "USB-Sounder-v1_soc"
+				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+					(reference "R50")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 530.86 135.89) (xy 533.4 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "324502ac-c99a-4eab-afe5-b238c05d0876")
+	)
+	(label "I2C2_SCL"
+		(at 533.4 135.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "02bbe381-0a04-47cc-b225-bd9c58edaa25")
+	)
+	(text "OLED (J7) pin-order select: 0R jumpers, hand-soldered (not in BOM/CPL)\nDefault = current PCB: R43,R45,R47,R49 fitted -> 1:+D3.3V 2:GND 3:SCL 4:SDA\nGND/VCC swapped module: fit R44,R46 / remove R43,R45\nSDA/SCL swapped module: fit R48,R50 / remove R47,R49\nNever fit both resistors of the same pin (short circuit)"
+		(exclude_from_sim no)
+		(at 492.76 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "acd49989-242f-404d-b92e-d97f1b055cfd")
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 471.17 111.76 0)
@@ -29560,7 +30983,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 160.02 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -29571,7 +30994,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 160.02 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -29863,7 +31286,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 208.28 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -29874,7 +31297,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 208.28 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -31349,7 +32772,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C305327.html"
 			(at 193.04 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -31371,7 +32794,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "Walsin Tech Corp"
 			(at 193.04 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -31382,7 +32805,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "WW06PR240FTL"
 			(at 193.04 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -31393,7 +32816,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C305327"
 			(at 193.04 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -31609,7 +33032,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1203T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 219.71 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -31620,7 +33043,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25808"
+		(property "LCSC" "C25804"
 			(at 219.71 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -31800,7 +33223,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF8200T5E"
 			(at 240.03 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -31811,7 +33234,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C23253"
 			(at 240.03 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -32343,7 +33766,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 156.21 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -32354,7 +33777,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 156.21 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -32455,7 +33878,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF4702T5E"
 			(at 287.02 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -32466,7 +33889,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25819"
 			(at 287.02 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -32569,7 +33992,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1003T5E"
 			(at 266.7 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -32580,7 +34003,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25803"
 			(at 266.7 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -33704,7 +35127,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1203T5E"
+		(property "MPN" "0603WAF4701T5E"
 			(at 403.86 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -33715,7 +35138,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25808"
+		(property "LCSC" "C23162"
 			(at 403.86 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -34618,7 +36041,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF7501T5E"
+		(property "MPN" "0603WAF5101T5E"
 			(at 435.61 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -34629,7 +36052,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23234"
+		(property "LCSC" "C23186"
 			(at 435.61 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -34846,7 +36269,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 256.54 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -34857,7 +36280,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 256.54 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -34960,7 +36383,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF3300T5E"
 			(at 356.87 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -34971,7 +36394,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C23138"
 			(at 356.87 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -35039,7 +36462,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
 			(at 274.32 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -35051,6 +36474,39 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 274.32 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 274.32 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 274.32 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
 			(at 274.32 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -35230,7 +36686,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 219.71 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -35241,7 +36697,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 219.71 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -35344,7 +36800,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 398.78 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -35355,7 +36811,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 398.78 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -35915,7 +37371,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 212.09 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -35926,7 +37382,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 212.09 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -36297,7 +37753,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 152.4 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -36308,7 +37764,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 152.4 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -37346,7 +38802,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF4702T5E"
 			(at 372.11 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -37357,7 +38813,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25819"
 			(at 372.11 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -37805,7 +39261,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1203T5E"
+		(property "MPN" "0603WAF1003T5E"
 			(at 340.36 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -37816,7 +39272,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25808"
+		(property "LCSC" "C25803"
 			(at 340.36 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -38114,7 +39570,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1003T5E"
 			(at 82.55 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -38125,7 +39581,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25803"
 			(at 82.55 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -38913,7 +40369,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1203T5E"
+		(property "MPN" "0603WAF1101T5E"
 			(at 219.71 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -38924,7 +40380,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25808"
+		(property "LCSC" "C22764"
 			(at 219.71 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -39419,7 +40875,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1203T5E"
+		(property "MPN" "0603WAF4701T5E"
 			(at 398.78 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -39430,7 +40886,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25808"
+		(property "LCSC" "C23162"
 			(at 398.78 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -39533,7 +40989,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 278.13 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -39544,7 +41000,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 278.13 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -39739,7 +41195,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF3300T5E"
 			(at 232.41 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -39750,7 +41206,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C23138"
 			(at 232.41 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -40086,7 +41542,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
 			(at 293.37 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -40098,6 +41554,39 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 293.37 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 293.37 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 293.37 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
 			(at 293.37 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -40200,7 +41689,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 72.39 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -40211,7 +41700,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 72.39 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -40545,7 +42034,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF7501T5E"
+		(property "MPN" "0603WAF5101T5E"
 			(at 439.42 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -40556,7 +42045,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23234"
+		(property "LCSC" "C23186"
 			(at 439.42 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -40813,7 +42302,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 278.13 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -40824,7 +42313,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 278.13 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -41267,7 +42756,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 142.24 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -41278,7 +42767,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 142.24 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -42619,7 +44108,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 147.32 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -42630,7 +44119,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 147.32 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -43675,7 +45164,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.uni-royal.cn/images/userfile/file/1787191733c56505e6d9ab55c7.pdf"
 			(at 90.17 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -43687,6 +45176,39 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 90.17 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 90.17 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 90.17 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
 			(at 90.17 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -44474,7 +45996,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1203T5E"
+		(property "MPN" "0603WAF2702T5E"
 			(at 130.81 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -44485,7 +46007,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25808"
+		(property "LCSC" "C22967"
 			(at 130.81 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -44956,7 +46478,7 @@
 	)
 	(symbol
 		(lib_id "USB-Sounder:FH-1x4SG_RH")
-		(at 426.72 127 0)
+		(at 568.96 120.65 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -44966,7 +46488,7 @@
 		(dnp no)
 		(uuid "e13d8ff2-a2be-41de-b8ad-39ef6c53648b")
 		(property "Reference" "J7"
-			(at 425.45 134.112 0)
+			(at 567.69 127.762 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -44977,7 +46499,7 @@
 			)
 		)
 		(property "Value" "OLED SSD1306"
-			(at 425.45 136.144 0)
+			(at 567.69 129.794 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -44988,7 +46510,7 @@
 			)
 		)
 		(property "Footprint" "USB-Sounder:FH-1x4SG_RH"
-			(at 426.72 127 0)
+			(at 568.96 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44999,7 +46521,7 @@
 			)
 		)
 		(property "Datasheet" "https://akizukidenshi.com/goodsaffix/FH-1X00SGRH.pdf"
-			(at 426.72 127 0)
+			(at 568.96 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45010,7 +46532,7 @@
 			)
 		)
 		(property "Description" "Chang Enn FH-1x4SG/RH 2.54mm single-row straight female socket, 1x4, gold, 3A. Housing 10.56x2.50mm, height 8.5mm, lead 3.2mm, pin 0.64x0.40mm, recommended hole 1.02mm. Pin 1 at one end. Akizuki 110099. KiCad name uses underscore because slash is not allowed."
-			(at 426.72 127 0)
+			(at 568.96 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45021,7 +46543,7 @@
 			)
 		)
 		(property "Manufacturer" "Chang Enn"
-			(at 426.72 127 0)
+			(at 568.96 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45032,7 +46554,7 @@
 			)
 		)
 		(property "MPN" "FH-1x4SG/RH"
-			(at 426.72 127 0)
+			(at 568.96 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -46115,7 +47637,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 163.83 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -46126,7 +47648,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C25804"
 			(at 163.83 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -46503,7 +48025,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1203T5E"
+		(property "MPN" "0603WAF1101T5E"
 			(at 130.81 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -46514,7 +48036,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25808"
+		(property "LCSC" "C22764"
 			(at 130.81 219.71 0)
 			(hide yes)
 			(show_name no)

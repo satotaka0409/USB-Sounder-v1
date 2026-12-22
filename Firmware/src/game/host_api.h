@@ -3,7 +3,8 @@
 
 /* ゲーム (RAM に読み込んで実行するプログラム) と本体の間の ABI。
    ゲーム側のビルドからも include できるよう C で書く (-ffreestanding、libc なし)。
-   ゲームのエントリは game_main(const GameHostApi *) で、終了要求が立ったら戻る。 */
+   ゲームのエントリは game_main(const GameHostApi *) で、ゲームが終わると戻る (ゲーム選択へ)。
+   ゲーム中の 3 ボタン 4 秒押し続けは、本体が割り込みで処理してリセットする (game_main には戻らない)。 */
 
 #include <stdint.h>
 
@@ -63,8 +64,8 @@ typedef struct GameHostApi {
        引数: ch = 声の番号、freq_hz = 周波数 (Hz)、ms = 鳴らす時間 (ミリ秒)、戻り値: なし */
     void (*tone)(int ch, uint32_t freq_hz, uint32_t ms);
 
-    /* 0 以外ならゲームを終了して game_main から戻ること (モードボタン長押し)。
-       引数: なし、戻り値: 1 = 終了要求、0 = なし */
+    /* 常に 0 を返す (ボタンを読むだけ)。本体からゲームへの終了要求は無い。API 表の並びを変えないために残してある。
+       引数: なし、戻り値: 0 */
     int (*should_exit)(void);
 
     /* ここから version 2。size が offsetof(GameHostApi, tone_ex) + sizeof(void *) 以上のときだけ使える */

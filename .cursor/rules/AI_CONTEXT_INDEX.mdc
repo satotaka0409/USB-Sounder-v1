@@ -28,6 +28,9 @@ alwaysApply: true
   - SD カード: `.cursor/rules/SD-CARD.mdc`
   - OLED: `.cursor/rules/SSD1306.mdc`
   - WS2812B: `.cursor/rules/WS2812B.mdc`
+- メモリマップ
+  - MCU の Flash / RAM (モードごとの `.arena` の使い方) / 周辺レジスタ (IO) / DMA: `.cursor/rules/MemoryMap.mdc`
+  - 外付け Flash のメモリマップ: `.cursor/rules/外付けFlash.mdc`
 - USB のモードと測定器コマンド
   - `.cursor/rules/USBConnect.mdc`
 - 測定器 PC アプリ

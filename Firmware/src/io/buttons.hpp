@@ -12,6 +12,7 @@ constexpr std::uint32_t kBtnDown = 0x02;
 constexpr std::uint32_t kBtnMain = 0x04;
 
 // タクトスイッチ 3 個のチャタリング除去と、押下・クリック・MAIN 長押しの検出を行うクラス。
+// 3 ボタン同時長押しは、この update() ではなく、タイマー割り込み (app/all_buttons_reset.hpp) が read_raw() で検出する。
 class Buttons {
 public:
     static constexpr std::uint32_t kDebounceMs = 20;     // 同じ入力がこの時間 (ms) 続いたら確定する
@@ -42,17 +43,17 @@ public:
     // 戻り値: kBtnMain (MAIN が長押しにならずに離された瞬間)、それ以外は 0
     std::uint32_t clicked() const { return clicked_; }
 
-    // 直前の update() で MAIN の長押しが成立したかを返す。
+    // 直前の update() で MAIN の長押しが成立したかを返す。UP / DOWN が押されている間は成立しない (3 ボタン操作と区別する)。
     // 引数: なし
-    // 戻り値: true = MAIN が kLongPressMs 押され続けた瞬間 (押下 1 回につき 1 回だけ)
+    // 戻り値: true = MAIN だけが kLongPressMs 押され続けた瞬間 (押下 1 回につき 1 回だけ)
     bool long_pressed() const { return long_; }
 
-private:
-    // チャタリング除去前の現在のスイッチ状態を読む (GPIO の INDR を直接読む)。
+    // チャタリング除去をせずに、今のスイッチ状態を GPIO から直接読む。update() を呼ばなくても使え、割り込みの中からも呼べる。
     // 引数: なし
-    // 戻り値: 押されているボタンの kBtn* のビット和
+    // 戻り値: 押されているボタンの kBtnUp / kBtnDown / kBtnMain のビット和 (下位 3 ビット。押している間 1)
     std::uint32_t read_raw() const;
 
+private:
     std::uint32_t stable_ = 0;            // 確定済みの押下状態
     std::uint32_t candidate_ = 0;         // 確定待ちの直近の入力
     std::uint32_t candidate_since_ = 0;   // candidate_ になった時刻 (ms)

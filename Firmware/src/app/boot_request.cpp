@@ -47,4 +47,11 @@ void reset_into(ModeId mode) {
     }
 }
 
+void reset_power_on() {
+    g_request.magic = 0;  // 要求なし。main() は電源投入直後と同じ手順でモードを決める
+    io::hw::reg(kPficCfgr) = kPficResetSys;
+    while (true) {
+    }
+}
+
 }  // namespace app

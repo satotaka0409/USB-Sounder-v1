@@ -1,6 +1,7 @@
 // ファームウェアのエントリポイント。ハードウェアを初期化し、起動要求 / 電源投入時の状態から動作モードを決めて実行する。
 #include <cstdio>
 
+#include "app/all_buttons_reset.hpp"
 #include "app/boot_request.hpp"
 #include "app/modes.hpp"
 #include "board.hpp"
@@ -34,11 +35,13 @@ int main() {
                 r.flash_id.capacity);
     std::printf("init: sd type=%d\r\n", static_cast<int>(r.sd.type));
 
-    display::Display display;
+    // フレームバッファ (1KB) をスタック (2KB) に取らないよう static にする (.bss に置かれる)
+    static display::Display display;
     display.init();
     io::Buttons buttons;
     buttons.init();
     app::Env env{display, buttons};
+    app::all_buttons_reset_init(env);  // 3 ボタンを 4 秒押し続けると、割り込みで緊急停止してリセットする (全モード共通)
 
     // フォントが無ければ書き込みモード (表示装置は使えない)。UP+DOWN 同時押し起動なら裏モード
     if (!flash_store::present(flash_store::kFont)) app::run_flash_write_mode();

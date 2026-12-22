@@ -52,8 +52,8 @@ void Buttons::update(std::uint32_t now_ms) {
         stable_ = raw;
     }
 
-    // MAIN が押され続けて kLongPressMs 経過したら、1 回だけ長押しを通知する
-    if ((stable_ & kBtnMain) && !long_fired_ && now_ms - main_down_at_ >= kLongPressMs) {
+    // MAIN だけが押され続けて kLongPressMs 経過したら、1 回だけ長押しを通知する (UP / DOWN も押されている間は通知しない)
+    if (stable_ == kBtnMain && !long_fired_ && now_ms - main_down_at_ >= kLongPressMs) {
         long_ = true;
         long_fired_ = true;
     }

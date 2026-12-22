@@ -86,6 +86,7 @@ add_library(usb_sounder_chips STATIC
     src/io/buttons.cpp
     src/sound/tone_synth.cpp
     src/app/boot_request.cpp
+    src/app/all_buttons_reset.cpp
     src/app/game_mode.cpp
     src/app/menu.cpp
     src/app/sd_player_mode.cpp

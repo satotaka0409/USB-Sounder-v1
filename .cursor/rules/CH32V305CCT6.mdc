@@ -109,6 +109,7 @@ IRQ 番号は WCH 公式 EVT の `ch32v30x.h` (`IRQn_Type`、CH32V30x_D8C) で�
 | 26  | EXTI4 (PC4)      | SD_DET の両エッジ。挿入で LED 点灯と TIM2 起動、取り外しでフラグを立てるだけ。SD と FAT には触れない | `io/sd_detect.cpp`  |
 | 31  | DMA1_Channel5    | I2S2 TX の DMA ダブルバッファ (HT/TC)。送り終えた半面を書き換えて TAC5212 への出力を供給する        | `io/i2s_out.cpp`    |
 | 44  | TIM2             | SD LED の消灯タイマー (ワンショット。アクセス後 40ms、挿入時 200ms)                                   | `io/sd_detect.cpp`  |
+| 46  | TIM4             | 5ms ごとに 3 ボタン (PA0〜PA2) を直接読み、4 秒続けて押されたら、画面クリア・音量 MUTE・アナログ電源 OFF をして、ボタンが離されたらシステムリセットする | `app/all_buttons_reset.cpp` |
 | 53  | USART1           | RX 受信割り込み (RXNE)。`Uart::enable_rx_interrupt(true)` を呼ぶまで無効。使うかは未定               | `io/uart.cpp`       |
 | 85  | USBHS            | USB 高速デバイス                                                                                   | `io/usb_hs.cpp`     |
 
@@ -119,7 +120,7 @@ HSE 8MHz (Y1) を内蔵 PLL で ×18 にして、SYSCLK = HCLK = 144MHz にす�
 | クロック | 周波数 | 分周 | 使うもの |
 | --- | --- | --- | --- |
 | SYSCLK / HCLK | 144MHz | - | CPU、SysTick (`board::millis()`)、DMA、I2S のマスタ時の基準 |
-| PCLK1 (APB1) | 36MHz | HCLK / 4 | I2C (FREQ を 36 以下にする)、I2S2 / I2S3、TIM2 |
+| PCLK1 (APB1) | 36MHz | HCLK / 4 | I2C (FREQ を 36 以下にする)、I2S2 / I2S3、TIM2 / TIM4 |
 | PCLK2 (APB2) | 72MHz | HCLK / 2 | USART1、SPI1、ADC、TIM1 |
 | TIM1 / TIM2 のクロック | 144MHz / 72MHz | APB 分周が 1 でないので PCLK の 2 倍 | WS2812B (ARR=179)、SD LED タイマー |
 | ADC | 12MHz | PCLK2 / 6 | 上限 14MHz |
@@ -138,7 +139,8 @@ CH32V305 の内蔵タイマーは TIM1〜TIM8 (要確認。データシート参
 | TIM1     | 使用 | PA8 (TIM1_CH1) の PWM を DMA1 ch2 で更新して WS2812B を駆動。MOE 必須                          | `chips/ws2812.cpp` |
 | TIM2     | 使用 | SD LED の消灯タイマー (10kHz のワンショット)。アクセス後 40ms、挿入時 200ms で更新割り込みから消灯 | `io/sd_detect.cpp` |
 | TIM3     | 予約 | 内蔵 ADC (PA3、計測器モード) の変換トリガ (TRGO)。サンプルレートを決める                        | 未実装             |
-| TIM4〜8  | 空き | ゲームの Vsync タイマー ([GAME.mdc](./GAME.mdc)) などに使える                                    |                    |
+| TIM4     | 使用 | 3 ボタン (MAIN + UP + DOWN) 4 秒押し続けの検出 (10kHz、5ms ごとの更新割り込み)。IRQ 46。TIM4 のレジスタ配置 (0x40000800、APB1ENR bit2) は TIM2 と同じ並びで、WCH 公式ヘッダとは未照合 (要確認) | `app/all_buttons_reset.cpp` |
+| TIM5〜8  | 空き | ゲームの Vsync タイマー ([GAME.mdc](./GAME.mdc)) などに使える                                    |                    |
 
 - I2S は MCU がスレーブで、サンプルクロックは TAC5212 から入るため、サンプルレート用のタイマーは不要。
 - 各タイマーの割り込みを足すときは、`startup.S` のベクタ表と IRQ_ENTRY に追加し、上の割り込み表も更新する。

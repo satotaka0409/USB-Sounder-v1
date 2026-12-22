@@ -1,0 +1,137 @@
+---
+alwaysApply: true
+---
+
+# CH32V305 のメモリマップと IO
+
+MCU (CH32V305CCT6) の内蔵 Flash / RAM / 周辺レジスタの使い方。外付け SPI Flash (W25Q16) の中身は [外付けFlash.mdc](./外付けFlash.mdc) が正で、ここには書かない。ピン割り当ては [CH32V305CCT6.mdc](./CH32V305CCT6.mdc)、割り込み番号とタイマーも同じ文書が正。
+
+実測値は Debug ビルド (`Firmware/build/debug/usb_sounder_fw.elf`、`riscv-none-elf-objdump -h` と `nm -S`) と、`sizeof` から得たもの。形が変わったら測り直して更新する。リンカスクリプトは `Firmware/ld/ch32v305.ld`。
+
+## 全体の配置
+
+| アドレス | 大きさ | 内容 |
+|---|---|---|
+| 0x00000000〜0x0003FFFF | 256KB | 内蔵 Flash。実行は 0x00000000 から。0x08000000 は同じ領域のエイリアス |
+| 0x20000000〜0x2000FFFF | 64KB | 内蔵 SRAM (工場出荷時の配分) |
+| 0x40000000〜 | | 周辺レジスタ (下の「IO」) |
+| 0xE000E000〜 | | PFIC (割り込みコントローラ) と SysTick |
+
+- Flash / RAM の配分はオプションバイトで変わる。変えるときは `-Wl,--defsym=FLASH_SIZE=...` と `RAM_SIZE=...` で上書きする (ld の先頭のコメント)
+- 内蔵 Flash は FIRM.BIN で書き換える。FIRM.BIN は 0x00000000 からそのまま置かれる全体で、最大 256KB ([外付けFlash.mdc](./外付けFlash.mdc) の「FIRM.BINの構造」)
+
+## 内蔵 Flash の使用量
+
+Debug ビルドで約 59KB / 256KB。`.text` (コード + 定数 + init_array) が 0xE988、`.eh_frame` が 0x28、`.data` の初期値 (RAM へコピーされる分) が 0x2F8。ヒープは使わない (`.heap` は空)。
+
+## 内蔵 RAM の配置
+
+| アドレス | 大きさ | 区分 | 内容 |
+|---|---|---|---|
+| 0x20000000〜0x200002F7 | 760B | `.data` | 初期値のある変数 (newlib を含む) |
+| 0x200002F8〜0x20000303 | 12B | `.noinit` | 起動要求 `app::g_request` (`app/boot_request.cpp`)。リセットをまたいで残す。電源投入直後は不定 |
+| 0x20000304〜0x20000703 | 1,024B | `.bss` | 表示装置のフレームバッファ (`main::display`。下の「表示装置のフレームバッファ」) |
+| 0x20000704〜0x20000D4F | 1,608B | `.bss` | ゼロ初期化のその他の変数 |
+| 0x20000D50〜0x200057FF | 約 20.2KB | 空き | 何も置いていない |
+| 0x20005800〜0x2000F7FF | 40KB | `.arena` | モードごとに入れ替えて使う領域 (次節) |
+| 0x2000F800〜0x2000FFFF | 2KB | `.stack` | スタック (上から下へ伸びる) |
+
+`.data` + `.noinit` + `.bss` の合計は 3,404B。`.bss` の主なもの (フレームバッファ以外): 設定ログのスロット用バッファ `g_raw` 512B と設定のキャッシュ `g_cur` 478B ([外付けFlash.mdc](./外付けFlash.mdc) の「設定ログ」)、newlib の stdio `__sf` 312B、WS2812B の DMA フレーム `g_frame` 144B、UART 受信リング `g_rx` 64B、フォントの配置キャッシュ 16B、ゲーム API の結線 12B。
+
+- `.arena` の先頭は 0x20005800 固定。ゲームのロード番地 `game::kRamBase` と同じで、ld の `ASSERT` で一致を確認している
+- `.data` / `.bss` が `.arena` に届いたらリンクエラーになる (空きは約 20.2KB)
+- スタックは `.arena` の直後にあるので、溢れると `.arena` の末尾を壊す。保護はない。`main()` はスタックに大きなものを持たない (フレームバッファは static)。各モードの呼び出しと `printf` の分が 2KB に収まるかは、実測していない (要確認)
+
+### 表示装置のフレームバッファ
+
+OLED (SSD1306 / SSD1309、[SSD1306.mdc](./SSD1306.mdc)) は I2C で表示 RAM (GDDRAM) を読み出せないので、MCU 側に同じ内容のイメージを持つ。
+
+- 128 × 64 ピクセル、1 ピクセル 1 ビットで 1,024B。`display::Display::buf_[8][128]` (8 ページ × 128 列。1 バイトが縦 8 ピクセル、bit0 が上。GDDRAM と同じ並び)
+- 置き場所は `.bss` の先頭 0x20000304 (`main()` の `static display::Display display`)。全モードで常駐し、`.arena` には置かない。モードが替わってもリセットで 0 に戻り、`init()` が消去する
+- 描画は `buf_` だけを書き換え、`flush()` が 8 ページを I2C2 (400kHz) で転送する。16 バイトずつ制御バイト付きで送るので、1 画面で約 1.1KB (ページ位置の設定コマンドを除く)
+- `Display` を `main()` のローカル変数にするとスタック (2KB) の半分を食うので、static のままにする
+
+## オーバーレイ領域 (`.arena`、40KB)
+
+動作モードは排他で、同時に動くモードはない。そこで 40KB (`util::kOverlayBytes`) を全モードで共用する。
+
+- モードに入るときは、モード選択などからソフトウェアリセットし、`main()` が選ばれたモードの関数を呼ぶ ([USB-Sounder.mdc](./USB-Sounder.mdc))。リセットで前のモードの内容は消える
+- 各モードは領域の先頭付近に、自分の作業オブジェクトを placement new で作る (`util::overlay_base()` / `util::overlay_new<T>(offset)`、`util/overlay.hpp`)。デストラクタは呼ばない。領域に収まることは各モードの `static_assert` で確認する
+- モードを抜けるときは必ずリセットする。そうしないと次のモードが前のモードのオブジェクトの上に作られる
+- 領域は初期化されない。placement new の `T()` は値初期化するので、モードのオブジェクトは 0 から始まる
+
+### モードごとの使い方
+
+| モード | 置き場所 | 内容 | 使用量 |
+|---|---|---|---|
+| モード選択 (`app/menu.cpp`) | 使わない | | 0 |
+| バイパス (`app/bypass_mode.cpp`) | 使わない | 表示だけ。ADC → DAC の接続は未実装 | 0 |
+| DAC/ADC (`app/dac_adc_mode.cpp`) | 使わない (未実装) | 表示と VBUS の監視だけ。USB Audio は未接続 | 0 (見積りは後述) |
+| SD プレイヤー (`app/sd_player_mode.cpp`) | 先頭 (offset 0) | `PlayerMem` | 約 8.6KB |
+| ゲーム (`app/game_mode.cpp`) | offset 0 から 16KB はゲームのロード先。その後ろに `GameModeMem` | 下の表 | 16KB + 約 5.1KB |
+| 書き込みモード・裏モード (`app/flash_mode.cpp`) | 先頭 (offset 0) | `FlashMem` | 約 4.5KB |
+
+SD プレイヤー: `PlayerMem`
+- 曲の一覧用バッファ `list_buf` 8,192B (`file_sys::TrackList::kRecommendedBufferSize`)。降順の曲パスを詰め、入りきらなければ打ち切って「+」を表示する
+- `file_sys::SdBlockDevice` 8B、`file_sys::Fat32` 552B (セクタキャッシュ 512B を含む)、`file_sys::TrackList` 20B
+- 残りの約 31KB は空き。現状はデコーダを使わず、再生は未実装
+
+ゲーム
+- offset 0〜16KB (0x20005800〜0x200097FF): ゲームのイメージ (コード + データ) と BSS。GAME.BIN から、選んだ 1 本だけを読み込んで CRC32 を確かめ、BSS をゼロ埋めして実行する。ゲームの RAM は 16KB (`game::kRamSize`) までで、メモリ保護はない
+- offset 16KB〜 (0x20009800〜): `GameModeMem`
+  - `io::I2sOut` 4,116B (I2S2 送信の DMA バッファ 2 面 × 256 フレーム × 2ch × 4B = 4,096B + 管理)
+  - `sound::ToneSynth` 316B (3 声)
+  - `game::GameBundle` 772B (GAME.BIN のゲーム表 16 件 × 48B と件数)
+  - `sound::Sound` 6B (TAC5212 の初期化)
+- 残りの約 19KB は空き
+
+書き込みモード・裏モード: `FlashMem`
+- Flash 書き込み用の作業バッファ 4,096B (`flash_store::kChunkBytes`。W25Q16 のセクタ 1 つ分)。SD から 4KB 読んでは Flash へ書く
+- `SdBlockDevice` と `Fat32`。SD の FAT32 をここでマウントして FONT.BIN / GAME.BIN / FIRM.BIN を読む
+- 本体 FW 更新の 1 段階目 (SD → 外付け Flash の退避領域) は、この作業バッファを使う
+- 2 段階目は、RAM から実行する関数 (`.ramfunc`、`.data` に入る) で内蔵 Flash を書き換える。外付け Flash の退避領域から 256B ページを 1 つずつ読み、そのページ用の 256B はスタックに取る (`flash_store/self_update.cpp`)。このとき `.arena` の内容は使わない
+
+### 未実装のモードの見積り
+
+- DAC/ADC モード (USB Audio): `io::UsbHs` 10,352B (エンドポイントの DMA バッファ: IN / OUT × EP0〜4 × 2 面 × 512B)、`sound::UsbPlayback` 16,420B (再生リング 2,048 フレーム × 2ch × 4B = 16KB。192kHz で約 10.7ms)、`io::I2sOut` 4,116B、`usb::UsbAudioDevice` 268B、`usb::UsbDevice` 168B で合計約 31KB。40KB に収まる。ただし `UsbHs::instance()` は関数内の static (`io/usb_hs.cpp`) なので、そのまま使うと `.arena` ではなく `.bss` に載る (空きの約 20.2KB に収まるが、`.arena` を他モードと共用する前提と食い違う。置き場所は要判断)
+- 圧縮音声の再生 (`decode::Arena`): 静的な `decode::Arena` (`decode/arena.cpp`) は `.arena` の先頭から 40KB 全部を使うバンプアロケータ。MP3 は入力バッファ 4KB と minimp3 のスクラッチ約 16KB、WAV は入力バッファ 2KB、FLAC は 4,096 サンプルのステレオで約 36KB を取る。同時に開けるデコーダは 1 つ。デコーダを使うモードを作るときは、`Arena` と `PlayerMem` が先頭で重なるので、FAT と曲の一覧をどこに置くかを決める必要がある (現状どのモードもデコーダを呼んでいない)- 測定器 (LABO): モード選択に項目はあるが未実装 (選べない)。`.arena` の使い方は未定
+
+## IO (周辺レジスタ)
+
+| ペリフェラル | ベースアドレス | 使い方 | 実装 |
+|---|---|---|---|
+| TIM2 | 0x40000000 | SD LED の消灯タイマー | `io/sd_detect.cpp` |
+| TIM4 | 0x40000800 | 3 ボタン 4 秒押し続けの検出 (IRQ 46)。ヘッダとは未照合 (要確認) | `app/all_buttons_reset.cpp` |
+| SPI2 / I2S2 | 0x40003800 | I2S2 送信 (DAC 入力)。TAC5212 のスレーブ | `io/i2s_out.cpp` |
+| I2C1 | 0x40005400 | PB8 / PB9 にリマップ。TAC5212 と MCP4651 | `io/i2c_master.cpp` |
+| I2C2 | 0x40005800 | OLED (SSD1306) | `io/i2c_master.cpp` |
+| AFIO | 0x40010000 | PCFR1 は +0x04 (I2C1 リマップ)、EXTICR2 は +0x0C | `io/mmio.hpp`、`io/sd_detect.cpp` |
+| EXTI | 0x40010400 | PC4 (SD_DET) の両エッジ | `io/sd_detect.cpp` |
+| GPIOA / B / C | 0x40010800 / 0x40010C00 / 0x40011000 | ポートごとに 0x400 間隔。出力は BSHR (+0x10) でアトミックに書く | `io/mmio.hpp` |
+| TIM1 | 0x40012C00 | PA8 (CH1) の PWM で WS2812B を駆動 | `chips/ws2812.cpp` |
+| SPI1 | 0x40013000 | SD と W25Q16 で共有 | `io/spi1.cpp` |
+| USART1 | 0x40013800 | デバッグ出力 (115200bps) | `io/uart.cpp` |
+| DMA1 | 0x40020000 | チャンネル n は 0x08 + 0x14 × (n−1) | 下の「DMA」 |
+| RCC | 0x40021000 | クロック。APB2ENR は +0x18、APB1ENR は +0x1C、AHBENR は +0x14 | `io/mmio.hpp`、`board.cpp` |
+| FPEC (Flash 制御) | 0x40022000 | 内蔵 Flash の消去と書き込み (本体 FW 更新) | `flash_store/self_update.cpp` |
+| USBHS | 0x40023400 | USB 高速デバイス | `io/usb_hs.cpp` |
+| PFIC | 0xE000E000 | IENR1 は 0xE000E100、IENR2 は 0xE000E104、IENR3 は 0xE000E108、IRER2 は 0xE000E184、CFGR は 0xE000E048 (ソフトウェアリセットに使う) | 各 `io/*.cpp`、`app/boot_request.cpp` |
+| SysTick | 0xE000F000 | `board::millis()` の時間計測 | `board.cpp` |
+
+- I2S3 (受信 = ADC 出力) と内蔵 ADC (PA3) は未実装で、レジスタは触っていない。TIM3 は ADC の変換トリガ用に予約 ([CH32V305CCT6.mdc](./CH32V305CCT6.mdc))
+- レジスタは `io::hw::reg(addr)` の `volatile` 参照で直接読み書きする (`io/mmio.hpp`)。ペリフェラルを使う前に RCC のクロック許可ビットを立てる
+
+### DMA
+
+| チャンネル | 用途 | モード | 実装 |
+|---|---|---|---|
+| DMA1 ch2 | TIM1_CH1 の CCR へ WS2812B のフレームを流す (1 回転送) | 常時 | `chips/ws2812.cpp` |
+| DMA1 ch5 | I2S2 送信。循環、半分と全部の完了で割り込み (IRQ 31) | ゲーム (DAC/ADC は未実装) | `io/i2s_out.cpp` |
+| DMA2 ch1 | I2S3 受信 (予定) | DAC/ADC・バイパス | 未実装 |
+
+- ch4 / ch5 は USART1 の TX / RX と共用。I2S2 の送信に ch5 を使うので、USART1 を DMA で動かしてはいけない
+- DMA の転送元・先は、上の RAM のどこでもよいが、I2S の面は `alignas(4)` (`io/i2s_out.hpp`)、USB のバッファも `alignas(4)` (`io/usb_hs.hpp`) で 4 バイト境界に置く
+
+### GPIO とピン
+
+ポートは A / B / C だけ (48 ピン品)。ピンの割り当ては [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の表が正。ファームウェア側の定数は `Firmware/src/io/pins.hpp` にある (PWR_EN = PB4、コーデックの GPO = PB0、SD_CS = PA4、FLASH_CS = PB2、SD_DET = PC4、VUSB_DET = PC0、SD LED = PC2、LED_DATA = PA8、ボタン = PA0 / PA1 / PA2)。
