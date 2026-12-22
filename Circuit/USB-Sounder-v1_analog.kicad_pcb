@@ -187,9 +187,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/20604f3e-b71a-43b2-a507-d24ef22b438c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -251,6 +258,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "6dfa4a3b-c88f-4e56-80c4-3eb1dbe3608e")
 		)
 		(pad "2" smd roundrect
@@ -259,6 +267,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U10A-+)")
+			(pintype "passive")
 			(uuid "7211782f-fa62-4e76-84a2-095c196a0f95")
 		)
 		(embedded_fonts no)
@@ -336,9 +345,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/71d6086d-acf7-43f4-ab8d-5843ccf192ae")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -400,6 +416,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D13-K)")
+			(pintype "passive")
 			(uuid "1bdbb53c-0e0d-4cb5-9a42-17e7b97b696c")
 		)
 		(pad "2" smd roundrect
@@ -408,6 +425,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q2-B2)")
+			(pintype "passive")
 			(uuid "ada12926-48fa-40ae-9dd2-b45e6cb30c8d")
 		)
 		(embedded_fonts no)
@@ -521,9 +539,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/d545bcb2-0382-4106-8b2f-f83a1d0e2e50")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -585,6 +610,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-DREG)")
+			(pintype "passive")
 			(uuid "0a55ab1c-7965-4760-bcd5-7ead2ee76b4f")
 		)
 		(pad "2" smd roundrect
@@ -593,6 +619,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "07abf4ab-de15-4f26-98f0-5e12c15725b1")
 		)
 		(embedded_fonts no)
@@ -706,9 +733,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/1ac5406e-349b-4842-a3fe-6b76cef7f402")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -770,6 +804,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "c9f9d44b-909f-4ef7-8715-919b3b4b0d82")
 		)
 		(pad "2" smd roundrect
@@ -778,6 +813,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C44-Pad1)")
+			(pintype "passive")
 			(uuid "8d7d2e2c-e19c-4585-b055-77a52357430b")
 		)
 		(embedded_fonts no)
@@ -891,9 +927,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/c79e0a0d-3267-4b55-b5b0-71f522188f0d")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -955,6 +998,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-OUT1M)")
+			(pintype "passive")
 			(uuid "3db11173-09a7-4502-9b00-f1044219ae36")
 		)
 		(pad "2" smd roundrect
@@ -963,6 +1007,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C44-Pad2)")
+			(pintype "passive")
 			(uuid "72725bb4-e52e-444b-9bb9-101347af736e")
 		)
 		(embedded_fonts no)
@@ -1064,9 +1109,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*DO?35*")
 		(path "/8c891664-5476-4709-b77c-35faf41f6a73")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1243,6 +1295,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "Net-(D13-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "8723a065-78e6-4568-ba23-0f564185af5b")
 		)
 		(pad "2" thru_hole circle
@@ -1252,6 +1306,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D13-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "9e14e24e-f5eb-4238-9ae7-f3ad28a46fb0")
 		)
 		(embedded_fonts no)
@@ -1365,9 +1421,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/8c09e932-90eb-4a32-94b2-7755c8f0310c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1429,6 +1492,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U10B--)")
+			(pintype "passive")
 			(uuid "ec99c395-ba14-4c84-a50b-e17d91340eb5")
 		)
 		(pad "2" smd roundrect
@@ -1437,6 +1501,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C63-Pad2)")
+			(pintype "passive")
 			(uuid "a4e6011c-4558-4fd5-b124-c54978b61fc8")
 		)
 		(embedded_fonts no)
@@ -1550,9 +1615,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/7843d65e-79b0-4e57-9f59-46a461a47aae")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1614,6 +1686,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U2-SET)")
+			(pintype "passive")
 			(uuid "489ee9ff-b20a-49cc-963c-fdcb7f95e5c6")
 		)
 		(pad "2" smd roundrect
@@ -1622,6 +1695,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "69c4f887-9f1a-4b35-9f3a-7554bda42609")
 		)
 		(embedded_fonts no)
@@ -1715,9 +1789,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "*SOD-323*")
 		(path "/7d7058b9-cf85-4e20-a589-c4484083041a")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1907,6 +1988,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D8-K1)")
+			(pinfunction "K1_1")
+			(pintype "passive")
 			(uuid "89ab3a0d-aa40-4a4e-a77f-46f3a7d0e086")
 		)
 		(pad "2" smd roundrect
@@ -1915,6 +1998,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "K2_2")
+			(pintype "passive")
 			(uuid "805b3332-1214-41d2-b737-ff559c4be87a")
 		)
 		(embedded_fonts no)
@@ -2028,9 +2113,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/66960cac-87a0-4ce6-803c-b6e6f250bc4f")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2092,6 +2184,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R22-Pad1)")
+			(pintype "passive")
 			(uuid "d5eae6f1-28fe-4987-87a7-cb764033eca8")
 		)
 		(pad "2" smd roundrect
@@ -2100,6 +2193,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D6-COM)")
+			(pintype "passive")
 			(uuid "ada00238-a6d5-4dd4-b6fa-eda6a11b8700")
 		)
 		(embedded_fonts no)
@@ -2213,9 +2307,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/417ee700-f89e-4c7a-bf98-887b92cb6b51")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2277,6 +2378,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D15-K1)")
+			(pintype "passive")
 			(uuid "17376e5c-d412-4156-924a-78dac8e3dea7")
 		)
 		(pad "2" smd roundrect
@@ -2285,6 +2387,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "f3e5c780-f88c-4117-b5c1-79b853296bee")
 		)
 		(embedded_fonts no)
@@ -2398,9 +2501,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/125b0b29-735f-4fbe-a53c-52b3c9ed7ef0")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2462,6 +2572,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(J3-Pad12)")
+			(pintype "passive")
 			(uuid "1c6a13e6-3e56-4012-9d0d-73393227c49c")
 		)
 		(pad "2" smd roundrect
@@ -2470,6 +2581,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U2-EN{slash}UV)")
+			(pintype "passive")
 			(uuid "b403c9c8-2b8b-4aad-9d13-1f1fe00ce334")
 		)
 		(embedded_fonts no)
@@ -2583,9 +2695,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/de247283-2d4b-4f64-bcc8-e6cdd2f355db")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2647,6 +2766,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8B--)")
+			(pintype "passive")
 			(uuid "8476b4d3-c78e-4c16-8d1a-24c53114ecd3")
 		)
 		(pad "2" smd roundrect
@@ -2655,6 +2775,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "543ea3bd-058b-4ed8-8347-568f8ca8c7d4")
 		)
 		(embedded_fonts no)
@@ -2768,9 +2889,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/d3fa91ea-eb8e-4bbc-a3f0-b65d15dd0ead")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2832,6 +2960,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U2-SET)")
+			(pintype "passive")
 			(uuid "bdc739ac-723c-4f7e-85c3-63d913ad34f4")
 		)
 		(pad "2" smd roundrect
@@ -2840,6 +2969,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "1e696c76-b491-4744-9b7e-051138ee08bd")
 		)
 		(embedded_fonts no)
@@ -2953,9 +3083,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/df6bd0c7-8b0a-4dd4-9fab-081801021b6d")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3017,6 +3154,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-OUT1P)")
+			(pintype "passive")
 			(uuid "fb29ef22-d02a-4b9f-85bc-8291af512dd8")
 		)
 		(pad "2" smd roundrect
@@ -3025,6 +3163,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C44-Pad1)")
+			(pintype "passive")
 			(uuid "911fc50c-82d2-44b0-a052-35008bf60851")
 		)
 		(embedded_fonts no)
@@ -3138,9 +3277,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/4b9d7236-45b8-41cc-a346-1be913eb24f6")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3202,6 +3348,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U3A--)")
+			(pintype "passive")
 			(uuid "a59695b0-c6b6-45f6-b199-61a8e1467a39")
 		)
 		(pad "2" smd roundrect
@@ -3210,6 +3357,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R9-Pad2)")
+			(pintype "passive")
 			(uuid "9bdd4213-5798-498f-a40f-0d8ff4d38900")
 		)
 		(embedded_fonts no)
@@ -3295,6 +3443,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3306,6 +3455,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3317,10 +3467,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/f04e33d0-6a86-4b58-bf1a-6b07ad1dcb8f")
+		(sheetname "/")
+		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3382,6 +3542,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(U5-IN2P)")
+			(pintype "passive")
 			(uuid "73046ac8-a1e5-4dc8-9d64-89afbdcf9b37")
 		)
 		(pad "2" smd roundrect
@@ -3390,6 +3551,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(D6-COM)")
+			(pintype "passive")
 			(uuid "1e7ad515-d0b5-4679-af5b-51eed7460e2a")
 		)
 		(embedded_fonts no)
@@ -3503,9 +3665,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/2c171e0f-b785-4b3f-86e1-395eaca8b20d")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3567,6 +3736,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U10A--)")
+			(pintype "passive")
 			(uuid "47f927f1-b805-4382-a40f-108947488d42")
 		)
 		(pad "2" smd roundrect
@@ -3575,6 +3745,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "aa2b740e-f96b-4104-af23-0cb40410321e")
 		)
 		(embedded_fonts no)
@@ -3688,9 +3859,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/10b8eb8e-d9f8-4f8c-995c-0ab96e58df1e")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3752,6 +3930,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q1-E2)")
+			(pintype "passive")
 			(uuid "6a332936-bba0-4bac-984f-9a19ffdebd7f")
 		)
 		(pad "2" smd roundrect
@@ -3760,6 +3939,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C59-Pad2)")
+			(pintype "passive")
 			(uuid "330786f4-cb1e-4d08-ac8b-8b1a9d5d983d")
 		)
 		(embedded_fonts no)
@@ -3861,9 +4041,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*DO?35*")
 		(path "/856b9f2d-2af7-4d5d-93c4-b153db60955a")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4040,6 +4227,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "+12V")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "82536313-a012-44b9-a6c7-d3429b8547a1")
 		)
 		(pad "2" thru_hole circle
@@ -4049,6 +4238,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+A3.3V")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "b2d37257-07c3-4058-9804-642966e2ecb2")
 		)
 		(embedded_fonts no)
@@ -4162,9 +4353,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/108e70a2-0547-4840-9f77-a89914271bea")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4226,6 +4424,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U10A--)")
+			(pintype "passive")
 			(uuid "14b06e2c-79c3-4376-87f5-f6e8cf6780b5")
 		)
 		(pad "2" smd roundrect
@@ -4234,6 +4433,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C59-Pad2)")
+			(pintype "passive")
 			(uuid "26fbae6b-2d27-42a4-9da4-5ff896ee2ceb")
 		)
 		(embedded_fonts no)
@@ -4395,9 +4595,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Potentiometer*3296W*")
 		(path "/0baeefea-d391-4a71-afdc-f6f0de3bbcd1")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4511,6 +4718,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(R9-Pad2)")
+			(pintype "passive")
 			(uuid "6597e874-0687-493b-b712-aa1922eeb208")
 		)
 		(pad "2" thru_hole circle
@@ -4520,6 +4728,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(R23-Pad1)")
+			(pintype "passive")
 			(uuid "0791eefc-426e-45fb-bc53-db4b8d31b2fd")
 		)
 		(pad "3" thru_hole circle
@@ -4529,6 +4738,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "4dd6b2da-0072-4e1d-a809-d93ead3b6b84")
 		)
 		(embedded_fonts no)
@@ -4642,9 +4852,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/fe571197-a3c6-4a62-9b62-d8d063ca5ae9")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4706,6 +4923,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "7c084c1d-c5e8-4964-b19b-a702e753334b")
 		)
 		(pad "2" smd roundrect
@@ -4714,6 +4932,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U3B-+)")
+			(pintype "passive")
 			(uuid "00030371-6a11-47da-9957-0b2bc6a3c4d0")
 		)
 		(embedded_fonts no)
@@ -4827,9 +5046,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/cd31c4c6-f5e5-47f2-a3a6-999ee2c0da88")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4891,6 +5117,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(J3-Pad12)")
+			(pintype "passive")
 			(uuid "25fa3031-0b4d-413a-bee5-d019f6db240e")
 		)
 		(pad "2" smd roundrect
@@ -4899,6 +5126,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U1-EN{slash}UV)")
+			(pintype "passive")
 			(uuid "e60d240d-1e0e-47d7-954b-c6695bbea226")
 		)
 		(embedded_fonts no)
@@ -5012,9 +5240,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/12950984-6cde-44b4-9773-234ae26de3f9")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5076,6 +5311,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C44-Pad1)")
+			(pintype "passive")
 			(uuid "a7597a79-488e-48e4-8cb9-0df236cb8913")
 		)
 		(pad "2" smd roundrect
@@ -5084,6 +5320,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C44-Pad2)")
+			(pintype "passive")
 			(uuid "e2fdc066-2962-424b-a873-c5d9de0eb932")
 		)
 		(embedded_fonts no)
@@ -5197,9 +5434,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/4a979359-49ed-43ed-bf11-7cace5f9b4ba")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5261,6 +5505,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U3B--)")
+			(pintype "passive")
 			(uuid "8d288cb9-070e-4a5f-a9da-376316991794")
 		)
 		(pad "2" smd roundrect
@@ -5269,6 +5514,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R10-Pad2)")
+			(pintype "passive")
 			(uuid "b34cd0b0-97fa-411b-b7f4-cb2bb900ec45")
 		)
 		(embedded_fonts no)
@@ -5354,6 +5600,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5365,6 +5612,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5376,10 +5624,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/97fd148e-afed-4388-b322-9f569254d7f4")
+		(sheetname "/")
+		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5441,6 +5699,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(C62-Pad1)")
+			(pintype "passive")
 			(uuid "84c4fe30-17ea-42c9-bf17-e76f05c33974")
 		)
 		(pad "2" smd roundrect
@@ -5449,6 +5708,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(U10B-+)")
+			(pintype "passive")
 			(uuid "6e575b21-b772-4888-a81a-07e525c57f29")
 		)
 		(embedded_fonts no)
@@ -5562,9 +5822,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/9d2b3f90-fd44-4148-b282-d88a8976f656")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5626,6 +5893,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "4fea9a86-1dc0-423c-b5a1-fee5bc6375b5")
 		)
 		(pad "2" smd roundrect
@@ -5634,6 +5902,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D10-A)")
+			(pintype "passive")
 			(uuid "a1702a6e-1e51-4a98-977c-0489f7c9c7e9")
 		)
 		(embedded_fonts no)
@@ -5747,9 +6016,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/7f3ff585-ca4b-47bb-86f9-b3cea69abb31")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5811,6 +6087,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-OUT2M)")
+			(pintype "passive")
 			(uuid "d8a94ac1-2d3b-44c8-993b-c7c63ee21b62")
 		)
 		(pad "2" smd roundrect
@@ -5819,6 +6096,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C43-Pad2)")
+			(pintype "passive")
 			(uuid "9427d436-c236-4b7c-92a8-ce01385528e8")
 		)
 		(embedded_fonts no)
@@ -5944,7 +6222,6 @@
 				)
 			)
 		)
-		(path "/83acb1c3-0727-4228-b0c3-55c51c6cca96")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
 		(attr smd)
@@ -6177,9 +6454,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Potentiometer*3296W*")
 		(path "/814ab41a-a8ca-4f2c-9360-bdcd5ebb6f65")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6293,6 +6577,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(C47-Pad2)")
+			(pintype "passive")
 			(uuid "330f6d44-7fae-4d02-8baf-ebdb42248bc2")
 		)
 		(pad "2" thru_hole circle
@@ -6302,6 +6587,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U7C-+)")
+			(pintype "passive")
 			(uuid "1e4cb23e-e79e-4a96-8a35-46b3fe562d5e")
 		)
 		(pad "3" thru_hole circle
@@ -6311,6 +6597,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "9c17fe04-5e10-453a-95c6-570616b5790b")
 		)
 		(embedded_fonts no)
@@ -6412,9 +6699,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*DO?35*")
 		(path "/e8903dfa-0ce1-44c2-892a-c9575cb7adbb")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6591,6 +6885,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "Net-(D10-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "9874c94d-fdd3-4517-9db2-e28f36ecd373")
 		)
 		(pad "2" thru_hole circle
@@ -6600,6 +6896,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D10-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "17cf6301-051e-44d6-ad78-edbf3507c60d")
 		)
 		(embedded_fonts no)
@@ -6761,9 +7059,32 @@
 				)
 			)
 		)
-		(path "/e839eb22-5dc4-4adc-a1fa-efff710b1ea5")
+		(property ki_fp_filters "SOIC*3.9x8.7mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm*")
+		(path "/f338f4e1-6d38-40e5-b55a-58bda1dfac74")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
+			)
+			(unit
+				(name "B")
+				(pins "5" "6" "7")
+			)
+			(unit
+				(name "C")
+				(pins "10" "9" "8")
+			)
+			(unit
+				(name "D")
+				(pins "12" "13" "14")
+			)
+			(unit
+				(name "E")
+				(pins "4" "11")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6987,6 +7308,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C48-Pad2)")
+			(pintype "output")
 			(uuid "8ba618bd-b471-4b8d-ae6d-92ba66951058")
 		)
 		(pad "2" smd roundrect
@@ -6995,6 +7317,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8A--)")
+			(pinfunction "-_2")
+			(pintype "input")
 			(uuid "638c26b2-9ad8-4082-bebf-f194914ea73b")
 		)
 		(pad "3" smd roundrect
@@ -7003,6 +7327,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8A-+)")
+			(pinfunction "+_3")
+			(pintype "input")
 			(uuid "2adea547-400d-428e-9f3b-51125e3d1e76")
 		)
 		(pad "4" smd roundrect
@@ -7011,6 +7337,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pinfunction "V+_4")
+			(pintype "power_in")
 			(uuid "da65e98e-1dbb-450d-a2a8-b673114e3679")
 		)
 		(pad "5" smd roundrect
@@ -7019,6 +7347,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8B-+)")
+			(pinfunction "+_5")
+			(pintype "input")
 			(uuid "85e09170-adf5-40a6-9f28-68ec9b653492")
 		)
 		(pad "6" smd roundrect
@@ -7027,6 +7357,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8B--)")
+			(pinfunction "-_6")
+			(pintype "input")
 			(uuid "eb089a98-bb5c-49b1-b1a3-4572527ada7c")
 		)
 		(pad "7" smd roundrect
@@ -7035,6 +7367,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R40-Pad2)")
+			(pintype "output")
 			(uuid "736aa7e4-f561-4b14-8a37-bffa311789a7")
 		)
 		(pad "8" smd roundrect
@@ -7043,6 +7376,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P0A)")
+			(pintype "output")
 			(uuid "291b12dd-926e-4a3a-8fdc-4b37c4e71b29")
 		)
 		(pad "9" smd roundrect
@@ -7051,6 +7385,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8C--)")
+			(pinfunction "-_9")
+			(pintype "input")
 			(uuid "0272e4d0-d375-4d06-962f-63d7541ca206")
 		)
 		(pad "10" smd roundrect
@@ -7059,6 +7395,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VREF_HALF")
+			(pinfunction "+_10")
+			(pintype "input")
 			(uuid "6f46e948-047f-4f63-a4d9-6a19062211b7")
 		)
 		(pad "11" smd roundrect
@@ -7067,6 +7405,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pinfunction "V-_11")
+			(pintype "power_in")
 			(uuid "bc41fd0d-61db-4d52-989b-6439eba1bb8b")
 		)
 		(pad "12" smd roundrect
@@ -7075,6 +7415,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "+_12")
+			(pintype "input")
 			(uuid "35d985c1-ac34-46c4-911b-d2adf22f0de9")
 		)
 		(pad "13" smd roundrect
@@ -7083,6 +7425,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8D--)")
+			(pinfunction "-_13")
+			(pintype "input")
 			(uuid "20822bff-4050-46d7-acfa-e86e39f3f2ae")
 		)
 		(pad "14" smd roundrect
@@ -7091,6 +7435,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8D--)")
+			(pintype "output")
 			(uuid "c57813ca-4d79-4801-a47b-775b2c47f3b2")
 		)
 		(embedded_fonts no)
@@ -7168,9 +7513,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/139a73b6-5249-4c6a-b903-1a5625070a33")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7232,6 +7584,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(J3-Pad6)")
+			(pintype "passive")
 			(uuid "e671b201-4011-4767-a25f-ee0fd9c4996b")
 		)
 		(pad "2" smd roundrect
@@ -7240,6 +7593,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-DIN)")
+			(pintype "passive")
 			(uuid "8a07d75e-7355-4540-823a-436323ddbe38")
 		)
 		(embedded_fonts no)
@@ -7353,9 +7707,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/72d3c1f4-3974-4dcd-a01e-64129de239c0")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7417,6 +7778,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "8f16e47b-5d1d-490e-af69-a6adbb0e3789")
 		)
 		(pad "2" smd roundrect
@@ -7425,6 +7787,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D12-A)")
+			(pintype "passive")
 			(uuid "56f36405-918d-4a19-b4db-7a3c8cad31d8")
 		)
 		(embedded_fonts no)
@@ -7502,9 +7865,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/7572ba5c-209d-4e91-a08c-b4a302646f9f")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7566,6 +7936,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P0W)")
+			(pintype "passive")
 			(uuid "42998740-e604-419e-81eb-93bf31a48b35")
 		)
 		(pad "2" smd roundrect
@@ -7574,6 +7945,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C58-Pad1)")
+			(pintype "passive")
 			(uuid "b69eb1b2-1bd4-4a0e-bc14-99e0a6125b31")
 		)
 		(embedded_fonts no)
@@ -7687,9 +8059,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/b14f5d63-4e19-40cd-88fa-3d178508df2d")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7751,6 +8130,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C43-Pad2)")
+			(pintype "passive")
 			(uuid "c070dcb9-8183-4656-9b7f-83b3b20cc125")
 		)
 		(pad "2" smd roundrect
@@ -7759,6 +8139,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7A--)")
+			(pintype "passive")
 			(uuid "a33afd50-909b-45be-b713-38c872ec782b")
 		)
 		(embedded_fonts no)
@@ -7872,9 +8253,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/1f5b4c03-fe6c-47f8-95f6-ed14e27c825d")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7935,7 +8323,8 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "+D3.3V")
+			(net "+A3.3V")
+			(pintype "passive")
 			(uuid "84f0b284-5f06-402f-a114-904b263ca431")
 		)
 		(pad "2" smd roundrect
@@ -7944,6 +8333,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Y1-OE)")
+			(pintype "passive")
 			(uuid "c212cd85-7cc2-455a-b947-6152c4551ff9")
 		)
 		(embedded_fonts no)
@@ -8021,9 +8411,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/cf966acb-6362-4899-955d-79ed0adbf160")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8085,6 +8482,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P1W)")
+			(pintype "passive")
 			(uuid "9e103ad9-5f91-4176-aeba-a49aa453c57c")
 		)
 		(pad "2" smd roundrect
@@ -8093,6 +8491,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C62-Pad1)")
+			(pintype "passive")
 			(uuid "4a932602-8258-445d-8ecb-e47558c497df")
 		)
 		(embedded_fonts no)
@@ -8206,9 +8605,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/d99d04ba-079b-46b4-8389-c40c37e32bbb")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8270,6 +8676,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U10A--)")
+			(pintype "passive")
 			(uuid "8c1cb7d2-cb5a-4aae-8d07-ac2c62bac3cf")
 		)
 		(pad "2" smd roundrect
@@ -8278,6 +8685,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C59-Pad2)")
+			(pintype "passive")
 			(uuid "0e8c51a8-be0d-459b-a19a-98a5d4308b09")
 		)
 		(embedded_fonts no)
@@ -8394,6 +8802,12 @@
 		(path "/d8cdc8d5-ef17-4a1d-8ff5-d640810173a9")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "6" "2" "1" "3" "5" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8617,6 +9031,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q1-E1)")
+			(pinfunction "E1_1")
+			(pintype "passive")
 			(uuid "4e9d382a-5d54-4144-8642-a7ad8eae7a14")
 		)
 		(pad "2" smd roundrect
@@ -8625,6 +9041,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q1-B1)")
+			(pinfunction "B1_2")
+			(pintype "input")
 			(uuid "d1f8f349-ac32-499a-9768-2231cda43b3d")
 		)
 		(pad "3" smd roundrect
@@ -8633,6 +9051,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pinfunction "C2_3")
+			(pintype "passive")
 			(uuid "c90ece66-725d-4ee1-9055-26064ce77349")
 		)
 		(pad "4" smd roundrect
@@ -8641,6 +9061,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q1-E2)")
+			(pinfunction "E2_4")
+			(pintype "passive")
 			(uuid "b23140b0-15a9-4802-959f-f7b6534045c5")
 		)
 		(pad "5" smd roundrect
@@ -8649,6 +9071,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q1-B2)")
+			(pinfunction "B2_5")
+			(pintype "input")
 			(uuid "56e4dd2d-3b8a-45ca-a64c-ed7ba5b0cfd1")
 		)
 		(pad "6" smd roundrect
@@ -8657,6 +9081,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pinfunction "C1_6")
+			(pintype "passive")
 			(uuid "ff13ee9d-1705-4841-ba8b-f4bfc964c12c")
 		)
 		(embedded_fonts no)
@@ -8770,9 +9196,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/db06cad6-0ba4-413d-b163-1f0af65d3c09")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8834,6 +9267,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+D3.3V")
+			(pintype "passive")
 			(uuid "8b023d5e-8637-4c8d-9465-0fa8b24f2dc2")
 		)
 		(pad "2" smd roundrect
@@ -8842,6 +9276,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-GPIO2)")
+			(pintype "passive")
 			(uuid "b95b8f86-9a2b-4882-b870-6c9f97bf1ea6")
 		)
 		(embedded_fonts no)
@@ -8955,9 +9390,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/b4c0f6e0-b968-4215-922a-0a37d5bbbaf5")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9019,6 +9461,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U10B--)")
+			(pintype "passive")
 			(uuid "faccda2b-f7a4-4fe7-b701-3012d9efe45e")
 		)
 		(pad "2" smd roundrect
@@ -9027,6 +9470,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C63-Pad2)")
+			(pintype "passive")
 			(uuid "3a9d3d11-0cd6-4d89-928d-b4443cbe1173")
 		)
 		(embedded_fonts no)
@@ -9140,9 +9584,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/631fc132-0c85-49cd-9819-65a86a63287c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9204,6 +9655,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8B--)")
+			(pintype "passive")
 			(uuid "46ad2cc3-de41-4738-b594-0b32334ab558")
 		)
 		(pad "2" smd roundrect
@@ -9212,6 +9664,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R40-Pad2)")
+			(pintype "passive")
 			(uuid "d121ce30-9c60-4e65-8d56-63df99f0f0ab")
 		)
 		(embedded_fonts no)
@@ -9431,9 +9884,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/7a54f11c-e21c-497f-a79b-7c27d3060a60")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9495,6 +9955,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7B--)")
+			(pintype "passive")
 			(uuid "c52922bc-3f00-436d-a49e-e722d176e408")
 		)
 		(pad "2" smd roundrect
@@ -9503,6 +9964,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P1A)")
+			(pintype "passive")
 			(uuid "90d48009-581f-4708-be34-6f50295ebe78")
 		)
 		(embedded_fonts no)
@@ -9580,9 +10042,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/17e71c0c-e6a9-4d73-b4e4-5bc36f5797a7")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9644,6 +10113,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Y1-OUT)")
+			(pintype "passive")
 			(uuid "74578774-1838-4f64-b6d3-8af54977870c")
 		)
 		(pad "2" smd roundrect
@@ -9652,6 +10122,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-GPI1)")
+			(pintype "passive")
 			(uuid "4aec6ab7-8cb8-409f-b941-77d42f25990f")
 		)
 		(embedded_fonts no)
@@ -9765,9 +10236,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/26a04b1a-de25-4683-a0cc-976c15c3a95d")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9829,6 +10307,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "bed07b2f-f347-497a-997d-f704f2630451")
 		)
 		(pad "2" smd roundrect
@@ -9837,6 +10316,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U10B-+)")
+			(pintype "passive")
 			(uuid "e15a3ce5-0e7a-4da6-a681-6d460bbedaa1")
 		)
 		(embedded_fonts no)
@@ -9914,9 +10394,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/bf8632f0-6c9d-4a1d-a0f2-6a863bad0adc")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9978,6 +10465,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(J3-Pad11)")
+			(pintype "passive")
 			(uuid "1b2dc0c7-a3a3-48f2-9f77-e74ded67fa2b")
 		)
 		(pad "2" smd roundrect
@@ -9986,6 +10474,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-GPO1)")
+			(pintype "passive")
 			(uuid "d3577bef-4bd1-4a41-8585-92d7b2a83657")
 		)
 		(embedded_fonts no)
@@ -10099,9 +10588,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/4eb29357-982c-449c-9261-15ed448261b4")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10163,6 +10659,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+D3.3V")
+			(pintype "passive")
 			(uuid "86dc919d-6047-4f79-b4a5-063f17dd7ca6")
 		)
 		(pad "2" smd roundrect
@@ -10171,6 +10668,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-SDA)")
+			(pintype "passive")
 			(uuid "ceb6fece-5d84-43e2-a674-8bbe7b415917")
 		)
 		(embedded_fonts no)
@@ -10284,9 +10782,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/4f340107-a088-473b-8be6-e7dcd6918d01")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10348,6 +10853,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7C--)")
+			(pintype "passive")
 			(uuid "9ecc0afc-263b-4ed5-b32e-57bec3560daa")
 		)
 		(pad "2" smd roundrect
@@ -10356,6 +10862,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "58332162-25df-41b9-9851-39149bef8560")
 		)
 		(embedded_fonts no)
@@ -10449,9 +10956,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "*SOD-323*")
 		(path "/f7af520f-ede9-44b7-9b75-c12d0db6e5eb")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10641,6 +11155,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D3-K1)")
+			(pinfunction "K1_1")
+			(pintype "passive")
 			(uuid "3c063d2e-53d7-4f23-8b87-d6d5ca2701b9")
 		)
 		(pad "2" smd roundrect
@@ -10649,6 +11165,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "K2_2")
+			(pintype "passive")
 			(uuid "63000f25-7f33-45df-a777-eb082c969629")
 		)
 		(embedded_fonts no)
@@ -10762,9 +11280,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/2c0e2a3c-3661-4506-ba63-f96ddb5cd8cc")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10826,6 +11351,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U1-SET)")
+			(pintype "passive")
 			(uuid "f3461805-52c1-448e-960b-af6debcfe138")
 		)
 		(pad "2" smd roundrect
@@ -10834,6 +11360,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "c1ee0e4a-6666-459e-acf7-09fa0508241b")
 		)
 		(embedded_fonts no)
@@ -10901,9 +11428,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO*")
 		(path "/0e0b8337-8a5f-4de9-94c0-bb14dc2150d1")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11043,6 +11577,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D3-K1)")
+			(pinfunction "IN1_1")
+			(pintype "passive")
 			(uuid "26243ee0-d931-4c00-8e00-0e5e7036d8e1")
 		)
 		(pad "2" thru_hole circle
@@ -11052,6 +11588,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D4-K1)")
+			(pinfunction "IN2_2")
+			(pintype "passive")
 			(uuid "0c7f7233-cc03-4dca-a260-b12ac97876d8")
 		)
 		(pad "3" thru_hole circle
@@ -11061,6 +11599,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "EXT_3")
+			(pintype "passive")
 			(uuid "498910b8-4e99-4952-98a0-2fe9af01ed80")
 		)
 		(embedded_fonts no)
@@ -11163,9 +11703,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/606ac55e-eaa2-4905-a4ae-d3d3cbc2bf33")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11227,6 +11774,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q2-E1)")
+			(pintype "passive")
 			(uuid "709aafe8-288d-4a81-b1b9-aff17cca599d")
 		)
 		(pad "2" smd roundrect
@@ -11235,6 +11783,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C63-Pad2)")
+			(pintype "passive")
 			(uuid "eef4c3d6-d68b-4a32-bda0-8e4c24dffd66")
 		)
 		(embedded_fonts no)
@@ -11396,9 +11945,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Potentiometer*3296W*")
 		(path "/32c4e5fb-c0af-415a-bd78-1bed75bd9d2e")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11512,6 +12068,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(C48-Pad2)")
+			(pintype "passive")
 			(uuid "bfdcfd7b-04d5-430e-85cc-ea8a545dc3b4")
 		)
 		(pad "2" thru_hole circle
@@ -11521,6 +12078,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U8B-+)")
+			(pintype "passive")
 			(uuid "2042666a-c427-4648-a8fc-5bd491aff05e")
 		)
 		(pad "3" thru_hole circle
@@ -11530,6 +12088,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "3be2e7ec-d7fb-472f-8908-2b0947061334")
 		)
 		(embedded_fonts no)
@@ -11643,9 +12202,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/aba9962c-fcb8-4aad-a5ec-523521fe6f13")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11707,6 +12273,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C44-Pad2)")
+			(pintype "passive")
 			(uuid "925570a0-c47a-49f0-b5a7-6a5adc9cb80c")
 		)
 		(pad "2" smd roundrect
@@ -11715,6 +12282,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C48-Pad2)")
+			(pintype "passive")
 			(uuid "01c0e780-35dc-49d2-9800-3ec00c371e3d")
 		)
 		(embedded_fonts no)
@@ -11840,7 +12408,6 @@
 				)
 			)
 		)
-		(path "/fb89a67e-6874-4eba-91f9-74218bccf9fc")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
 		(attr smd)
@@ -12027,6 +12594,12 @@
 		(path "/2ec89fc7-fc4b-41ec-973d-bc341adf280d")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "4" "2" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12100,6 +12673,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net "Net-(Y1-OE)")
+			(pinfunction "OE_1")
+			(pintype "input")
 			(uuid "bfe8195b-2ef3-48d1-905b-413004a1f2bb")
 		)
 		(pad "2" smd roundrect
@@ -12108,6 +12683,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net "AGND")
+			(pinfunction "GND_2")
+			(pintype "power_in")
 			(uuid "165b1cce-1b1e-4652-9589-805af974f6fc")
 		)
 		(pad "3" smd roundrect
@@ -12116,6 +12693,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net "Net-(Y1-OUT)")
+			(pinfunction "OUT_3")
+			(pintype "output")
 			(uuid "4534609e-a99e-4007-858d-63c51e6b3054")
 		)
 		(pad "4" smd roundrect
@@ -12123,7 +12702,9 @@
 			(size 1.4 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net "+D3.3V")
+			(net "+A3.3V")
+			(pinfunction "VDD_4")
+			(pintype "power_in")
 			(uuid "d123b1b7-24a8-4f45-ac78-5a87f0f254a8")
 		)
 		(embedded_fonts no)
@@ -12237,9 +12818,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/d930897b-808c-4aed-8148-a10dcd07058c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12301,6 +12889,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C47-Pad2)")
+			(pintype "passive")
 			(uuid "5da51d54-53fe-4d92-9cf5-812aa84b879c")
 		)
 		(pad "2" smd roundrect
@@ -12309,6 +12898,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7B--)")
+			(pintype "passive")
 			(uuid "600c9440-27da-43f7-9f88-9556c3facb34")
 		)
 		(embedded_fonts no)
@@ -12386,9 +12976,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/020fca1b-cbb2-4b25-a206-585641b23f85")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12450,6 +13047,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D12-A)")
+			(pintype "passive")
 			(uuid "5aa1cec7-88bf-424e-ae19-54547df898dc")
 		)
 		(pad "2" smd roundrect
@@ -12458,6 +13056,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q2-B1)")
+			(pintype "passive")
 			(uuid "91142626-c364-45c0-86b8-0c354c7c3c84")
 		)
 		(embedded_fonts no)
@@ -12571,9 +13170,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/271946ab-0654-4469-ab97-f4da8ed43dc7")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12635,6 +13241,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "7d8d6c22-f9f7-4165-8067-17baa4cf0aea")
 		)
 		(pad "2" smd roundrect
@@ -12643,6 +13250,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C43-Pad1)")
+			(pintype "passive")
 			(uuid "e30d56dd-4f0b-446e-ae62-6410b60a03ec")
 		)
 		(embedded_fonts no)
@@ -12756,9 +13364,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/50f81674-36f7-47f6-875c-1e325184b9c7")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12820,6 +13435,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D14-K1)")
+			(pintype "passive")
 			(uuid "0c11becc-bf62-46ec-ad71-cc6f5d52e32c")
 		)
 		(pad "2" smd roundrect
@@ -12828,6 +13444,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "7a3ce350-0615-42b1-afb1-d1d0574eb4a0")
 		)
 		(embedded_fonts no)
@@ -12905,9 +13522,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/ddd70a38-6bc2-41b3-84b6-ea647e4edfca")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12969,6 +13593,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R40-Pad2)")
+			(pintype "passive")
 			(uuid "81036e3c-1c72-4810-88f4-c62c4ed8a69a")
 		)
 		(pad "2" smd roundrect
@@ -12977,6 +13602,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D8-K1)")
+			(pintype "passive")
 			(uuid "13fc8a44-b13c-410b-9e8d-66e9cd388e2a")
 		)
 		(embedded_fonts no)
@@ -13090,9 +13716,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/65a1b122-2a2e-44ab-82e4-1f26ed886d68")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13154,6 +13787,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C43-Pad1)")
+			(pintype "passive")
 			(uuid "57706637-fdfa-4237-80ed-6151bd9ad056")
 		)
 		(pad "2" smd roundrect
@@ -13162,6 +13796,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C43-Pad2)")
+			(pintype "passive")
 			(uuid "5ff790e1-b68a-49e2-a755-2cc675443d15")
 		)
 		(embedded_fonts no)
@@ -13275,9 +13910,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/f49c27be-e62c-4b61-b95d-1ac1470af4cd")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13339,6 +13981,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C43-Pad1)")
+			(pintype "passive")
 			(uuid "05413ddb-caaa-4fd3-a9c8-deedb85537c7")
 		)
 		(pad "2" smd roundrect
@@ -13347,6 +13990,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7A-+)")
+			(pintype "passive")
 			(uuid "aae6eb07-cfd0-42a2-81ef-c6f447bcd038")
 		)
 		(embedded_fonts no)
@@ -13460,9 +14104,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/f08cb27a-7067-4141-acc4-a313a09c8ecf")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13524,6 +14175,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-VREF)")
+			(pintype "passive")
 			(uuid "97efdacb-9883-43a9-a90c-f36b731a0869")
 		)
 		(pad "2" smd roundrect
@@ -13532,6 +14184,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "58060557-ef95-4990-a7e5-adcadba9c906")
 		)
 		(embedded_fonts no)
@@ -13645,9 +14298,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/7bbc6734-d549-42a4-82fe-4e71141a72d6")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13709,6 +14369,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D10-K)")
+			(pintype "passive")
 			(uuid "7e24f469-53cb-4d3f-944e-ea98f73617d5")
 		)
 		(pad "2" smd roundrect
@@ -13717,6 +14378,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R53-Pad2)")
+			(pintype "passive")
 			(uuid "2a803f14-c582-436d-9090-6b9eba176a2f")
 		)
 		(embedded_fonts no)
@@ -13830,9 +14492,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/93a2a39b-4c03-493e-baf2-6dfc9df357cc")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13894,6 +14563,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C17-Pad1)")
+			(pintype "passive")
 			(uuid "392544d3-1f32-426b-b01c-abf3779db5b3")
 		)
 		(pad "2" smd roundrect
@@ -13902,6 +14572,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "27f61c71-3ba0-4a49-9f99-7afaa8d7cd87")
 		)
 		(embedded_fonts no)
@@ -14015,9 +14686,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/4697a990-01db-4891-94ef-8f1edc0f0dc8")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14079,6 +14757,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-OUT2P)")
+			(pintype "passive")
 			(uuid "c49502dd-ea5a-433c-838d-313abc4f6b0a")
 		)
 		(pad "2" smd roundrect
@@ -14087,6 +14766,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C43-Pad1)")
+			(pintype "passive")
 			(uuid "ba593b75-ac21-400a-8ef6-089c5988b6b8")
 		)
 		(embedded_fonts no)
@@ -14180,9 +14860,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "*SOD-323*")
 		(path "/5964c7e8-60c7-4211-945b-cca0993213f9")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14372,6 +15059,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D15-K1)")
+			(pinfunction "K1_1")
+			(pintype "passive")
 			(uuid "b88dd55a-05ab-4474-b1d1-680a081ff2ff")
 		)
 		(pad "2" smd roundrect
@@ -14380,6 +15069,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "K2_2")
+			(pintype "passive")
 			(uuid "0e457417-3041-4a4e-9d88-a08eb6de74d3")
 		)
 		(embedded_fonts no)
@@ -14493,9 +15184,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/3d2f1ac6-f169-4c11-a560-6d8b0ceb6ce3")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14557,6 +15255,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D8-K1)")
+			(pintype "passive")
 			(uuid "9b901789-5191-4de7-b091-4f5e9155fcf1")
 		)
 		(pad "2" smd roundrect
@@ -14565,6 +15264,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "117ca223-4715-4573-b881-eb916cff87e0")
 		)
 		(embedded_fonts no)
@@ -14678,9 +15378,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/6efdcbc0-4e25-4fa7-978a-c31d370b38b9")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14742,6 +15449,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+D3.3V")
+			(pintype "passive")
 			(uuid "6b689dbb-13e4-443f-9b17-a050407dd85a")
 		)
 		(pad "2" smd roundrect
@@ -14750,6 +15458,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-GPIO1)")
+			(pintype "passive")
 			(uuid "463b3adc-786d-4017-bd34-cdc1733b4fb9")
 		)
 		(embedded_fonts no)
@@ -14851,9 +15560,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*DO?35*")
 		(path "/4768aa0c-f81d-4e46-bccb-c7d0e8c85f6a")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15030,6 +15746,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "Net-(D12-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "825076e9-890f-41ac-b505-51cddbe7820c")
 		)
 		(pad "2" thru_hole circle
@@ -15039,6 +15757,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D12-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "56808bf2-915f-47af-b3a3-b8dc8740ffab")
 		)
 		(embedded_fonts no)
@@ -15200,9 +15920,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Potentiometer*3296W*")
 		(path "/1b790ebe-23e1-4e42-88ed-e9596f9bcd90")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15316,6 +16043,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(R10-Pad2)")
+			(pintype "passive")
 			(uuid "b588564b-668b-4ed3-9088-c8e5c322ce1a")
 		)
 		(pad "2" thru_hole circle
@@ -15325,6 +16053,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(R22-Pad1)")
+			(pintype "passive")
 			(uuid "342377ec-c9df-4084-94dd-f264d82fd411")
 		)
 		(pad "3" thru_hole circle
@@ -15334,6 +16063,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "4404a677-bb99-4b5f-82ec-072d981605ad")
 		)
 		(embedded_fonts no)
@@ -15462,6 +16192,12 @@
 		(path "/26d10b01-fbd7-497d-8a6d-4203df054664")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15523,6 +16259,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D1-K)")
+			(pintype "passive")
 			(uuid "97fc29c2-87a9-45e8-b27b-6edf1b193946")
 		)
 		(pad "2" smd roundrect
@@ -15531,6 +16268,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "ed36997e-4eab-440d-9a2f-826b6e2b2181")
 		)
 		(embedded_fonts no)
@@ -15644,9 +16382,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/01906911-e2c2-436c-b48e-ec1b004eca75")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15708,6 +16453,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q1-E1)")
+			(pintype "passive")
 			(uuid "cc59cf4d-b4c4-4ee6-97ae-e202629cb58b")
 		)
 		(pad "2" smd roundrect
@@ -15716,6 +16462,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C59-Pad2)")
+			(pintype "passive")
 			(uuid "73f3a9c9-5375-47fb-bb98-0f1366ab1e03")
 		)
 		(embedded_fonts no)
@@ -15829,9 +16576,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/e21351d8-69dd-435c-bc8b-c9ef355ce546")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15893,6 +16647,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U1-SET)")
+			(pintype "passive")
 			(uuid "183efc0b-446e-418a-a5cb-9f14249b4d5e")
 		)
 		(pad "2" smd roundrect
@@ -15901,6 +16656,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "4e0c102c-9647-4d90-bd92-c4c41a38a4b3")
 		)
 		(embedded_fonts no)
@@ -15968,9 +16724,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO*")
 		(path "/73fb58f3-e347-4c7a-83fe-3a211b02f910")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16110,6 +16873,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D8-K1)")
+			(pinfunction "IN1_1")
+			(pintype "passive")
 			(uuid "bf03f8c4-1baa-4e1c-9644-a6a24a976186")
 		)
 		(pad "2" thru_hole circle
@@ -16119,6 +16884,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D9-K1)")
+			(pinfunction "IN2_2")
+			(pintype "passive")
 			(uuid "0ad45ab7-c4df-409d-aee0-7ff6ce269af2")
 		)
 		(pad "3" thru_hole circle
@@ -16128,6 +16895,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "EXT_3")
+			(pintype "passive")
 			(uuid "4da0d4d4-3550-4f3e-94f0-d792f0f97a22")
 		)
 		(embedded_fonts no)
@@ -16202,6 +16971,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16213,6 +16983,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16224,10 +16995,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/de3fa7dc-2cb4-4019-b5ca-444c93c855db")
+		(sheetname "/")
+		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16289,6 +17070,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VREF_HALF")
+			(pintype "passive")
 			(uuid "c283304a-5704-4a75-8523-b4cf2b471dbd")
 		)
 		(pad "2" smd roundrect
@@ -16297,6 +17079,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "ac3f4b72-66f2-4413-8ecd-c884b4352e42")
 		)
 		(embedded_fonts no)
@@ -16410,9 +17193,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/8ce0d34a-984c-477a-a953-e4c1b72da1c0")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16474,6 +17264,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C48-Pad2)")
+			(pintype "passive")
 			(uuid "301395da-320e-4ebf-b1da-2d39dae6c727")
 		)
 		(pad "2" smd roundrect
@@ -16482,6 +17273,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8C--)")
+			(pintype "passive")
 			(uuid "47986248-040f-4da2-bea8-531fe8c80fcb")
 		)
 		(embedded_fonts no)
@@ -16595,9 +17387,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/4226de78-aa28-40da-832f-9d74b1db249f")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16871,6 +17670,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "A_1")
+			(pintype "passive")
 			(uuid "966e1718-7125-444a-bc9e-00e9db6eb524")
 		)
 		(pad "2" smd roundrect
@@ -16879,6 +17680,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+A3.3V")
+			(pinfunction "K_2")
+			(pintype "passive")
 			(uuid "0a9ab2c6-3cae-443e-a36f-e380b5ac7fa8")
 		)
 		(pad "3" smd roundrect
@@ -16887,6 +17690,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D7-COM)")
+			(pinfunction "COM_3")
+			(pintype "passive")
 			(uuid "1e396036-5776-4188-8605-9dcb8baee9c0")
 		)
 		(embedded_fonts no)
@@ -16980,9 +17785,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "*SOD-323*")
 		(path "/84a5f521-c2df-480d-9b08-908d976592d3")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17172,6 +17984,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D4-K1)")
+			(pinfunction "K1_1")
+			(pintype "passive")
 			(uuid "590e1238-5994-432b-85b0-828f25e4ccd1")
 		)
 		(pad "2" smd roundrect
@@ -17180,6 +17994,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "K2_2")
+			(pintype "passive")
 			(uuid "2945c33e-cbf4-4585-8af7-ec06937625f0")
 		)
 		(embedded_fonts no)
@@ -17293,9 +18109,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/d9a5ff3c-0024-4b92-979a-4b460ca39cf1")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17357,6 +18180,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U10B--)")
+			(pintype "passive")
 			(uuid "bcf50175-2f11-4971-a8c1-d0646ad2ef97")
 		)
 		(pad "2" smd roundrect
@@ -17365,6 +18189,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "601175bc-93b0-4364-8ad7-f379fc860e21")
 		)
 		(embedded_fonts no)
@@ -17478,9 +18303,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/9499c296-526f-4615-b22e-534e0ca2ccc9")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17542,6 +18374,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R62-Pad2)")
+			(pintype "passive")
 			(uuid "e76bce58-077f-4dca-a8ec-73266718d2c3")
 		)
 		(pad "2" smd roundrect
@@ -17550,6 +18383,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D13-A)")
+			(pintype "passive")
 			(uuid "ae3f3bcf-7220-48f6-847e-91fe527c2e99")
 		)
 		(embedded_fonts no)
@@ -17635,6 +18469,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17646,6 +18481,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17657,10 +18493,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/cc42a6d5-1e11-4901-97bb-05ddc72b6cb9")
+		(sheetname "/")
+		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17722,6 +18568,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7D--)")
+			(pintype "passive")
 			(uuid "b0eed3d6-658b-4a8e-8347-789b7eaf816b")
 		)
 		(pad "2" smd roundrect
@@ -17730,6 +18577,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VREF_HALF")
+			(pintype "passive")
 			(uuid "f0540144-6849-4322-b6c3-98cc850f3853")
 		)
 		(embedded_fonts no)
@@ -17799,9 +18647,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "SOT?223*")
 		(path "/81ac92cb-2aba-446a-b082-c06e69b5b451")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17963,6 +18818,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+12V")
+			(pinfunction "IN_1")
+			(pintype "power_in")
 			(uuid "1652441e-98d4-4e6c-934b-268f0326cde4")
 		)
 		(pad "2" smd roundrect
@@ -17971,6 +18828,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "GND_2")
+			(pintype "power_in")
 			(uuid "5a8d01d3-fb45-4fc6-9e81-3b3c270fabe6")
 		)
 		(pad "2" smd roundrect
@@ -17979,6 +18838,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "GND_2")
+			(pintype "power_in")
 			(uuid "1d7eb4b8-7e92-4b34-a712-b68f358a2f37")
 		)
 		(pad "3" smd roundrect
@@ -17987,6 +18848,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+A3.3V")
+			(pinfunction "OUT_3")
+			(pintype "power_out")
 			(uuid "ee471037-ffd2-477e-a85a-37d8cbc7e8f3")
 		)
 		(embedded_fonts no)
@@ -18100,9 +18963,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/852ed6d2-99d8-4220-a34f-650383d5b3e0")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18164,6 +19034,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D11-K)")
+			(pintype "passive")
 			(uuid "541a2e23-ed85-4b9a-b468-457d84aaefed")
 		)
 		(pad "2" smd roundrect
@@ -18172,6 +19043,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "48dc97b1-0afb-4c8a-a61b-b71bd610d210")
 		)
 		(embedded_fonts no)
@@ -18285,9 +19157,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "CP_*")
 		(path "/e88033b9-ef34-42c5-ae26-bbe93bf335fb")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19552,6 +20431,7 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "+12V")
+			(pintype "passive")
 			(uuid "8970bda0-fb96-4daa-8867-61a25318c14e")
 		)
 		(pad "2" thru_hole circle
@@ -19561,6 +20441,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "18ad505e-8b4f-4db7-a0f8-94cbcf7e39bd")
 		)
 		(embedded_fonts no)
@@ -19638,9 +20519,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/bb5a4c0c-c117-43a4-81a1-dc4686ccc42a")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19702,6 +20590,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C59-Pad2)")
+			(pintype "passive")
 			(uuid "9292df41-449e-449f-971b-8f3443af9993")
 		)
 		(pad "2" smd roundrect
@@ -19710,6 +20599,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D14-K1)")
+			(pintype "passive")
 			(uuid "95837eb3-57ec-4077-82c7-efa5d62eaaad")
 		)
 		(embedded_fonts no)
@@ -19823,9 +20713,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "SOT?23*")
 		(path "/cdab7b8b-ae64-4913-bfd5-616e4945bfa2")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20099,6 +20996,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "A_1")
+			(pintype "passive")
 			(uuid "977aff7b-b100-43d4-a7f0-70a8a27e1eb4")
 		)
 		(pad "2" smd roundrect
@@ -20107,6 +21006,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+A3.3V")
+			(pinfunction "K_2")
+			(pintype "passive")
 			(uuid "b246af16-dacf-4c75-970a-951004492195")
 		)
 		(pad "3" smd roundrect
@@ -20115,6 +21016,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D6-COM)")
+			(pinfunction "COM_3")
+			(pintype "passive")
 			(uuid "82793e3c-6877-473e-98b1-633e24a219e9")
 		)
 		(embedded_fonts no)
@@ -20228,9 +21131,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/ed66f64c-544a-4dca-a425-81b539206b50")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20292,6 +21202,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C44-Pad1)")
+			(pintype "passive")
 			(uuid "7722659a-6976-4f94-a3db-3eb16467018d")
 		)
 		(pad "2" smd roundrect
@@ -20300,6 +21211,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8A-+)")
+			(pintype "passive")
 			(uuid "b15952ec-9046-4670-b13e-e1c8c656efab")
 		)
 		(embedded_fonts no)
@@ -20416,6 +21328,12 @@
 		(path "/c3cd1f90-b006-4d52-be40-ea1d96ebbb8e")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "6" "2" "1" "3" "5" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20639,6 +21557,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q2-E1)")
+			(pinfunction "E1_1")
+			(pintype "passive")
 			(uuid "6a1926c4-2c43-4c7d-ae0a-b69ee9465627")
 		)
 		(pad "2" smd roundrect
@@ -20647,6 +21567,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q2-B1)")
+			(pinfunction "B1_2")
+			(pintype "input")
 			(uuid "0f19e00d-e29a-418b-95e6-fbc363159ff2")
 		)
 		(pad "3" smd roundrect
@@ -20655,6 +21577,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pinfunction "C2_3")
+			(pintype "passive")
 			(uuid "6d219772-7c32-42fc-9209-998e52ce53b0")
 		)
 		(pad "4" smd roundrect
@@ -20663,6 +21587,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q2-E2)")
+			(pinfunction "E2_4")
+			(pintype "passive")
 			(uuid "18c0b6ca-d0e2-41b9-b1f5-c275f6703a7a")
 		)
 		(pad "5" smd roundrect
@@ -20671,6 +21597,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q2-B2)")
+			(pinfunction "B2_5")
+			(pintype "input")
 			(uuid "a10f94b9-c803-4b78-b238-f8203da2aa29")
 		)
 		(pad "6" smd roundrect
@@ -20679,6 +21607,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pinfunction "C1_6")
+			(pintype "passive")
 			(uuid "9633b1b0-3c0a-4460-ac4a-5be8d9d70221")
 		)
 		(embedded_fonts no)
@@ -20792,9 +21722,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "DFN*1EP*3x3mm*P0.45mm*")
 		(path "/756c452e-5d3f-4061-8e52-2f905425fcc3")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "13" "3" "4" "7" "8" "9" "10" "5" "6" "11" "12")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21046,6 +21983,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-12V")
+			(pinfunction "IN_1")
+			(pintype "power_in")
 			(uuid "a7a1ecfb-6a4d-4ea6-9330-b43467292b74")
 		)
 		(pad "2" smd roundrect
@@ -21054,6 +21993,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-12V")
+			(pinfunction "IN_2")
+			(pintype "power_in")
 			(uuid "fb1bd999-0abb-49e0-855f-ddf2e3c4df8e")
 		)
 		(pad "3" smd roundrect
@@ -21062,6 +22003,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U1-EN{slash}UV)")
+			(pinfunction "EN/UV_3")
+			(pintype "input")
 			(uuid "1c2cc237-047a-41a8-9e14-b0d3db313d70")
 		)
 		(pad "4" smd roundrect
@@ -21070,6 +22013,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U1-PG-Pad4)")
+			(pinfunction "PG_4")
+			(pintype "open_collector+no_connect")
 			(uuid "8e21ebff-c4c4-4fb6-b20b-567bf32e4cfa")
 		)
 		(pad "5" smd roundrect
@@ -21078,6 +22023,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-12V")
+			(pinfunction "PGFB_5")
+			(pintype "input")
 			(uuid "a68f12c8-efd2-47de-939d-3e2ffbab898d")
 		)
 		(pad "6" smd roundrect
@@ -21086,6 +22033,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "ILIM_6")
+			(pintype "passive")
 			(uuid "b3a0a31f-4ef2-448e-9786-0fde810c5277")
 		)
 		(pad "7" smd roundrect
@@ -21094,6 +22043,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U1-VIOC-Pad7)")
+			(pinfunction "VIOC_7")
+			(pintype "passive+no_connect")
 			(uuid "5219704f-34e2-4052-8942-02cba0f28a29")
 		)
 		(pad "8" smd roundrect
@@ -21102,6 +22053,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U1-SET)")
+			(pinfunction "SET_8")
+			(pintype "passive")
 			(uuid "05a724e1-95b7-48f3-a175-7fa8ede7f8ba")
 		)
 		(pad "9" smd roundrect
@@ -21110,6 +22063,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "power_in")
 			(uuid "eb32165f-ff1a-4bfb-8f9a-fbe1d7c139d0")
 		)
 		(pad "10" smd roundrect
@@ -21118,6 +22072,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D1-K)")
+			(pinfunction "OUTS_10")
+			(pintype "input")
 			(uuid "253bc4a1-ca3c-4bda-84a2-f8975f5633d9")
 		)
 		(pad "11" smd roundrect
@@ -21126,6 +22082,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D1-K)")
+			(pinfunction "OUT_11")
+			(pintype "power_out")
 			(uuid "4964f44b-64a3-4616-bfdd-3a0894b8bbce")
 		)
 		(pad "12" smd roundrect
@@ -21134,6 +22092,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D1-K)")
+			(pinfunction "OUT_12")
+			(pintype "power_out")
 			(uuid "a1331715-955d-431a-a846-7435a5cc7b60")
 		)
 		(pad "13" thru_hole circle
@@ -21144,6 +22104,8 @@
 			(layers "*.Cu")
 			(remove_unused_layers no)
 			(net "-12V")
+			(pinfunction "IN_13")
+			(pintype "power_in")
 			(uuid "690208e4-0cfc-439c-b0cc-4f01ea88b1e0")
 		)
 		(pad "13" thru_hole circle
@@ -21154,6 +22116,8 @@
 			(layers "*.Cu")
 			(remove_unused_layers no)
 			(net "-12V")
+			(pinfunction "IN_13")
+			(pintype "power_in")
 			(uuid "af8c7eb1-28ac-4eda-9107-1758d66c7b5d")
 		)
 		(pad "13" thru_hole circle
@@ -21164,6 +22128,8 @@
 			(layers "*.Cu")
 			(remove_unused_layers no)
 			(net "-12V")
+			(pinfunction "IN_13")
+			(pintype "power_in")
 			(uuid "66158b03-8f9f-4357-b925-702d914bdbcf")
 		)
 		(pad "13" smd rect
@@ -21172,6 +22138,8 @@
 			(property pad_prop_heatsink)
 			(layers "F.Cu" "F.Mask")
 			(net "-12V")
+			(pinfunction "IN_13")
+			(pintype "power_in")
 			(zone_connect 2)
 			(uuid "4b366e30-41a4-40d5-8cbc-6f12f64c9f61")
 		)
@@ -21181,6 +22149,8 @@
 			(property pad_prop_heatsink)
 			(layers "B.Cu")
 			(net "-12V")
+			(pinfunction "IN_13")
+			(pintype "power_in")
 			(zone_connect 2)
 			(uuid "ccba1cf3-9b34-4303-aa83-7b03718c3869")
 		)
@@ -21192,6 +22162,8 @@
 			(layers "*.Cu")
 			(remove_unused_layers no)
 			(net "-12V")
+			(pinfunction "IN_13")
+			(pintype "power_in")
 			(uuid "098104dd-9531-4519-b837-26875732047e")
 		)
 		(pad "13" thru_hole circle
@@ -21202,6 +22174,8 @@
 			(layers "*.Cu")
 			(remove_unused_layers no)
 			(net "-12V")
+			(pinfunction "IN_13")
+			(pintype "power_in")
 			(uuid "fcaf23cf-10cc-4920-8291-ea35e6ad4d69")
 		)
 		(pad "13" thru_hole circle
@@ -21212,6 +22186,8 @@
 			(layers "*.Cu")
 			(remove_unused_layers no)
 			(net "-12V")
+			(pinfunction "IN_13")
+			(pintype "power_in")
 			(uuid "b17d61f7-34fa-4528-8667-58377383471b")
 		)
 		(embedded_fonts no)
@@ -21289,9 +22265,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/681c72e5-36ce-4a01-9e45-d95b04ed9105")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21353,6 +22336,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(J3-Pad3)")
+			(pintype "passive")
 			(uuid "418784f0-de62-4762-aba8-852f8720c7a6")
 		)
 		(pad "2" smd roundrect
@@ -21361,6 +22345,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-DOUT)")
+			(pintype "passive")
 			(uuid "f6bc8cab-9804-42d7-9f40-97c7abe8cd0b")
 		)
 		(embedded_fonts no)
@@ -21474,9 +22459,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/3ba61f62-abd2-46d9-848a-b0e6f3660f05")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21538,6 +22530,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8A--)")
+			(pintype "passive")
 			(uuid "ab03bf51-f271-444f-bf8d-800d07987e3a")
 		)
 		(pad "2" smd roundrect
@@ -21546,6 +22539,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C48-Pad2)")
+			(pintype "passive")
 			(uuid "8b803a7a-07b4-4e74-bc31-e242471a454e")
 		)
 		(embedded_fonts no)
@@ -21662,6 +22656,12 @@
 		(path "/3f85d58a-65e7-4641-a057-712b7f889217")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "14" "13" "12" "11" "10" "9" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21885,6 +22885,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "HVC/A0_1")
+			(pintype "input")
 			(uuid "568ce8f8-0421-4d02-8449-3be2545dd139")
 		)
 		(pad "2" smd roundrect
@@ -21893,6 +22895,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-SCL)")
+			(pinfunction "SCL_2")
+			(pintype "input")
 			(uuid "10b5ea00-48e1-425e-88b3-50a6e68b2978")
 		)
 		(pad "3" smd roundrect
@@ -21901,6 +22905,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-SDA)")
+			(pinfunction "SDA_3")
+			(pintype "open_collector")
 			(uuid "27a7a782-ab43-4970-9a73-2ebed3712e9a")
 		)
 		(pad "4" smd roundrect
@@ -21909,6 +22915,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "VSS_4")
+			(pintype "power_in")
 			(uuid "cb601255-c3f9-4003-8dae-05d1bc5eb105")
 		)
 		(pad "5" smd roundrect
@@ -21917,6 +22925,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7D--)")
+			(pinfunction "P1B_5")
+			(pintype "passive")
 			(uuid "9d4d47c6-4c6c-4601-8abc-3963fc3b688d")
 		)
 		(pad "6" smd roundrect
@@ -21925,6 +22935,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P1W)")
+			(pinfunction "P1W_6")
+			(pintype "passive")
 			(uuid "1fcb51cf-bb21-411d-a25d-db9f6ff38a90")
 		)
 		(pad "7" smd roundrect
@@ -21933,6 +22945,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P1A)")
+			(pinfunction "P1A_7")
+			(pintype "passive")
 			(uuid "7859c231-3b65-4804-8fd2-c06cbe0992bb")
 		)
 		(pad "8" smd roundrect
@@ -21941,6 +22955,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P0A)")
+			(pinfunction "P0A_8")
+			(pintype "passive")
 			(uuid "f3facc3b-4ff3-470a-b3de-1e7175895159")
 		)
 		(pad "9" smd roundrect
@@ -21949,6 +22965,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P0W)")
+			(pinfunction "P0W_9")
+			(pintype "passive")
 			(uuid "5355a932-955e-4819-b094-033535ff3481")
 		)
 		(pad "10" smd roundrect
@@ -21957,6 +22975,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7D--)")
+			(pinfunction "P0B_10")
+			(pintype "passive")
 			(uuid "e5e6674e-1b58-4bfe-8f0c-38a9ee46c4ed")
 		)
 		(pad "11" smd roundrect
@@ -21965,6 +22985,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U9-NC-Pad11)")
+			(pinfunction "NC_11")
+			(pintype "no_connect")
 			(uuid "db46c227-648b-4531-bcda-30ca3f35ba5e")
 		)
 		(pad "12" smd roundrect
@@ -21973,6 +22995,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "A2_12")
+			(pintype "input")
 			(uuid "7c9c7d9e-6568-4d69-a313-3837068e7058")
 		)
 		(pad "13" smd roundrect
@@ -21981,6 +23005,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "A1_13")
+			(pintype "input")
 			(uuid "236a85c7-4dec-43b9-b8e4-f6c509d3d356")
 		)
 		(pad "14" smd roundrect
@@ -21989,6 +23015,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+A3.3V")
+			(pinfunction "VDD_14")
+			(pintype "power_in")
 			(uuid "206ad717-93a5-4df8-b695-4dec8d24821d")
 		)
 		(embedded_fonts no)
@@ -22066,9 +23094,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/f983baf4-0558-4006-8120-da90ae7ee56b")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22130,6 +23165,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C63-Pad2)")
+			(pintype "passive")
 			(uuid "66629b0f-2afc-4fd4-8774-126fa795c3be")
 		)
 		(pad "2" smd roundrect
@@ -22138,6 +23174,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D15-K1)")
+			(pintype "passive")
 			(uuid "2f80132e-10d5-482c-ba0a-169a61816ae1")
 		)
 		(embedded_fonts no)
@@ -22215,9 +23252,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/f098e05f-650d-4e7c-a19f-d40ca8c08a88")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22279,6 +23323,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(J3-Pad7)")
+			(pintype "passive")
 			(uuid "61cafd4e-10a5-4da7-bdd1-2eff0c88839a")
 		)
 		(pad "2" smd roundrect
@@ -22287,6 +23332,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-FSYNC)")
+			(pintype "passive")
 			(uuid "16f6a832-3541-425a-b786-426551854f2b")
 		)
 		(embedded_fonts no)
@@ -22494,9 +23540,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*DO?35*")
 		(path "/4b1c64a9-1af7-40bf-be6d-f1bebd72825c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22673,6 +23726,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "Net-(D1-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "2e3194d8-8a03-4dd6-abb6-8ea470f58b9e")
 		)
 		(pad "2" thru_hole circle
@@ -22682,6 +23737,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "-12V")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "cd17dc8f-1fb7-444f-a826-65562790ffd9")
 		)
 		(embedded_fonts no)
@@ -22775,9 +23832,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "*SOD-323*")
 		(path "/aabb6ff3-a22e-4cab-b928-9a4f34ac9f36")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22967,6 +24031,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D9-K1)")
+			(pinfunction "K1_1")
+			(pintype "passive")
 			(uuid "db2b7de5-a114-45ab-a402-ec6df02bca34")
 		)
 		(pad "2" smd roundrect
@@ -22975,6 +24041,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "K2_2")
+			(pintype "passive")
 			(uuid "9605e3cf-96c0-49c6-b970-d0aac340a65e")
 		)
 		(embedded_fonts no)
@@ -23088,9 +24156,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/0047e0f9-6dc5-47c4-aa8d-9fa4781d1fda")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23152,6 +24227,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "58e01300-19ce-4022-9aa2-cd6890bc20ed")
 		)
 		(pad "2" smd roundrect
@@ -23160,6 +24236,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8A-+)")
+			(pintype "passive")
 			(uuid "899ee2a5-91ca-41b0-b659-c36ee2657d44")
 		)
 		(embedded_fonts no)
@@ -23245,6 +24322,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23256,6 +24334,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23267,10 +24346,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/3b13a815-e36d-4229-bad2-f23b01741211")
+		(sheetname "/")
+		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23332,6 +24421,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VREF_HALF")
+			(pintype "passive")
 			(uuid "94288075-807f-4866-965a-853a16e8f6f2")
 		)
 		(pad "2" smd roundrect
@@ -23340,6 +24430,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "82a9a2b8-3c57-4bf6-821f-2fc7bb730329")
 		)
 		(embedded_fonts no)
@@ -23453,9 +24544,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/c1ceea3b-1be1-448f-b498-242c112dcc67")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23517,6 +24615,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q2-E2)")
+			(pintype "passive")
 			(uuid "f768795a-6b08-469d-93d9-d0253aa6755c")
 		)
 		(pad "2" smd roundrect
@@ -23525,6 +24624,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C63-Pad2)")
+			(pintype "passive")
 			(uuid "887f0345-13c6-4dd5-baef-f6fff39e3be5")
 		)
 		(embedded_fonts no)
@@ -23616,9 +24716,18 @@
 				)
 			)
 		)
+		(property ki_fp_filters "PH-2x8RG*")
 		(path "/dab07515-4a2a-47b6-9427-22b543960b0f")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "5" "7" "9" "11" "13" "15" "2" "4" "6" "8" "10" "12" "14"
+					"16"
+				)
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23702,6 +24811,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "70274d2c-2344-400d-9100-318233b4ce94")
 		)
 		(pad "2" thru_hole circle
@@ -23711,6 +24822,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J3-Pad2)")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "3e51b6e7-97e9-446c-966b-c71a2e4d6488")
 		)
 		(pad "3" thru_hole circle
@@ -23720,6 +24833,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J3-Pad3)")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "955e7cd4-c08e-4516-bd7c-505fb55bcafc")
 		)
 		(pad "4" thru_hole circle
@@ -23729,6 +24844,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "9417a56a-0858-4728-9ca9-9c447713f80a")
 		)
 		(pad "5" thru_hole circle
@@ -23738,6 +24855,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "5199f69a-aa25-48d7-b8c2-92b8b18b4228")
 		)
 		(pad "6" thru_hole circle
@@ -23747,6 +24866,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J3-Pad6)")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "3f3e79c1-aab6-4873-a116-3e4c13fe1ac8")
 		)
 		(pad "7" thru_hole circle
@@ -23756,6 +24877,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J3-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive")
 			(uuid "f249893f-15b9-48ff-a2f3-5f6f85b90ce1")
 		)
 		(pad "8" thru_hole circle
@@ -23765,6 +24888,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "86d8c671-58c2-4174-b217-4e15372f4ab3")
 		)
 		(pad "9" thru_hole circle
@@ -23774,6 +24899,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U5-SDA)")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "770d0e6b-4613-4b65-842c-92c34db43369")
 		)
 		(pad "10" thru_hole circle
@@ -23783,6 +24910,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U5-SCL)")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "167a3c8a-259b-4660-b8da-44bfbcfa9574")
 		)
 		(pad "11" thru_hole circle
@@ -23792,6 +24921,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J3-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive")
 			(uuid "62fa0d6d-6590-46a9-96e9-6b0908197eea")
 		)
 		(pad "12" thru_hole circle
@@ -23801,6 +24932,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J3-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive")
 			(uuid "4326b995-7414-4b15-aa6b-07781e921044")
 		)
 		(pad "13" thru_hole circle
@@ -23810,6 +24943,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(J3-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "f3ecc42d-3d91-4d48-bc2d-5fcdfb3e7e02")
 		)
 		(pad "14" thru_hole circle
@@ -23819,6 +24954,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(J3-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "27784771-3d40-444f-a565-608e52e81b49")
 		)
 		(pad "15" thru_hole circle
@@ -23828,6 +24965,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "15_15")
+			(pintype "passive")
 			(uuid "07e4720a-b459-459d-b5f0-65c77f7f788a")
 		)
 		(pad "16" thru_hole circle
@@ -23837,6 +24976,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "0e687bb5-a966-4024-84be-265d5e0145d0")
 		)
 		(embedded_fonts no)
@@ -23911,6 +25052,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23922,6 +25064,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23933,10 +25076,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/089f1e53-f134-47ad-9f83-cb652841c371")
+		(sheetname "/")
+		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23998,6 +25151,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(C17-Pad1)")
+			(pintype "passive")
 			(uuid "f2a273c2-6c46-42b6-aade-237c5cb89e20")
 		)
 		(pad "2" smd roundrect
@@ -24006,6 +25160,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(U3B-+)")
+			(pintype "passive")
 			(uuid "2e7051d7-2e42-4f66-8e10-2792d4a56a5f")
 		)
 		(embedded_fonts no)
@@ -24119,9 +25274,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/ef05f9b0-4c10-4378-a666-01d07bb46f42")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24183,6 +25345,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-IN2M)")
+			(pintype "passive")
 			(uuid "70eff6ec-0de7-462c-b718-a953daa777bd")
 		)
 		(pad "2" smd roundrect
@@ -24191,6 +25354,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "55ce4a94-e87f-4f35-98cc-5eb0aa751100")
 		)
 		(embedded_fonts no)
@@ -24304,9 +25468,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/30a3a7a0-b4ae-4b50-9064-3353b3625e6a")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24368,6 +25539,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "9db354ef-9d15-4958-b791-6b539b490761")
 		)
 		(pad "2" smd roundrect
@@ -24376,6 +25548,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7A-+)")
+			(pintype "passive")
 			(uuid "1fe893b1-0105-45ed-b5a9-b73fc82ebaa3")
 		)
 		(embedded_fonts no)
@@ -24461,6 +25634,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -24472,6 +25646,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -24483,10 +25658,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/a215b48f-81a2-4c90-863d-d052f939058e")
+		(sheetname "/")
+		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24548,6 +25733,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(C18-Pad1)")
+			(pintype "passive")
 			(uuid "0a1bd7e4-e6a8-428d-b027-042b2338ae34")
 		)
 		(pad "2" smd roundrect
@@ -24556,6 +25742,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(U3A-+)")
+			(pintype "passive")
 			(uuid "394755ea-407a-4968-be60-e4712163dd99")
 		)
 		(embedded_fonts no)
@@ -24669,9 +25856,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/faed2c69-93d2-45fd-b066-8ca4327c6615")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24733,6 +25927,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C18-Pad1)")
+			(pintype "passive")
 			(uuid "8deeda18-f3ab-4106-8f35-90b350fe333d")
 		)
 		(pad "2" smd roundrect
@@ -24741,6 +25936,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "6a6bbdbc-0dfb-4c31-b800-4a6c0c3f1c46")
 		)
 		(embedded_fonts no)
@@ -24818,9 +26014,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/1db94c73-6fd8-422d-8291-ddc96c0a1c40")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24882,6 +26085,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D11-K)")
+			(pintype "passive")
 			(uuid "bdfba411-df44-40a9-8846-3c74c3e6075d")
 		)
 		(pad "2" smd roundrect
@@ -24890,6 +26094,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q1-B2)")
+			(pintype "passive")
 			(uuid "8f0ac64c-21f7-4122-b5aa-a4b03e9cd4d1")
 		)
 		(embedded_fonts no)
@@ -25003,9 +26208,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/9a711f17-c52b-4ea8-aac7-50b0ebf1ded0")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25067,6 +26279,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R53-Pad2)")
+			(pintype "passive")
 			(uuid "333fd432-fd7c-4385-8860-e68698ee8bec")
 		)
 		(pad "2" smd roundrect
@@ -25075,6 +26288,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D11-A)")
+			(pintype "passive")
 			(uuid "20462b1f-3d81-42bb-af09-568f65d605f6")
 		)
 		(embedded_fonts no)
@@ -25188,9 +26402,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/b3644e7c-0cda-43ef-88f7-0ce063a52912")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25252,6 +26473,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D13-K)")
+			(pintype "passive")
 			(uuid "fb6be77f-4d49-423b-a7b0-68d9300336e8")
 		)
 		(pad "2" smd roundrect
@@ -25260,6 +26482,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "97452555-9b72-410b-8819-baa5b081b12e")
 		)
 		(embedded_fonts no)
@@ -25373,9 +26596,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/287b722e-6e6d-40c4-a946-79861070a07f")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25437,6 +26667,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R23-Pad1)")
+			(pintype "passive")
 			(uuid "a4b1350c-b9b1-4df9-85f5-e1083f4e7fa7")
 		)
 		(pad "2" smd roundrect
@@ -25445,6 +26676,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D7-COM)")
+			(pintype "passive")
 			(uuid "5f78c803-c4b5-4a67-a9ad-5ef808046d05")
 		)
 		(embedded_fonts no)
@@ -25628,9 +26860,24 @@
 				)
 			)
 		)
+		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*")
 		(path "/b01e0f4f-f590-472b-a1fa-f4f2d933aa58")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
+			)
+			(unit
+				(name "B")
+				(pins "5" "6" "7")
+			)
+			(unit
+				(name "C")
+				(pins "8" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25780,6 +27027,7 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "Net-(R53-Pad2)")
+			(pintype "output")
 			(uuid "e585eee1-5da2-4c8e-8151-df756ecfa859")
 		)
 		(pad "2" thru_hole circle
@@ -25789,6 +27037,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U10A--)")
+			(pinfunction "-_2")
+			(pintype "input")
 			(uuid "7b279d66-9afc-4c94-b4ff-64cef5c983dd")
 		)
 		(pad "3" thru_hole circle
@@ -25798,6 +27048,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U10A-+)")
+			(pinfunction "+_3")
+			(pintype "input")
 			(uuid "afbd3237-ff36-4795-ab08-f53edc778e6e")
 		)
 		(pad "4" thru_hole circle
@@ -25807,6 +27059,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "-9V")
+			(pinfunction "V-_4")
+			(pintype "power_in")
 			(uuid "c8d80b18-8c9e-478e-b0a4-4cfca4c74b0c")
 		)
 		(pad "5" thru_hole circle
@@ -25816,6 +27070,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U10B-+)")
+			(pinfunction "+_5")
+			(pintype "input")
 			(uuid "52c044c1-bf9e-4889-98d0-46a5858d6304")
 		)
 		(pad "6" thru_hole circle
@@ -25825,6 +27081,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U10B--)")
+			(pinfunction "-_6")
+			(pintype "input")
 			(uuid "dad427a2-acd0-400a-afe6-d08545eee164")
 		)
 		(pad "7" thru_hole circle
@@ -25834,6 +27092,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(R62-Pad2)")
+			(pintype "output")
 			(uuid "eff3c2d6-5205-4b23-a984-072afe2f3bbf")
 		)
 		(pad "8" thru_hole circle
@@ -25843,6 +27102,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+9V")
+			(pinfunction "V+_8")
+			(pintype "power_in")
 			(uuid "ace7fffa-59bd-4873-a53b-8f1311cc466a")
 		)
 		(embedded_fonts no)
@@ -25956,9 +27217,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/e7efc533-8122-49b9-b9b8-de6c41c18984")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26020,6 +27288,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-IN1M)")
+			(pintype "passive")
 			(uuid "3bbd800e-cb3f-442d-a441-628c0d351c92")
 		)
 		(pad "2" smd roundrect
@@ -26028,6 +27297,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "6f825c91-eb3f-4c35-99e7-844e4924af8e")
 		)
 		(embedded_fonts no)
@@ -26129,9 +27399,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*DO?35*")
 		(path "/99bff54c-0a47-4db3-8f88-d45a517f17b1")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26308,6 +27585,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "+12V")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "3bf5c222-df26-4702-860c-705de9b2c76c")
 		)
 		(pad "2" thru_hole circle
@@ -26317,6 +27596,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D2-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "18b77d6b-6146-4296-a934-e215c37b93b7")
 		)
 		(embedded_fonts no)
@@ -26430,9 +27711,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/0a36b59f-9470-473f-8ac2-c5b77ee72308")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26494,6 +27782,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D12-K)")
+			(pintype "passive")
 			(uuid "23e29d6b-35ee-4eff-9665-6ec2014c63f3")
 		)
 		(pad "2" smd roundrect
@@ -26502,6 +27791,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R62-Pad2)")
+			(pintype "passive")
 			(uuid "706812b1-fb9b-4acc-82c8-9514a984cbd4")
 		)
 		(embedded_fonts no)
@@ -26615,9 +27905,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/0e8cb104-cd8c-4329-abc8-57ba3f3528ef")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26679,6 +27976,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U3B--)")
+			(pintype "passive")
 			(uuid "fc619338-6a23-4c68-af6f-50350b541d67")
 		)
 		(pad "2" smd roundrect
@@ -26687,6 +27985,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "8c1e657e-bf91-433c-a29d-ca9f8a711488")
 		)
 		(embedded_fonts no)
@@ -26800,9 +28099,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/0be96dd1-1f0e-4e52-bc38-736d272b6ffa")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26864,6 +28170,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C18-Pad1)")
+			(pintype "passive")
 			(uuid "b6185bd2-f2e3-47a2-8c4e-e20f124ec32e")
 		)
 		(pad "2" smd roundrect
@@ -26872,6 +28179,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D3-K1)")
+			(pintype "passive")
 			(uuid "9e5316f3-14ee-45c1-bf6e-4cebddf7614d")
 		)
 		(embedded_fonts no)
@@ -26988,6 +28296,14 @@
 		(path "/8f71613c-a820-4de2-b4c3-110c1a7e3ef1")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "7" "8" "13" "9" "10" "12" "11" "2" "3" "5" "4" "6" "A1" "1" "A2"
+					"A3" "A4" "23" "25" "14" "15" "16" "17" "18" "20" "19" "21" "22" "24"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27339,6 +28655,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-DREG)")
+			(pinfunction "DREG_1")
+			(pintype "power_out")
 			(uuid "64597a0a-1e2d-4faa-a03b-b87a10a82b0b")
 		)
 		(pad "2" smd roundrect
@@ -27347,6 +28665,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-BCLK)")
+			(pinfunction "BCLK_2")
+			(pintype "bidirectional")
 			(uuid "1a7f08ec-d339-4c5f-b46f-931f8a70fc2d")
 		)
 		(pad "3" smd roundrect
@@ -27355,6 +28675,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-FSYNC)")
+			(pinfunction "FSYNC_3")
+			(pintype "bidirectional")
 			(uuid "e05c3314-dae3-446f-aba0-7a5f5cf6eaff")
 		)
 		(pad "4" smd roundrect
@@ -27363,6 +28685,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-DOUT)")
+			(pinfunction "DOUT_4")
+			(pintype "bidirectional")
 			(uuid "f8740077-238b-4a55-a20c-33402fbbd727")
 		)
 		(pad "5" smd roundrect
@@ -27371,6 +28695,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-DIN)")
+			(pinfunction "DIN_5")
+			(pintype "input")
 			(uuid "cd4026f4-ff34-4ee9-83c8-972dffd5c403")
 		)
 		(pad "6" smd roundrect
@@ -27379,6 +28705,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+D3.3V")
+			(pinfunction "IOVDD_6")
+			(pintype "power_in")
 			(uuid "4d5f64d7-704a-4506-98db-1da70972c3c4")
 		)
 		(pad "7" smd roundrect
@@ -27387,6 +28715,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-SCL)")
+			(pinfunction "SCL_7")
+			(pintype "input")
 			(uuid "ac16d37c-1de3-4f98-b11f-058b0b78a514")
 		)
 		(pad "8" smd roundrect
@@ -27395,6 +28725,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-SDA)")
+			(pinfunction "SDA_8")
+			(pintype "bidirectional")
 			(uuid "6122fe8c-1aec-42f2-ae62-004914782383")
 		)
 		(pad "9" smd roundrect
@@ -27403,6 +28735,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-GPIO1)")
+			(pinfunction "GPIO1_9")
+			(pintype "bidirectional")
 			(uuid "c7fc9032-df19-47f2-bc54-73b1aab4185e")
 		)
 		(pad "10" smd roundrect
@@ -27411,6 +28745,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-GPIO2)")
+			(pinfunction "GPIO2_10")
+			(pintype "bidirectional")
 			(uuid "e27d99da-9a96-402b-907a-8441cbbf66e2")
 		)
 		(pad "11" smd roundrect
@@ -27419,6 +28755,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-GPO1)")
+			(pinfunction "GPO1_11")
+			(pintype "output")
 			(uuid "0fde00fb-1240-4505-b408-ca7597383879")
 		)
 		(pad "12" smd roundrect
@@ -27427,6 +28765,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-GPI1)")
+			(pinfunction "GPI1_12")
+			(pintype "input")
 			(uuid "1f0c4d0b-97a8-4c92-9624-151984b88957")
 		)
 		(pad "13" smd roundrect
@@ -27435,6 +28775,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "ADDR_13")
+			(pintype "input")
 			(uuid "ed1118e9-08cb-4987-b9b1-6d192f8bdbd9")
 		)
 		(pad "14" smd roundrect
@@ -27443,6 +28785,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U5-MICBIAS-Pad14)")
+			(pinfunction "MICBIAS_14")
+			(pintype "output+no_connect")
 			(uuid "87371760-b16d-4afd-a16e-4f920e11800c")
 		)
 		(pad "15" smd roundrect
@@ -27451,6 +28795,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-IN1P)")
+			(pinfunction "IN1P_15")
+			(pintype "input")
 			(uuid "e70e3625-b44b-4b2c-aba3-f4b1a3c818df")
 		)
 		(pad "16" smd roundrect
@@ -27459,6 +28805,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-IN1M)")
+			(pinfunction "IN1M_16")
+			(pintype "input")
 			(uuid "2f86bf7c-c9ec-4dc1-8e57-b79d2efd9d44")
 		)
 		(pad "17" smd roundrect
@@ -27467,6 +28815,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-IN2P)")
+			(pinfunction "IN2P_17")
+			(pintype "input")
 			(uuid "8cd7fd7b-f28f-4e31-b380-ed93ec8dcc8c")
 		)
 		(pad "18" smd roundrect
@@ -27475,6 +28825,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-IN2M)")
+			(pinfunction "IN2M_18")
+			(pintype "input")
 			(uuid "526137db-8675-4a85-a5a9-15dc3a076f6e")
 		)
 		(pad "19" smd roundrect
@@ -27483,6 +28835,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-OUT1M)")
+			(pinfunction "OUT1M_19")
+			(pintype "output")
 			(uuid "ecf42e69-47bb-447d-8433-8abad5137526")
 		)
 		(pad "20" smd roundrect
@@ -27491,6 +28845,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-OUT1P)")
+			(pinfunction "OUT1P_20")
+			(pintype "output")
 			(uuid "a87542cf-f4a8-43d3-8b71-7e9d9730ad54")
 		)
 		(pad "21" smd roundrect
@@ -27499,6 +28855,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-OUT2P)")
+			(pinfunction "OUT2P_21")
+			(pintype "output")
 			(uuid "329012c5-5e5c-4ec0-b8b2-0c89bf722283")
 		)
 		(pad "22" smd roundrect
@@ -27507,6 +28865,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-OUT2M)")
+			(pinfunction "OUT2M_22")
+			(pintype "output")
 			(uuid "0c1685e8-e95b-4b2c-87ce-2fe51024ff83")
 		)
 		(pad "23" smd roundrect
@@ -27515,6 +28875,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+A3.3V")
+			(pinfunction "AVDD_23")
+			(pintype "power_in")
 			(uuid "9512ac38-7d9a-4ee8-9490-6b3c6c4b86c9")
 		)
 		(pad "24" smd roundrect
@@ -27523,6 +28885,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-VREF)")
+			(pinfunction "VREF_24")
+			(pintype "passive")
 			(uuid "be7bcb3b-9af4-497d-a6a9-2cc412a5a851")
 		)
 		(pad "25" smd rect
@@ -27531,6 +28895,8 @@
 			(property pad_prop_heatsink)
 			(layers "F.Cu" "F.Mask")
 			(net "AGND")
+			(pinfunction "~_25")
+			(pintype "power_in")
 			(zone_connect 2)
 			(uuid "535243b0-782e-4e9b-a172-694fece94eba")
 		)
@@ -27617,6 +28983,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -27628,6 +28995,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -27639,10 +29007,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/aa7fb133-f548-4ab8-9421-875dab9b0365")
+		(sheetname "/")
+		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27704,6 +29082,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(U5-IN1P)")
+			(pintype "passive")
 			(uuid "e1ffc222-59e3-4591-8354-8fa4e889b8b3")
 		)
 		(pad "2" smd roundrect
@@ -27712,6 +29091,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(D7-COM)")
+			(pintype "passive")
 			(uuid "7b6acaa8-a7a3-4dd4-8524-27b92c56480f")
 		)
 		(embedded_fonts no)
@@ -27825,9 +29205,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/211aef8c-a7b9-4fbf-ab6b-68fcc7c72b08")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27889,6 +29276,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C44-Pad2)")
+			(pintype "passive")
 			(uuid "a9fb97f5-1083-422e-b7a2-e060b5ece3e7")
 		)
 		(pad "2" smd roundrect
@@ -27897,6 +29285,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8A--)")
+			(pintype "passive")
 			(uuid "bdf54526-75c8-4bd8-8641-157467d2e7bf")
 		)
 		(embedded_fonts no)
@@ -27974,9 +29363,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/ffb82d60-e50a-4928-8135-c44776266dc0")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28038,6 +29434,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D10-A)")
+			(pintype "passive")
 			(uuid "661e6bf2-b76c-473d-8d4d-6b8fb15b6ea1")
 		)
 		(pad "2" smd roundrect
@@ -28046,6 +29443,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q1-B1)")
+			(pintype "passive")
 			(uuid "474f6fbf-4ff6-4346-bac7-a156411864a3")
 		)
 		(embedded_fonts no)
@@ -28159,9 +29557,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/1ef8cac4-0e80-4766-abea-3dc4549f897c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28223,6 +29628,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U8C--)")
+			(pintype "passive")
 			(uuid "823b49d3-ff77-44b3-a582-33e8bfd99014")
 		)
 		(pad "2" smd roundrect
@@ -28231,6 +29637,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P0A)")
+			(pintype "passive")
 			(uuid "785d6f3a-b050-4c70-bde6-5a7e53f9b8de")
 		)
 		(embedded_fonts no)
@@ -28322,9 +29729,18 @@
 				)
 			)
 		)
+		(property ki_fp_filters "FH-2x10RG* PinSocket_2x10*")
 		(path "/a56bf838-0df1-4c73-9f33-2fdb1d7b31d4")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "5" "7" "9" "11" "13" "15" "17" "19" "2" "4" "6" "8" "10"
+					"12" "14" "16" "18" "20"
+				)
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28396,7 +29812,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(J2-Pin_1)")
+			(net "+12V")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "820bbc37-12ad-4ffc-874b-f5df40e8a3ce")
 		)
 		(pad "2" thru_hole circle
@@ -28406,6 +29824,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "3fa658e4-338c-4af5-9250-02106bbf4ed8")
 		)
 		(pad "3" thru_hole circle
@@ -28414,7 +29834,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(J2-Pin_1)")
+			(net "+12V")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
 			(uuid "6461a0ca-ad00-4359-95d4-238f03460e7b")
 		)
 		(pad "4" thru_hole circle
@@ -28424,6 +29846,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_4_4")
+			(pintype "passive")
 			(uuid "46068ea4-8bb8-4399-b71f-84e09d389747")
 		)
 		(pad "5" thru_hole circle
@@ -28432,7 +29856,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(J2-Pin_1)")
+			(net "+12V")
+			(pinfunction "Pin_5_5")
+			(pintype "passive")
 			(uuid "a4a0103e-2310-4d34-b8a5-492314f53e11")
 		)
 		(pad "6" thru_hole circle
@@ -28442,6 +29868,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_6_6")
+			(pintype "passive")
 			(uuid "77cc256e-edb3-4fdd-b2ae-29ba2d773169")
 		)
 		(pad "7" thru_hole circle
@@ -28450,7 +29878,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(J2-Pin_11)")
+			(net "+D3.3V")
+			(pinfunction "Pin_7_7")
+			(pintype "passive")
 			(uuid "5cece084-4cbc-44e4-9213-c77e24c39c17")
 		)
 		(pad "8" thru_hole circle
@@ -28460,6 +29890,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_8_8")
+			(pintype "passive")
 			(uuid "7d63bea6-ccbf-4253-89d4-f68296848c23")
 		)
 		(pad "9" thru_hole circle
@@ -28468,7 +29900,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(J2-Pin_11)")
+			(net "+D3.3V")
+			(pinfunction "Pin_9_9")
+			(pintype "passive")
 			(uuid "91e32162-f99a-4f9d-957b-733112da850e")
 		)
 		(pad "10" thru_hole circle
@@ -28478,6 +29912,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_10_10")
+			(pintype "passive")
 			(uuid "07f36d4d-6667-473d-a97a-e23ecbba0f30")
 		)
 		(pad "11" thru_hole circle
@@ -28486,7 +29922,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(J2-Pin_11)")
+			(net "+D3.3V")
+			(pinfunction "Pin_11_11")
+			(pintype "passive")
 			(uuid "93d485bb-abd5-4a90-bd3d-9aab45504976")
 		)
 		(pad "12" thru_hole circle
@@ -28496,6 +29934,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_12_12")
+			(pintype "passive")
 			(uuid "7ca32633-098f-44d5-8207-f404dbe74560")
 		)
 		(pad "13" thru_hole circle
@@ -28504,7 +29944,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(J2-Pin_13)")
+			(net "-12V")
+			(pinfunction "Pin_13_13")
+			(pintype "passive")
 			(uuid "40c198d6-98a3-44a2-aeed-cda6facdd86f")
 		)
 		(pad "14" thru_hole circle
@@ -28514,6 +29956,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_14_14")
+			(pintype "passive")
 			(uuid "5e38712b-80b0-4402-b5ea-40aac2997095")
 		)
 		(pad "15" thru_hole circle
@@ -28522,7 +29966,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(J2-Pin_13)")
+			(net "-12V")
+			(pinfunction "Pin_15_15")
+			(pintype "passive")
 			(uuid "673c459a-ed56-465d-b5e0-d015b54fb4c0")
 		)
 		(pad "16" thru_hole circle
@@ -28532,6 +29978,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_16_16")
+			(pintype "passive")
 			(uuid "be30da88-3099-4a75-bd4d-25042b8c89ef")
 		)
 		(pad "17" thru_hole circle
@@ -28540,7 +29988,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(J2-Pin_13)")
+			(net "-12V")
+			(pinfunction "Pin_17_17")
+			(pintype "passive")
 			(uuid "ad8c001b-5613-4560-8388-47dae0e1ecee")
 		)
 		(pad "18" thru_hole circle
@@ -28550,6 +30000,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_18_18")
+			(pintype "passive")
 			(uuid "749b0590-1700-4989-9e97-31add519426e")
 		)
 		(pad "19" thru_hole circle
@@ -28559,6 +30011,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+A3.3V")
+			(pinfunction "Pin_19_19")
+			(pintype "passive")
 			(uuid "ab682d3e-cf2c-4104-8317-f7ef3c3544f6")
 		)
 		(pad "20" thru_hole circle
@@ -28568,6 +30022,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pinfunction "Pin_20_20")
+			(pintype "passive")
 			(uuid "ceeceddd-ea09-43ef-9c91-888660f47a31")
 		)
 		(embedded_fonts no)
@@ -28634,9 +30090,24 @@
 				)
 			)
 		)
-		(path "/e1fa9aa5-ab7a-428b-87e9-16ceea863e57")
+		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*")
+		(path "/8e8c9319-19f3-4359-94b8-d43471edff30")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
+			)
+			(unit
+				(name "B")
+				(pins "5" "6" "7")
+			)
+			(unit
+				(name "C")
+				(pins "8" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28786,6 +30257,7 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "Net-(R9-Pad2)")
+			(pintype "output")
 			(uuid "2400643f-c443-4584-932a-216f4bd11215")
 		)
 		(pad "2" thru_hole circle
@@ -28795,6 +30267,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U3A--)")
+			(pinfunction "-_2")
+			(pintype "input")
 			(uuid "1964f5c5-55be-47c1-907d-d688d26b48ea")
 		)
 		(pad "3" thru_hole circle
@@ -28804,6 +30278,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U3A-+)")
+			(pinfunction "+_3")
+			(pintype "input")
 			(uuid "5fbf467b-00df-45a9-9701-38a7cc7d58f3")
 		)
 		(pad "4" thru_hole circle
@@ -28813,6 +30289,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "-9V")
+			(pinfunction "V-_4")
+			(pintype "power_in")
 			(uuid "692f8146-7f60-449a-a7ed-8076ef2ce71c")
 		)
 		(pad "5" thru_hole circle
@@ -28822,6 +30300,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U3B-+)")
+			(pinfunction "+_5")
+			(pintype "input")
 			(uuid "fccd8d8e-cf34-4625-88a1-c0f2fc834de4")
 		)
 		(pad "6" thru_hole circle
@@ -28831,6 +30311,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(U3B--)")
+			(pinfunction "-_6")
+			(pintype "input")
 			(uuid "44475a3f-a148-4fbf-80f3-08a6aa5522fa")
 		)
 		(pad "7" thru_hole circle
@@ -28840,6 +30322,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(R10-Pad2)")
+			(pintype "output")
 			(uuid "3e82204a-64d1-4f52-b3e1-5aec2713ee5f")
 		)
 		(pad "8" thru_hole circle
@@ -28849,6 +30332,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+9V")
+			(pinfunction "V+_8")
+			(pintype "power_in")
 			(uuid "309ccf65-da58-4eb2-8bb3-8cc155cba292")
 		)
 		(embedded_fonts no)
@@ -28962,9 +30447,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/5927adf4-6d81-4f09-b19b-de04047dd24b")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29026,6 +30518,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VREF_HALF")
+			(pintype "passive")
 			(uuid "f6940aca-3a26-4fd5-9f88-87dfd61dca30")
 		)
 		(pad "2" smd roundrect
@@ -29034,6 +30527,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "3343d9fd-c82b-412d-b922-ed82f8b1fe4d")
 		)
 		(embedded_fonts no)
@@ -29147,9 +30641,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/d3d544dc-b00c-4c44-9cb3-112ad092e71c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29211,6 +30712,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "33e6855b-c661-4863-af7a-06c10551b64e")
 		)
 		(pad "2" smd roundrect
@@ -29219,6 +30721,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U3A-+)")
+			(pintype "passive")
 			(uuid "26f06246-eb08-4ada-ad93-ba1105fb62d4")
 		)
 		(embedded_fonts no)
@@ -29304,6 +30807,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -29315,6 +30819,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -29326,10 +30831,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/868faa1d-d45f-472e-8c93-05861b0d96be")
+		(sheetname "/")
+		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29391,6 +30906,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(C58-Pad1)")
+			(pintype "passive")
 			(uuid "a2c1b19a-8d4a-4529-bc9f-142089fe564b")
 		)
 		(pad "2" smd roundrect
@@ -29399,6 +30915,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(U10A-+)")
+			(pintype "passive")
 			(uuid "876d3610-1e56-4382-b4b7-e1548af2fc24")
 		)
 		(embedded_fonts no)
@@ -29512,9 +31029,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/d90581b0-bf6b-4d19-bc8e-fdb0172f3294")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29576,6 +31100,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D9-K1)")
+			(pintype "passive")
 			(uuid "ff5f06c3-fb7f-4efb-ad12-2286067be1e9")
 		)
 		(pad "2" smd roundrect
@@ -29584,6 +31109,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "a350a90b-699b-482f-b318-16ddaaced012")
 		)
 		(embedded_fonts no)
@@ -29697,9 +31223,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/126848d0-42a3-4c2e-8edb-9a4404c78858")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29761,6 +31294,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U3A--)")
+			(pintype "passive")
 			(uuid "a9a944aa-894e-4b72-8eed-d8a502c68b21")
 		)
 		(pad "2" smd roundrect
@@ -29769,6 +31303,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "aa83804a-8127-4ec3-8dad-2b1233caa3cd")
 		)
 		(embedded_fonts no)
@@ -29882,9 +31417,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "DFN*1EP*3x3mm*P0.5mm*")
 		(path "/6707fc59-374f-479a-836f-4d17e5331cba")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "5" "7" "8" "11" "10" "9" "6" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30136,6 +31678,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+12V")
+			(pinfunction "IN_1")
+			(pintype "power_in")
 			(uuid "7ce3834a-7067-4769-82ec-e59469915325")
 		)
 		(pad "2" smd roundrect
@@ -30144,6 +31688,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+12V")
+			(pinfunction "IN_2")
+			(pintype "passive")
 			(uuid "9eedcee0-ceec-4b40-bcc9-680c44bed9a8")
 		)
 		(pad "3" smd roundrect
@@ -30152,6 +31698,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U2-EN{slash}UV)")
+			(pinfunction "EN/UV_3")
+			(pintype "input")
 			(uuid "287cac2b-c10d-4cf1-89b2-5854a8005785")
 		)
 		(pad "4" smd roundrect
@@ -30160,6 +31708,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U2-PG-Pad4)")
+			(pinfunction "PG_4")
+			(pintype "open_collector+no_connect")
 			(uuid "8230ccdb-2db5-4fdd-9429-bdafcb366974")
 		)
 		(pad "5" smd roundrect
@@ -30168,6 +31718,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "ILIM_5")
+			(pintype "passive")
 			(uuid "9677aceb-43ad-41dd-a564-0b267451e12e")
 		)
 		(pad "6" smd roundrect
@@ -30176,6 +31728,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "PGFB_6")
+			(pintype "input")
 			(uuid "055755bd-c8f6-475f-b489-087bee056e5a")
 		)
 		(pad "7" smd roundrect
@@ -30184,6 +31738,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U2-SET)")
+			(pinfunction "SET_7")
+			(pintype "passive")
 			(uuid "c9848197-f161-47e0-b5ee-edb69c41a7f4")
 		)
 		(pad "8" smd roundrect
@@ -30192,6 +31748,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "GND_8")
+			(pintype "power_in")
 			(uuid "e8cddbc0-ce2b-44ff-9c0d-7b26f22ac059")
 		)
 		(pad "9" smd roundrect
@@ -30200,6 +31758,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D2-A)")
+			(pinfunction "OUTS_9")
+			(pintype "input")
 			(uuid "92d3a68a-45d4-4a92-bf33-6c6f1aa39ec1")
 		)
 		(pad "10" smd roundrect
@@ -30208,6 +31768,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D2-A)")
+			(pinfunction "OUT_10")
+			(pintype "power_out")
 			(uuid "78b5e970-dcee-46ac-aa03-54e6dbacb6d3")
 		)
 		(pad "11" smd rect
@@ -30216,6 +31778,8 @@
 			(property pad_prop_heatsink)
 			(layers "F.Cu" "F.Mask")
 			(net "AGND")
+			(pinfunction "GND_11")
+			(pintype "passive")
 			(zone_connect 2)
 			(uuid "ae0764ba-537c-4bc0-afc8-97fd2767c0fd")
 		)
@@ -30318,9 +31882,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "D*DO?35*")
 		(path "/fb848495-6e84-4a7e-9442-6076db1b3773")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30497,6 +32068,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "Net-(D11-K)")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "66a860a5-0450-461a-9040-3a454ebd947d")
 		)
 		(pad "2" thru_hole circle
@@ -30506,6 +32079,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D11-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "afe9ea3c-52b9-4525-b03a-19aa4359912c")
 		)
 		(embedded_fonts no)
@@ -30619,9 +32194,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/9dad7530-096a-48aa-8a15-71a3a074007c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30683,6 +32265,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+D3.3V")
+			(pintype "passive")
 			(uuid "ed537772-2430-4e10-8615-b26a2938c4d1")
 		)
 		(pad "2" smd roundrect
@@ -30691,6 +32274,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-SCL)")
+			(pintype "passive")
 			(uuid "80e4af7e-b8ba-43a0-84d7-7107beff4713")
 		)
 		(embedded_fonts no)
@@ -30768,9 +32352,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/416f10a7-a317-40a7-886c-7bb8c59f57b4")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30832,6 +32423,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(J3-Pad2)")
+			(pintype "passive")
 			(uuid "aba9d627-c261-420c-b4ed-52c1e893d09a")
 		)
 		(pad "2" smd roundrect
@@ -30840,6 +32432,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-BCLK)")
+			(pintype "passive")
 			(uuid "5c27838a-93eb-4eeb-8ad7-949684779244")
 		)
 		(embedded_fonts no)
@@ -30953,9 +32546,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/58f5fc44-fea2-40ff-aeed-ea8d7e7539d7")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31017,6 +32617,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C43-Pad2)")
+			(pintype "passive")
 			(uuid "3cc51209-8c7b-4e23-b2d3-98db011838a6")
 		)
 		(pad "2" smd roundrect
@@ -31025,6 +32626,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C47-Pad2)")
+			(pintype "passive")
 			(uuid "dddbb36c-499e-4126-9344-5023cb56811d")
 		)
 		(embedded_fonts no)
@@ -31138,9 +32740,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/20fa0c7b-95bd-4254-be61-2da3944bfcf2")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31202,6 +32811,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VREF_HALF")
+			(pintype "passive")
 			(uuid "a68d4247-3788-408c-84df-29fd0ba740cb")
 		)
 		(pad "2" smd roundrect
@@ -31210,6 +32820,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "e022f9a7-d776-446d-8986-8a216dc75dee")
 		)
 		(embedded_fonts no)
@@ -31323,9 +32934,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/ed871a51-03b3-44e3-bbec-9ee7ba8bf2cd")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31387,6 +33005,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7C--)")
+			(pintype "passive")
 			(uuid "7f5eeeb6-886e-4dc1-b806-238b923a5da1")
 		)
 		(pad "2" smd roundrect
@@ -31395,6 +33014,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R41-Pad2)")
+			(pintype "passive")
 			(uuid "bb16c472-a8b4-4643-a597-cac9c376071f")
 		)
 		(embedded_fonts no)
@@ -31485,9 +33105,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Jack*")
 		(path "/01e2f486-9f96-41f2-9bd3-8c6219a423ec")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "S" "R" "T")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -31587,6 +33214,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D15-K1)")
+			(pintype "passive")
 			(uuid "26a17a3c-7688-477e-bfb6-052ac473debb")
 		)
 		(pad "RN" thru_hole oval
@@ -31604,6 +33232,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "6bac69fc-9182-4036-8fd2-8a6884502708")
 		)
 		(pad "T" thru_hole oval
@@ -31613,6 +33242,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D14-K1)")
+			(pintype "passive")
 			(uuid "69ea204a-65b1-4a5f-bbff-239db91d0df5")
 		)
 		(pad "TN" thru_hole oval
@@ -31703,9 +33333,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "*SOD-323*")
 		(path "/fab66853-ece3-43a4-b155-e61d8ca8f570")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31895,6 +33532,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D14-K1)")
+			(pinfunction "K1_1")
+			(pintype "passive")
 			(uuid "ebfb00d1-5f8f-4b42-a5b0-f9318d9f1e7c")
 		)
 		(pad "2" smd roundrect
@@ -31903,6 +33542,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pinfunction "K2_2")
+			(pintype "passive")
 			(uuid "3c035438-e490-4b43-8152-8a16c2b1ec98")
 		)
 		(embedded_fonts no)
@@ -32016,9 +33657,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/a7ff234a-216d-4d9a-89d4-4fff6e28580a")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32080,6 +33728,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C17-Pad1)")
+			(pintype "passive")
 			(uuid "0ff8c959-3b34-4362-a5a9-5227f6743a60")
 		)
 		(pad "2" smd roundrect
@@ -32088,6 +33737,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D4-K1)")
+			(pintype "passive")
 			(uuid "8b6649fa-08a7-4b33-a3f4-e1fab14ab1bc")
 		)
 		(embedded_fonts no)
@@ -32201,9 +33851,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/d550189b-6e3c-4bf4-af1d-eba05f7a2a80")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32265,6 +33922,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7A--)")
+			(pintype "passive")
 			(uuid "ae1c9bdd-ebc2-4147-83ba-3783f6a1d428")
 		)
 		(pad "2" smd roundrect
@@ -32273,6 +33931,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C47-Pad2)")
+			(pintype "passive")
 			(uuid "cfcb649e-5f34-41bd-9683-534260e9e931")
 		)
 		(embedded_fonts no)
@@ -32398,7 +34057,6 @@
 				)
 			)
 		)
-		(path "/dde333f5-939b-4eab-8025-39bf3bfa3d2a")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
 		(attr smd)
@@ -32631,9 +34289,32 @@
 				)
 			)
 		)
-		(path "/87677ff3-8cf4-4a33-9467-c3eb9d884bf9")
+		(property ki_fp_filters "SOIC*3.9x8.7mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm*")
+		(path "/87677ff3-8cf4-4a33-9467-c3eb9d884bfa")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
+			)
+			(unit
+				(name "B")
+				(pins "5" "6" "7")
+			)
+			(unit
+				(name "C")
+				(pins "10" "9" "8")
+			)
+			(unit
+				(name "D")
+				(pins "12" "13" "14")
+			)
+			(unit
+				(name "E")
+				(pins "4" "11")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32857,6 +34538,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(C47-Pad2)")
+			(pintype "output")
 			(uuid "d2ea0558-58be-4ac1-89a1-d66ed6607df7")
 		)
 		(pad "2" smd roundrect
@@ -32865,6 +34547,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7A--)")
+			(pinfunction "-_2")
+			(pintype "input")
 			(uuid "1730ab3a-39ae-4022-9078-7a41479f3453")
 		)
 		(pad "3" smd roundrect
@@ -32873,6 +34557,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7A-+)")
+			(pinfunction "+_3")
+			(pintype "input")
 			(uuid "c2491e75-4410-4621-8b84-9c48aa06929f")
 		)
 		(pad "4" smd roundrect
@@ -32881,6 +34567,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pinfunction "V+_4")
+			(pintype "power_in")
 			(uuid "49e89631-5797-4715-9a51-661109655487")
 		)
 		(pad "5" smd roundrect
@@ -32889,6 +34577,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VREF_HALF")
+			(pinfunction "+_5")
+			(pintype "input")
 			(uuid "e8df85fc-e135-4be2-bc9d-b1fecae74a83")
 		)
 		(pad "6" smd roundrect
@@ -32897,6 +34587,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7B--)")
+			(pinfunction "-_6")
+			(pintype "input")
 			(uuid "b53c26bb-5e74-414f-89bd-e8ee54507fcb")
 		)
 		(pad "7" smd roundrect
@@ -32905,6 +34597,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U9-P1A)")
+			(pintype "output")
 			(uuid "a6dd14c5-7d13-4329-a03a-c560d4f1b58d")
 		)
 		(pad "8" smd roundrect
@@ -32913,6 +34606,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R41-Pad2)")
+			(pintype "output")
 			(uuid "eadc8d1d-3855-498b-8558-0e84982c004f")
 		)
 		(pad "9" smd roundrect
@@ -32921,6 +34615,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7C--)")
+			(pinfunction "-_9")
+			(pintype "input")
 			(uuid "26b1649f-005b-4e1d-9e3f-d85cc7269583")
 		)
 		(pad "10" smd roundrect
@@ -32929,6 +34625,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7C-+)")
+			(pinfunction "+_10")
+			(pintype "input")
 			(uuid "f47c4ad6-92da-43ae-9843-bb57bee77e60")
 		)
 		(pad "11" smd roundrect
@@ -32937,6 +34635,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pinfunction "V-_11")
+			(pintype "power_in")
 			(uuid "10efb93f-326d-46e3-88b0-d78fd0e32761")
 		)
 		(pad "12" smd roundrect
@@ -32945,6 +34645,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U5-VREF)")
+			(pinfunction "+_12")
+			(pintype "input")
 			(uuid "da9fd939-0c18-448f-8439-7671d6ff07b0")
 		)
 		(pad "13" smd roundrect
@@ -32953,6 +34655,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7D--)")
+			(pinfunction "-_13")
+			(pintype "input")
 			(uuid "b7739a24-1ea8-4371-81f1-ecc6b1ca177c")
 		)
 		(pad "14" smd roundrect
@@ -32961,6 +34665,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U7D--)")
+			(pintype "output")
 			(uuid "7ccca12a-e381-497c-a2e1-1232cf2503aa")
 		)
 		(embedded_fonts no)
@@ -33089,6 +34794,12 @@
 		(path "/0b9f0fd4-485d-41f9-818e-ff1f48ed7af1")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33150,6 +34861,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D2-A)")
+			(pintype "passive")
 			(uuid "abccbe07-4c4c-4fd2-ab5d-a24aa4f7b3fc")
 		)
 		(pad "2" smd roundrect
@@ -33158,6 +34870,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "419960ea-a8df-48c1-9714-d1e39c649b19")
 		)
 		(embedded_fonts no)
@@ -33235,9 +34948,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
 		(path "/314ae61d-6b1d-41fd-9cae-fa4067f1562b")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33299,6 +35019,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(R41-Pad2)")
+			(pintype "passive")
 			(uuid "b7477d84-4698-4229-b333-4a39c6bdb6be")
 		)
 		(pad "2" smd roundrect
@@ -33307,6 +35028,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(D9-K1)")
+			(pintype "passive")
 			(uuid "c4c57307-4df7-4be2-b849-82782437de49")
 		)
 		(embedded_fonts no)
@@ -33428,9 +35150,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/bba8f319-982d-4e20-afb5-555e9a5ba877")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33493,6 +35222,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "d1d1ed18-2925-4844-afec-a44c8230c6eb")
 		)
 		(pad "2" smd roundrect
@@ -33501,6 +35231,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "e4ba53ed-82e6-4f82-9888-be5f158fbd14")
 		)
 		(embedded_fonts no)
@@ -33622,9 +35353,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/7eb3b9ea-2a0c-4622-83cd-48791369411c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33687,6 +35425,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "c0681bef-af6f-425f-a101-7d6d73042c70")
 		)
 		(pad "2" smd roundrect
@@ -33695,6 +35434,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "c6716d65-2719-4014-a8f7-0a7193b27b8e")
 		)
 		(embedded_fonts no)
@@ -33816,9 +35556,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "CP_*")
 		(path "/621b62c4-2b8d-4ab4-a541-f48e02b1ae8a")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33881,6 +35628,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "af6fff87-2f76-412c-89d8-92a67b7e1359")
 		)
 		(pad "2" smd roundrect
@@ -33889,6 +35637,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "2897394f-de1d-419c-9dce-efa93e43e347")
 		)
 		(embedded_fonts no)
@@ -34010,9 +35759,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "CP_*")
 		(path "/8a021cf8-08d6-4b03-b4b3-dc0479d7e78c")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34075,6 +35831,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "534fc008-3054-4dc6-a154-df877ee2178c")
 		)
 		(pad "2" smd roundrect
@@ -34083,6 +35840,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(D1-K)")
+			(pintype "passive")
 			(uuid "9ea3d0c7-dd34-4e48-80d6-3dc77d881139")
 		)
 		(embedded_fonts no)
@@ -34204,9 +35962,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/c32622c7-c5f0-4d81-9cb5-badd5fc6ae61")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34269,6 +36034,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "c8f9cb11-6914-4f20-b5e6-17cb115de5e1")
 		)
 		(pad "2" smd roundrect
@@ -34277,6 +36043,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "7912d84c-7964-4947-ab90-5e0303f47885")
 		)
 		(embedded_fonts no)
@@ -34398,9 +36165,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/4d12a7c7-6b65-4aaa-ae34-03a872f131bd")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34462,7 +36236,8 @@
 			(size 0.9 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "+D3.3V")
+			(net "+A3.3V")
+			(pintype "passive")
 			(uuid "1ef63465-0c4b-462c-85da-34b4f447ed20")
 		)
 		(pad "2" smd roundrect
@@ -34471,6 +36246,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "c1ec2584-fa0b-48c5-b354-c75090309a80")
 		)
 		(embedded_fonts no)
@@ -34592,9 +36368,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/03b12a78-57ff-4798-ba6f-190bad16cc28")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34657,6 +36440,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "b881508c-b36b-4b66-a8c0-403ad86c420e")
 		)
 		(pad "2" smd roundrect
@@ -34665,6 +36449,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "51a99f77-21c7-41c0-a0e0-d8bba13ae32e")
 		)
 		(embedded_fonts no)
@@ -34786,9 +36571,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/494ffa64-7053-4cd7-afcf-a1cb526f0aea")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34851,6 +36643,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+D3.3V")
+			(pintype "passive")
 			(uuid "b4f77c4e-fcba-4e1d-9acc-7360a07efe14")
 		)
 		(pad "2" smd roundrect
@@ -34859,6 +36652,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "a81d0f39-571e-43b6-b49d-3a72d1f4fbd8")
 		)
 		(embedded_fonts no)
@@ -34980,9 +36774,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "CP_*")
 		(path "/50a070db-00c2-455e-b809-84acf8076879")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35045,6 +36846,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "+12V")
+			(pintype "passive")
 			(uuid "841eb537-9886-4f08-8335-1d0effba0cc8")
 		)
 		(pad "2" smd roundrect
@@ -35053,6 +36855,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "76c31199-942a-43f4-9515-d724cadd96a4")
 		)
 		(embedded_fonts no)
@@ -35174,9 +36977,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/8daf4598-74d2-4304-b03c-7dca0c2ec92b")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35239,6 +37049,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+A3.3V")
+			(pintype "passive")
 			(uuid "de83d85a-e419-4c03-879b-d5a822db6e2c")
 		)
 		(pad "2" smd roundrect
@@ -35247,6 +37058,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "36f88799-6112-41e9-97e8-44e51d46eee0")
 		)
 		(embedded_fonts no)
@@ -35368,9 +37180,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/9fa93b4e-1fe2-4783-a760-bfe92b894a60")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35433,6 +37252,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "660c365d-1e47-4686-9b54-151dfe69fdba")
 		)
 		(pad "2" smd roundrect
@@ -35441,6 +37261,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "7914d886-c1fb-4527-9023-9db34faa7025")
 		)
 		(embedded_fonts no)
@@ -35562,9 +37383,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/0294932f-95ed-4339-827d-5aca23db1b64")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35627,6 +37455,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+12V")
+			(pintype "passive")
 			(uuid "aa9cc81d-8d2d-420e-b927-a7572ae3b297")
 		)
 		(pad "2" smd roundrect
@@ -35635,6 +37464,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "216d27c4-4efc-47e0-a3f9-18617913e97a")
 		)
 		(embedded_fonts no)
@@ -35756,7 +37586,6 @@
 				(justify mirror)
 			)
 		)
-		(path "/4685a4d5-dc87-45b5-bbfc-00e00f648592")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
 		(attr smd)
@@ -35950,9 +37779,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/8c6ec694-375d-421d-93b5-5bcbd4baff14")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36015,6 +37851,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+A3.3V")
+			(pintype "passive")
 			(uuid "ab79d60c-6637-4e04-8a48-c39c6a20bcb8")
 		)
 		(pad "2" smd roundrect
@@ -36023,6 +37860,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "7470e762-c824-4873-97a2-ab3c6ac33d23")
 		)
 		(embedded_fonts no)
@@ -36144,9 +37982,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/282a2a21-d9ba-4aee-b676-a63b0746e9bc")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36209,6 +38054,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "15bed1cd-b968-47b7-b584-1f15906ceccf")
 		)
 		(pad "2" smd roundrect
@@ -36217,6 +38063,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "bc7180a9-1276-4fc3-a8fe-7d940ca42bf8")
 		)
 		(embedded_fonts no)
@@ -36338,9 +38185,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "CP_*")
 		(path "/a354d9d0-e477-4879-85b3-8d68bcf698c9")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36403,6 +38257,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "aef3ecb2-9ff2-4e03-93ef-edda99a6e849")
 		)
 		(pad "2" smd roundrect
@@ -36411,6 +38266,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "20745386-0457-4918-a190-b717600a4883")
 		)
 		(embedded_fonts no)
@@ -36532,9 +38388,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/0c8cf913-415e-4498-9162-e8201a8ba0d1")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36597,6 +38460,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "01d0d1a9-2216-4231-b268-fadb5146297c")
 		)
 		(pad "2" smd roundrect
@@ -36605,6 +38469,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "19e7c3df-33fd-48c4-8d18-73e1db823bf4")
 		)
 		(embedded_fonts no)
@@ -36726,9 +38591,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/68bd0d7c-719a-4977-aff5-3a9593c7c0c4")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36791,6 +38663,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "d4174510-b05d-4f1f-b502-9b02beae2c91")
 		)
 		(pad "2" smd roundrect
@@ -36799,6 +38672,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "ea92c08d-59e6-40fa-99fc-c5731ed46f45")
 		)
 		(embedded_fonts no)
@@ -36920,9 +38794,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/7a67ca40-060e-41ab-9baf-45512e103c64")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36985,6 +38866,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+A3.3V")
+			(pintype "passive")
 			(uuid "3e974d60-1bd4-49ea-a253-f82b33394b55")
 		)
 		(pad "2" smd roundrect
@@ -36993,6 +38875,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "d98bc718-75cb-45d5-8d23-18bf695aa3d4")
 		)
 		(embedded_fonts no)
@@ -37114,9 +38997,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/87926059-0225-43f4-86e0-d4f923c4dd27")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37179,6 +39069,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+12V")
+			(pintype "passive")
 			(uuid "fe4adfdc-dcd1-405d-b51f-d32c4622464c")
 		)
 		(pad "2" smd roundrect
@@ -37187,6 +39078,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "0954bf58-a679-4567-ac98-4c50697c1403")
 		)
 		(embedded_fonts no)
@@ -37308,9 +39200,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/53bd834d-f4f5-49b4-a535-6ac96874c64e")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37373,6 +39272,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "4dfe4acd-537d-49c8-bc99-feb118cdd508")
 		)
 		(pad "2" smd roundrect
@@ -37381,6 +39281,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "-12V")
+			(pintype "passive")
 			(uuid "d96af348-d6f6-41a3-8d3c-b869005e7645")
 		)
 		(embedded_fonts no)
@@ -37502,9 +39403,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/a66442fb-3e82-4a29-8411-8600f12b25da")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37567,6 +39475,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "779de3f0-70c2-4ca6-a7a9-1b512d526ee3")
 		)
 		(pad "2" smd roundrect
@@ -37575,6 +39484,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "ad26a512-de88-4e5a-a12b-c1bde500d75d")
 		)
 		(embedded_fonts no)
@@ -37696,9 +39606,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/35816505-5476-4855-8639-0e13fe98ab5d")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37761,6 +39678,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "5873fdf2-2691-49a0-9c16-d88066971e78")
 		)
 		(pad "2" smd roundrect
@@ -37769,6 +39687,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "03c80ec6-c95b-4327-9d11-c115563e6724")
 		)
 		(embedded_fonts no)
@@ -37890,9 +39809,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/ecf6caa7-bc1d-4a3b-9527-30d2b47a62b7")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37955,6 +39881,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "-12V")
+			(pintype "passive")
 			(uuid "7d8d3f89-4c4c-4d7d-a9db-e50f56f39a9c")
 		)
 		(pad "2" smd roundrect
@@ -37963,6 +39890,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "267d4d5c-4705-4153-afe3-38f20b654b9e")
 		)
 		(embedded_fonts no)
@@ -38084,9 +40012,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/7cfbeecd-0cc5-49b2-a97c-ca6c5ae0a468")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38149,6 +40084,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+12V")
+			(pintype "passive")
 			(uuid "957ed101-d2af-40d1-90a6-ad4cdbfb0653")
 		)
 		(pad "2" smd roundrect
@@ -38157,6 +40093,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "7707ba28-7db2-4fb6-b163-1e503e8acbc9")
 		)
 		(embedded_fonts no)
@@ -38278,9 +40215,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/64f3ccc5-8a6c-4880-a3a9-0a13650e8478")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38343,6 +40287,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "fc349899-19b9-4ea6-a41a-b7718a8783c3")
 		)
 		(pad "2" smd roundrect
@@ -38351,6 +40296,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "289dcc60-cf78-4299-a991-f711dd2d9044")
 		)
 		(embedded_fonts no)
@@ -38472,7 +40418,6 @@
 				(justify mirror)
 			)
 		)
-		(path "/bc8c1a51-5ea7-4bfb-b32f-c15d1ba89c7e")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
 		(attr smd)
@@ -38666,9 +40611,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/c64103a7-4d77-4936-8921-bf200a3b89d9")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38731,6 +40683,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+D3.3V")
+			(pintype "passive")
 			(uuid "0ffcf841-178b-455e-97a0-3bcf8c9789fa")
 		)
 		(pad "2" smd roundrect
@@ -38739,6 +40692,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "85d9a32d-1d21-4f19-b617-b5ed61c9972f")
 		)
 		(embedded_fonts no)
@@ -38860,7 +40814,6 @@
 				(justify mirror)
 			)
 		)
-		(path "/0ff95efe-8f2d-48f5-9f5c-0fcd1bcf4221")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
 		(attr smd)
@@ -39054,9 +41007,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/49589c7e-de91-4d89-a6a2-ee0ca65b3409")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39119,6 +41079,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "407b4cf9-5850-42e8-ad0d-fbcc9e84b126")
 		)
 		(pad "2" smd roundrect
@@ -39127,6 +41088,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "91a30e7a-3e59-4466-b44a-3076efe934ac")
 		)
 		(embedded_fonts no)
@@ -39248,7 +41210,6 @@
 				(justify mirror)
 			)
 		)
-		(path "/c0d654c6-606a-4f74-bd04-0fe557fb19b9")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
 		(attr smd)
@@ -39442,9 +41403,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/d9546152-98b7-4701-9bfc-ffbe912e800d")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39507,6 +41475,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+A3.3V")
+			(pintype "passive")
 			(uuid "c50bda35-c369-47e8-a005-ef42d27ffb7a")
 		)
 		(pad "2" smd roundrect
@@ -39515,6 +41484,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "046dd503-14eb-4c64-9b31-71fcb36009bf")
 		)
 		(embedded_fonts no)
@@ -39636,9 +41606,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "CP_*")
 		(path "/ceb3b396-9cfe-480e-99c9-f4fa95705963")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39701,6 +41678,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "Net-(D2-A)")
+			(pintype "passive")
 			(uuid "ff9de1fa-cc51-44d8-9b86-d25fb2ae9444")
 		)
 		(pad "2" smd roundrect
@@ -39709,6 +41687,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "eb2c53ab-df7f-4816-90c4-e2a1196cc204")
 		)
 		(embedded_fonts no)
@@ -39830,9 +41809,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/d9168614-04a6-4fa5-b55c-f7fd8cdf9d79")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39895,6 +41881,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "-9V")
+			(pintype "passive")
 			(uuid "7039b590-371b-434f-b5d0-7229e062371d")
 		)
 		(pad "2" smd roundrect
@@ -39903,6 +41890,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "2083838f-9a84-4ecf-a23c-93eb3c9dd282")
 		)
 		(embedded_fonts no)
@@ -40024,9 +42012,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/9d9d04a7-db2e-4ce9-b3b4-dfb248c82457")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40089,6 +42084,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+9V")
+			(pintype "passive")
 			(uuid "caee804d-b0d5-44ce-b773-7baf21ed1619")
 		)
 		(pad "2" smd roundrect
@@ -40097,6 +42093,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "1c5950de-0896-4a18-892c-ce9ba7eedc14")
 		)
 		(embedded_fonts no)
@@ -40218,7 +42215,6 @@
 				(justify mirror)
 			)
 		)
-		(path "/54747822-3427-4f36-bfa9-7a793cffd24e")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
 		(attr smd)
@@ -40412,7 +42408,6 @@
 				(justify mirror)
 			)
 		)
-		(path "/6ba675e8-a63c-4f88-9044-b7b0be994568")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
 		(attr smd)
@@ -40606,9 +42601,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "CP_*")
 		(path "/e75bc234-77a5-42b8-b572-bdde44479444")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40671,6 +42673,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "+A3.3V")
+			(pintype "passive")
 			(uuid "c8562e6c-71d2-40ef-8bc5-f17e34f6d2d3")
 		)
 		(pad "2" smd roundrect
@@ -40679,6 +42682,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.217391)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "f0407634-901a-468b-aac8-fb7975aa0e58")
 		)
 		(embedded_fonts no)
@@ -40800,9 +42804,16 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/a2931ba7-a70f-4ede-95b7-823bceb5fdeb")
 		(sheetname "/")
 		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40865,6 +42876,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+D3.3V")
+			(pintype "passive")
 			(uuid "d79f7dad-723f-451a-965e-6f07cd1ca38b")
 		)
 		(pad "2" smd roundrect
@@ -40873,6 +42885,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "AGND")
+			(pintype "passive")
 			(uuid "bfe21fd0-eddb-4506-8a36-2425cbd049d0")
 		)
 		(embedded_fonts no)
