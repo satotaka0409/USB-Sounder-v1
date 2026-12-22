@@ -25,8 +25,9 @@ bool init(Status *status, bool mono) {
     if (!wr(kDevMiscCfg, kSleepEnz | kSleepExitVrefEn)) return false;
     board::delay_ms(kConfigWaitMs);
 
-    // 2. 基準電圧 (VREF = 1.375V)
+    // 2. 基準電圧 (VREF = 1.375V)、入力結合コンデンサの急速充電時間
     bool ok = wr(kVrefMicbiasCfg, kVrefFscale1p375V);
+    ok &= wr(kMiscCfg1, kMiscCfg1Default | kIncapQchg50ms);
 
     // 3. クロック / ASI 設定
     if (kControllerMode) {
@@ -44,9 +45,9 @@ bool init(Status *status, bool mono) {
     ok &= wr(kPasiCfg0, kPasiFormatI2s | kPasiWlen32);
     ok &= wr(kPasiRxCh2Cfg, kPasiRxChEn | (mono ? kPasiRxCh2SlotMono : kPasiRxCh2SlotStereo));
 
-    // 4. 入出力設定: 入力はシングルエンド、出力 OUT1/OUT2 は DAC の差動出力
-    ok &= wr(kAdcCh1Cfg0, kAdcInSingleEnded);
-    ok &= wr(kAdcCh2Cfg0, kAdcInSingleEnded);
+    // 4. 入出力設定: 入力はシングルエンド (40kΩ)、出力 OUT1/OUT2 は DAC の差動出力
+    ok &= wr(kAdcCh1Cfg0, kAdcInSingleEnded | kAdcImp40k);
+    ok &= wr(kAdcCh2Cfg0, kAdcInSingleEnded | kAdcImp40k);
     ok &= wr(kOut1xCfg0, kOutSrcDac | kOutCfgDifferential);
     ok &= wr(kOut2xCfg0, kOutSrcDac | kOutCfgDifferential);
     if (!ok) return false;

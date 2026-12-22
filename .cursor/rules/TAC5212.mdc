@@ -26,6 +26,7 @@ TAC5212 はアナログ基板の U5。回路の正は `Circuit/USB-Sounder-v1_an
 - I2C アドレス (7bit): ADDR ピンで決まる。GND 直結=0x50 / 4.7kΩ pull-down=0x51 / 22kΩ pull-up (AVDD)=0x52 / 4.7kΩ pull-up (AVDD)=0x53。MCP4651 (0x28) とは衝突しない。
 - 電源: AVDD は +A3.3V、IOVDD は +D3.3V。チップの GND パッドは AGND (アナログ基板)。
 - 入力はシングルエンド。IN1P / IN2P に信号を入れ、IN1M / IN2M は 4.7µF で AGND。経路は [USB-Sounder.mdc](./USB-Sounder.mdc) の「アナログ基板」。
+- 入力インピーダンスは 40kΩ (`ADC_CHx_IMP` = 2)。結合コンデンサ C39/C40 (4.7µF) が MLCC (X7R) なので、コンデンサにかかる信号電圧を減らして歪みを抑える (5kΩ のままだと 20Hz で信号の約 30% がかかる)。低域カットオフは約 0.8Hz。4.7µF を充電するため `INCAP_QCHG` (MISC_CFG1 0x05 bit7:6) は 50ms にする。
 - 制御インタフェースは I2C (I2C1, 400kHz)。SPI の SDA_PICO/SCL_SCLK/GPO1_POCI/GPI1_CSZ のうち I2C は自動判別される。
 - I2C はスリープ復帰後 2ms 待ってからアクセスし、係数/チャンネル設定は 10ms 待つ (データシート 7.4.2)。
 

@@ -39,6 +39,8 @@ alwaysApply: true
   - `.cursor/rules/GAME.mdc`
 - コードのコメント規約 (メソッドと引数・戻り値のコメント)
   - `.cursor/rules/コーディング規約.mdc`
+- SoC 基板 PCB を回路図と同期させる手順 (J7 OLED のジャンパ R43〜R50)
+  - `.cursor/rules/SoC基板PCB同期.mdc`
 
 ## AIへの依頼テンプレート
 

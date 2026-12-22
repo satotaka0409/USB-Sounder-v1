@@ -18,6 +18,7 @@ constexpr bool kControllerMode = true;
 enum Reg : std::uint8_t {
     kSwReset = 0x01,
     kDevMiscCfg = 0x02,
+    kMiscCfg1 = 0x05,
     kGpio1Cfg0 = 0x0A,
     kGpiCfg = 0x0D,
     kIntfCfg0 = 0x0F,
@@ -45,6 +46,11 @@ constexpr std::uint8_t kSwResetBit = 1u << 0;
 // DEV_MISC_CFG (0x02)。AVDD_MODE (bit2) / IOVDD_IO_MODE (bit1) は 0 のまま = AVDD・IOVDD とも 3.3V 動作
 constexpr std::uint8_t kSleepEnz = 1u << 0;           // 1=スリープ解除
 constexpr std::uint8_t kSleepExitVrefEn = 1u << 3;    // 復帰時に VREF も有効化
+
+// MISC_CFG1 (0x05): bit7:6 = INCAP_QCHG (入力結合コンデンサの急速充電時間、内部 800Ω)。
+// 結合コンデンサ C39/C40 は 4.7µF (τ ≈ 3.8ms) なので 50ms にする。bit5:2 は初期値 (0x15 の SHDN_CFG / DREG_KA_TIME) のまま
+constexpr std::uint8_t kMiscCfg1Default = 0x15;
+constexpr std::uint8_t kIncapQchg50ms = 3u << 6;
 
 // VREF_MICBIAS_CFG (0x4D): bit1:0 = VREF_FSCALE (0 = 2.75V 既定, 1 = 2.5V, 2 = 1.375V)。
 // VREF は U7D でバッファして MCP4651 (VDD 3.3V、端子電圧 0〜3.3V) のバイアスにしているため、
@@ -87,8 +93,10 @@ constexpr std::uint8_t kFsMode48kFamily = 0u << 0;
 // BCLK/FSYNC 比 (64 = 2ch x 32bit)
 constexpr std::uint16_t kBclkFsRatio = 64;
 
-// ADC_CHx_CFG0 (0x50/0x55): bit7:6 = INSRC
+// ADC_CHx_CFG0 (0x50/0x55): bit7:6 = INSRC, bit5:4 = IMP (0 = 5kΩ 既定, 1 = 10kΩ, 2 = 40kΩ)
+// 結合コンデンサ C39/C40 は MLCC (X7R) なので、入力インピーダンスを 40kΩ にしてコンデンサにかかる信号電圧を減らし、歪みを抑える
 constexpr std::uint8_t kAdcInSingleEnded = 1u << 6;
+constexpr std::uint8_t kAdcImp40k = 2u << 4;
 
 // OUT1x/OUT2x_CFG0 (0x64/0x6B): bit7:5 = SRC, bit4:2 = CFG
 constexpr std::uint8_t kOutSrcDac = 1u << 5;

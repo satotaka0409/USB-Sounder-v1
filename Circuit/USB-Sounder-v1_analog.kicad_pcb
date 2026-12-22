@@ -89,203 +89,6 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "USB-Sounder:WIMA_MKS2_L7.2_W11.0_P5.00mm"
-		(layer "F.Cu")
-		(uuid "0314f17e-0880-4f20-b76a-a92188abc96f")
-		(at 152 78)
-		(descr "WIMA MKS2 metallized PET film capacitor, 63VDC 4.7uF (MKS2C044701O00). Body L7.2 x W11 x H18mm, pin pitch 5.00mm, pin 0.5mm dia, hole 0.80mm. Pin 1 at (0,0); pin 2 at (5.00,0).")
-		(tags "capacitor film WIMA MKS2 radial 5.00mm 7.2x11 MKS2C044701O00")
-		(property "Reference" "C55"
-			(at 2.5 -6.75 0)
-			(layer "F.Fab")
-			(uuid "7d233a4d-67cb-4654-be2e-092f56fe1a97")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "4.7u"
-			(at 2.5 6.75 0)
-			(layer "F.Fab")
-			(uuid "739f8118-c4fe-4c71-ab00-5e821a91b0dc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8ed98a63-d4c4-462c-8376-4df7ce966db0")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "WIMA MKS2 4.7uF 63VDC 10% metallized PET film capacitor, 7.2 x 11 x 18mm, pitch 5mm. Audio coupling."
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c42d10d0-e765-43eb-9ee0-20f649301d27")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "WIMA"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b63ba50f-ae09-42d3-b62d-078b89e95d7e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "MKS2C044701O00KSSD"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c4ee9dc7-f1cb-4ca3-84f7-e099086bae8c")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "31bbbe4f-8706-46d9-b2a7-6b72fe707ebe")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/5cafaa29-b774-4761-9d15-5e5d6d605247")
-		(sheetname "/")
-		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.22 -5.62)
-			(end 6.22 -5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "65dbc56e-61e1-433b-9d36-36b255769cc8")
-		)
-		(fp_line
-			(start -1.22 5.62)
-			(end -1.22 -5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "25f176c7-2afb-43b7-86e5-ab2e0949b98a")
-		)
-		(fp_line
-			(start 6.22 -5.62)
-			(end 6.22 5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6a876c66-47e8-4796-bb20-f55fab0be1d4")
-		)
-		(fp_line
-			(start 6.22 5.62)
-			(end -1.22 5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "dfc79877-5738-4a7f-a565-b4c27089087b")
-		)
-		(fp_rect
-			(start -1.35 -5.75)
-			(end 6.35 5.75)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "17dd60ba-e568-4cbf-8fa4-abca27499823")
-		)
-		(fp_rect
-			(start -1.1 -5.5)
-			(end 6.1 5.5)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "8a690f2a-a079-43b6-a89f-26c647a5be4a")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
-			(layer "F.Fab")
-			(uuid "23fad464-2445-40cf-98bc-7b50425fffa4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole rect
-			(at 0 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(C47-Pad2)")
-			(uuid "52dc06dd-0293-42ba-90c3-469284cd4b16")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(C55-Pad2)")
-			(uuid "782984dc-c4af-4a3c-bcd2-4070aef3bf66")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L7.2mm_W11.0mm_P5.00mm_FKS2_FKP2_MKS2_MKP2.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "0365190a-7cc8-45aa-8202-e8209d0d604e")
@@ -979,203 +782,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "USB-Sounder:WIMA_MKS2_L7.2_W7.2_P5.00mm"
-		(layer "F.Cu")
-		(uuid "07ce01c8-7a50-40c2-bd6f-3db98829c5df")
-		(at 146.5 116.5)
-		(descr "WIMA MKS2 metallized PET film capacitor, 63VDC 2.2uF (MKS2C042201K00). Body L7.2 x W7.2 x H13mm, pin pitch 5.00mm, pin 0.5mm dia, hole 0.80mm. Pin 1 at (0,0); pin 2 at (5.00,0).")
-		(tags "capacitor film WIMA MKS2 radial 5.00mm 7.2x7.2 MKS2C042201K00")
-		(property "Reference" "C62"
-			(at 2.5 -4.85 0)
-			(layer "F.Fab")
-			(uuid "90ab6fc6-b13d-443e-becb-1af0c07c33c0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "2.2u"
-			(at 2.5 4.85 0)
-			(layer "F.Fab")
-			(uuid "822256b9-8dd9-469d-8421-4937fff66723")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "720579a5-e20a-43d0-9dd9-b358d4f558df")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "WIMA MKS2 2.2uF 63VDC 10% metallized PET film capacitor, 7.2 x 7.2 x 13mm, pitch 5mm. Audio coupling."
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f543eb10-00bb-4755-ac8f-b10fdca65d4b")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "WIMA"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7ebe1b78-f885-4de2-9951-114eec3b3a4e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "MKS2C042201K00KSSD"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "247af8af-c148-48af-8b3d-eb4c64d1e8c1")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "dc28159d-8e0e-483c-9350-0e6a5b76e2bc")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/97fd148e-afed-4388-b322-9f569254d7f4")
-		(sheetname "/")
-		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.22 -3.72)
-			(end 6.22 -3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "b0ce0c21-503a-49c5-b80e-275731c44765")
-		)
-		(fp_line
-			(start -1.22 3.72)
-			(end -1.22 -3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "30073de2-a7e1-4bff-a0a3-efdbf3028c34")
-		)
-		(fp_line
-			(start 6.22 -3.72)
-			(end 6.22 3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5998e7ab-32c6-4051-9010-c6f6b6d4e7d5")
-		)
-		(fp_line
-			(start 6.22 3.72)
-			(end -1.22 3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6dd3f4a7-e580-4e89-b7ad-1742cccf1160")
-		)
-		(fp_rect
-			(start -1.35 -3.85)
-			(end 6.35 3.85)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "781a7cec-0d8a-416b-85af-483e58de39d9")
-		)
-		(fp_rect
-			(start -1.1 -3.6)
-			(end 6.1 3.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "518cf21c-1724-43a9-a3f7-dbf190e89203")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
-			(layer "F.Fab")
-			(uuid "f656ebd6-0114-4be2-b75d-d55ffb57fe5d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole rect
-			(at 0 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(C62-Pad1)")
-			(uuid "80216393-d3b9-4a0c-9553-343da6076ad5")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U10B-+)")
-			(uuid "86313a8b-ebdc-4003-827f-702f7709304a")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3619,6 +3225,186 @@
 			)
 		)
 	)
+	(footprint "Capacitor_SMD:C_1206_3216Metric"
+		(layer "F.Cu")
+		(uuid "1a7fc0c3-c0c0-4999-94d4-0407087b93fa")
+		(at 130.5 82 90)
+		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C40"
+			(at 0 -1.85 90)
+			(layer "F.SilkS")
+			(uuid "73baebaf-f165-4f74-8e71-577021b29920")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "4.7u"
+			(at 0 1.85 90)
+			(layer "F.Fab")
+			(uuid "87f9b26e-2a59-4e9b-a8d1-53dea75c6bd0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9312b866-0829-44ad-acab-3c0177720da2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d00813e-6b81-4411-bcae-d89df710be4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "919e9fa3-9bb3-4b75-ba50-78819d7dc00b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6068fde7-8a7a-4569-b2c9-7a6a48d72c65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B475KBHNNNE"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6f80e707-40cd-48b3-96a9-5f6fb934d3ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C51205"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4d4d5fc0-3d79-40db-93aa-67c3077acd8c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/f04e33d0-6a86-4b58-bf1a-6b07ad1dcb8f")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.711252 -0.91)
+			(end 0.711252 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0cb98f22-b252-47bd-9e68-cddff9de6f2b")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f3f097e5-b999-4c12-aad6-a955cb825792")
+		)
+		(fp_rect
+			(start -2.3 -1.15)
+			(end 2.3 1.15)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "fcd0c5d5-5b0d-4a80-b484-b081d2d83434")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d44f3dd4-b5d1-4bc5-a2b0-2e987c20af36")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "e2f73de5-46ea-488e-b74a-55802ed82557")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.475 0 90)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(U5-IN2P)")
+			(uuid "73046ac8-a1e5-4dc8-9d64-89afbdcf9b37")
+		)
+		(pad "2" smd roundrect
+			(at 1.475 0 90)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(D6-COM)")
+			(uuid "1e7ad515-d0b5-4679-af5b-51eed7460e2a")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "1cbc6424-407b-4e17-bf96-cc5db59816c0")
@@ -5498,6 +5284,186 @@
 			)
 		)
 	)
+	(footprint "Capacitor_SMD:C_1206_3216Metric"
+		(layer "F.Cu")
+		(uuid "2a334c12-9240-4711-97ea-1b57f948ea76")
+		(at 149 116.5)
+		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C62"
+			(at 0 -1.85 0)
+			(layer "F.SilkS")
+			(uuid "dcef9a8c-cfcd-462a-a8d3-c37ca482f134")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "2.2u"
+			(at 0 1.85 0)
+			(layer "F.Fab")
+			(uuid "313eefcb-70a7-4ccc-95a6-4d170cbd0160")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aeda4f7b-38e2-4b69-ada8-c4d851e71e03")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "77e4ce5b-8983-4205-b837-621a8ea7a6d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "671ef1b1-b68b-4179-9521-7802a8328bc2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d490dbcb-92cd-4ac0-a1c0-841d12c6ea33")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B225KBHNNNE"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b6f1cbd0-3207-40e3-9cf9-3b24e247a193")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C50254"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fc085a63-0df5-47a8-82c7-29f7a36b7535")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/97fd148e-afed-4388-b322-9f569254d7f4")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.711252 -0.91)
+			(end 0.711252 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "4326cce2-0e38-4ab6-8bc1-36a5f45adce1")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "33483157-c7ec-45ec-9014-2ac33f744aa4")
+		)
+		(fp_rect
+			(start -2.3 -1.15)
+			(end 2.3 1.15)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ca85103e-b56d-4d65-b693-afe191a9b911")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "2eca4d1b-bcd9-4313-a77e-ad415cd61181")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "4211387c-ee81-4226-ad9b-3ec9bf9e9537")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(C62-Pad1)")
+			(uuid "84c4fe30-17ea-42c9-bf17-e76f05c33974")
+		)
+		(pad "2" smd roundrect
+			(at 1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(U10B-+)")
+			(uuid "6e575b21-b772-4888-a81a-07e525c57f29")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "2a6a1638-63cd-4db7-8d76-4686daa0ef1b")
@@ -7092,7 +7058,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U7B-+)")
+			(net "/VREF_HALF")
 			(uuid "6f46e948-047f-4f63-a4d9-6a19062211b7")
 		)
 		(pad "11" smd roundrect
@@ -7982,400 +7948,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "USB-Sounder:WIMA_MKS2_L7.2_W11.0_P5.00mm"
-		(layer "F.Cu")
-		(uuid "37d4b795-ba09-4d84-b1cf-c20184fcd639")
-		(at 152 90)
-		(descr "WIMA MKS2 metallized PET film capacitor, 63VDC 4.7uF (MKS2C044701O00). Body L7.2 x W11 x H18mm, pin pitch 5.00mm, pin 0.5mm dia, hole 0.80mm. Pin 1 at (0,0); pin 2 at (5.00,0).")
-		(tags "capacitor film WIMA MKS2 radial 5.00mm 7.2x11 MKS2C044701O00")
-		(property "Reference" "C53"
-			(at 2.5 -6.75 0)
-			(layer "F.Fab")
-			(uuid "5747ceb1-b288-42f3-9954-0d9d3b533e25")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "4.7u"
-			(at 2.5 6.75 0)
-			(layer "F.Fab")
-			(uuid "217c5763-f84a-49dd-bf98-2770adf1de46")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8122d360-c2f0-47da-b116-dd12ea938d5f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "WIMA MKS2 4.7uF 63VDC 10% metallized PET film capacitor, 7.2 x 11 x 18mm, pitch 5mm. Audio coupling."
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fcf94f55-ec4b-43a9-b54d-62918fc09289")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "WIMA"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aaf8f519-fe8e-48d5-8c7f-91fa5bc8f20e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "MKS2C044701O00KSSD"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d0437551-f5ab-4006-8cfe-9bd12d1a0246")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ef663eb4-5d88-4acf-94be-4ae7e44ec2b7")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/9170c81d-d08b-49d7-8acb-11951fa38c76")
-		(sheetname "/")
-		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.22 -5.62)
-			(end 6.22 -5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a8caf5a5-e5a3-447a-9690-e5b1f63b9460")
-		)
-		(fp_line
-			(start -1.22 5.62)
-			(end -1.22 -5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "17a8d814-54f8-4bbe-819e-88533dd5870b")
-		)
-		(fp_line
-			(start 6.22 -5.62)
-			(end 6.22 5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e72c8347-b2ad-446d-80aa-6395a56d9dfb")
-		)
-		(fp_line
-			(start 6.22 5.62)
-			(end -1.22 5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6549d739-5bb1-43ae-af28-2fc1dca820f9")
-		)
-		(fp_rect
-			(start -1.35 -5.75)
-			(end 6.35 5.75)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "1ce1f0f7-6b8c-483e-94d8-70cecfe86bae")
-		)
-		(fp_rect
-			(start -1.1 -5.5)
-			(end 6.1 5.5)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "678471a4-1653-480d-8c1f-4a2e743975a2")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
-			(layer "F.Fab")
-			(uuid "4eda4e1a-4d0f-4b39-8619-65dd4c256ceb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole rect
-			(at 0 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(C48-Pad2)")
-			(uuid "6153ac75-4d42-4633-a27e-76d5fb029e52")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(C53-Pad2)")
-			(uuid "84e8fef5-bc0c-4cdf-8c68-19a9782a3ed0")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L7.2mm_W11.0mm_P5.00mm_FKS2_FKP2_MKS2_MKP2.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "USB-Sounder:WIMA_MKS2_L7.2_W7.2_P5.00mm"
-		(layer "F.Cu")
-		(uuid "381a3f3c-b370-40d9-8c45-8ecd305dc181")
-		(at 143.5 75.5)
-		(descr "WIMA MKS2 metallized PET film capacitor, 63VDC 2.2uF (MKS2C042201K00). Body L7.2 x W7.2 x H13mm, pin pitch 5.00mm, pin 0.5mm dia, hole 0.80mm. Pin 1 at (0,0); pin 2 at (5.00,0).")
-		(tags "capacitor film WIMA MKS2 radial 5.00mm 7.2x7.2 MKS2C042201K00")
-		(property "Reference" "C20"
-			(at 2.5 -4.85 0)
-			(layer "F.Fab")
-			(uuid "d36a81cf-a2ce-4064-8f8d-1ce32353e927")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "2.2u"
-			(at 2.5 4.85 0)
-			(layer "F.Fab")
-			(uuid "87ff914b-4da6-4fa0-95c0-45d4d1c17a0c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "39047078-9eac-4501-9eab-f5e927aa8db0")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "WIMA MKS2 2.2uF 63VDC 10% metallized PET film capacitor, 7.2 x 7.2 x 13mm, pitch 5mm. Audio coupling."
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c7dce121-0185-481b-bb57-cfeddcc9fbe1")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "WIMA"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0b2e4f7f-6b5a-4c30-9414-95e96ba3dc8f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "MKS2C042201K00KSSD"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5dbe119f-a764-4acc-b1af-ce0559188c87")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3c1a234e-8d14-4c09-9186-ffed7b9910cf")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/089f1e53-f134-47ad-9f83-cb652841c371")
-		(sheetname "/")
-		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.22 -3.72)
-			(end 6.22 -3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f4670105-de8e-431b-b8d6-7ea4089f63ea")
-		)
-		(fp_line
-			(start -1.22 3.72)
-			(end -1.22 -3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "0a2bbbc9-2a7f-4398-b448-a7096254af69")
-		)
-		(fp_line
-			(start 6.22 -3.72)
-			(end 6.22 3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "0b7e3931-c098-4fcf-8c1c-0c964077d937")
-		)
-		(fp_line
-			(start 6.22 3.72)
-			(end -1.22 3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7fde70b3-c92e-48da-8e6e-a5301e89849a")
-		)
-		(fp_rect
-			(start -1.35 -3.85)
-			(end 6.35 3.85)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "1f3f01ee-2902-4862-b6e3-299ae3e0b495")
-		)
-		(fp_rect
-			(start -1.1 -3.6)
-			(end 6.1 3.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "de5b80b5-a404-4e48-9214-3a43960b0add")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
-			(layer "F.Fab")
-			(uuid "8545d4ec-c10d-4885-b5cb-ea45046dca59")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole rect
-			(at 0 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(C17-Pad1)")
-			(uuid "2f0d4dee-9bd2-4bd9-b658-542d3741643d")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U3B-+)")
-			(uuid "3809d7f0-3310-488a-a4b1-c04f0efc2300")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12728,7 +12300,7 @@
 			(size 0.8 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(C55-Pad2)")
+			(net "Net-(C47-Pad2)")
 			(uuid "5da51d54-53fe-4d92-9cf5-812aa84b879c")
 		)
 		(pad "2" smd roundrect
@@ -16560,6 +16132,186 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
+		(layer "F.Cu")
+		(uuid "84304d1a-1655-4c25-8912-2705ea28795e")
+		(at 155 105)
+		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C68"
+			(at 0 -1.43 0)
+			(layer "F.SilkS")
+			(uuid "f7a94bd2-a582-4e4b-aa44-36c8cb1a1de1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 0 1.43 0)
+			(layer "F.Fab")
+			(uuid "4e3a0718-d44e-4410-a080-1ca732a8e779")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8f42eafa-8a6e-4212-92ce-819150538700")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c98d5c08-66b3-400c-aa21-8a2757f6c41d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "54ea9db0-d3ef-438d-8ae0-18b74c72e544")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2d8e966c-b1d0-46da-add7-6db6bf4849cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ac74010c-4439-4af7-a776-b13171fa699f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fb18eb1a-414c-4ed1-be81-c7d88b801de4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/de3fa7dc-2cb4-4019-b5ca-444c93c855db")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.14058 -0.51)
+			(end 0.14058 -0.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "796e320a-784e-46b4-98f6-4065393ac06b")
+		)
+		(fp_line
+			(start -0.14058 0.51)
+			(end 0.14058 0.51)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3a8818ec-ab6e-44e4-8cfa-4b38a26160d7")
+		)
+		(fp_rect
+			(start -1.48 -0.73)
+			(end 1.48 0.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "d3b64aa9-0cf8-4211-9aa7-ca0e565adb73")
+		)
+		(fp_rect
+			(start -0.8 -0.4)
+			(end 0.8 0.4)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "1f65cd35-ef5c-4065-9eec-d0681a492679")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "fffaba61-338f-4733-a35e-1626ec0aa11a")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.775 0)
+			(size 0.9 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/VREF_HALF")
+			(uuid "c283304a-5704-4a75-8523-b4cf2b471dbd")
+		)
+		(pad "2" smd roundrect
+			(at 0.775 0)
+			(size 0.9 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "AGND")
+			(uuid "ac3f4b72-66f2-4413-8ecd-c884b4352e42")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "84637c9d-0176-4d94-852e-25afef790315")
@@ -16721,7 +16473,7 @@
 			(size 0.8 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(C53-Pad2)")
+			(net "Net-(C48-Pad2)")
 			(uuid "301395da-320e-4ebf-b1da-2d39dae6c727")
 		)
 		(pad "2" smd roundrect
@@ -17799,6 +17551,186 @@
 			(roundrect_rratio 0.25)
 			(net "Net-(D13-A)")
 			(uuid "ae3f3bcf-7220-48f6-847e-91fe527c2e99")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Resistor_SMD:R_0603_1608Metric"
+		(layer "F.Cu")
+		(uuid "8e931ea8-4bec-490a-a1a6-d6cb09ff2eb0")
+		(at 155 98)
+		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor")
+		(property "Reference" "R78"
+			(at 0 -1.43 0)
+			(layer "F.SilkS")
+			(uuid "4fa23cf4-525d-4a43-9045-e42f9e6710aa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 0 1.43 0)
+			(layer "F.Fab")
+			(uuid "14245099-d2e6-494f-abf3-52eac49945e6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75d06d89-9ff6-49b0-8e5a-587b6c08b423")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Thin film resistor 0.1% 25ppm"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "48a46c8b-7c9f-4ba8-bc52-4e532030b19d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "aa1baa2e-2553-4c91-b70a-c4039abc5a13")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f1a60118-a754-4947-9b43-06dc6a8a671c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c325c9cd-5b3b-4568-89c4-e60f0d626bb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C95204"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "93eaa984-73ab-4b4d-aad8-d03209424800")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/cc42a6d5-1e11-4901-97bb-05ddc72b6cb9")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.237258 -0.5225)
+			(end 0.237258 -0.5225)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a7c549ac-b49b-4d29-b2dc-31bc2baafb87")
+		)
+		(fp_line
+			(start -0.237258 0.5225)
+			(end 0.237258 0.5225)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "722163aa-996e-4d8a-a63f-a6f31b463c88")
+		)
+		(fp_rect
+			(start -1.48 -0.73)
+			(end 1.48 0.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "b7eb77a8-ead7-4894-83bd-fcedf6ea1745")
+		)
+		(fp_rect
+			(start -0.8 -0.4125)
+			(end 0.8 0.4125)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "fb5fbafa-b55f-4179-96da-cc846a5e5312")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "833de8c6-fbb2-497f-bdc4-d486e60c9e71")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.825 0)
+			(size 0.8 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(U7D--)")
+			(uuid "b0eed3d6-658b-4a8e-8347-789b7eaf816b")
+		)
+		(pad "2" smd roundrect
+			(at 0.825 0)
+			(size 0.8 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/VREF_HALF")
+			(uuid "f0540144-6849-4322-b6c3-98cc850f3853")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -20198,203 +20130,6 @@
 			)
 		)
 	)
-	(footprint "USB-Sounder:WIMA_MKS2_L7.2_W11.0_P5.00mm"
-		(layer "F.Cu")
-		(uuid "98e3484d-a975-437b-bb63-5055097f2c90")
-		(at 130.5 84.5 90)
-		(descr "WIMA MKS2 metallized PET film capacitor, 63VDC 4.7uF (MKS2C044701O00). Body L7.2 x W11 x H18mm, pin pitch 5.00mm, pin 0.5mm dia, hole 0.80mm. Pin 1 at (0,0); pin 2 at (5.00,0).")
-		(tags "capacitor film WIMA MKS2 radial 5.00mm 7.2x11 MKS2C044701O00")
-		(property "Reference" "C40"
-			(at 2.5 -6.75 90)
-			(layer "F.Fab")
-			(uuid "08872065-d54c-476c-b45e-06448c5e9d83")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "4.7u"
-			(at 2.5 6.75 90)
-			(layer "F.Fab")
-			(uuid "ea9fcd09-7c15-4927-88fa-922022e24e27")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "720b661e-589e-4700-8355-532c4bc33647")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "WIMA MKS2 4.7uF 63VDC 10% metallized PET film capacitor, 7.2 x 11 x 18mm, pitch 5mm. Audio coupling."
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "56b94915-df0b-440b-8eb5-c1a01bddb15f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "WIMA"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "591bd32d-0dfc-4440-9280-0ff774fb1535")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "MKS2C044701O00KSSD"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c72fff8c-9230-46b0-b60f-81880f3d2317")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "64d32d8b-50f2-4f80-b20b-109af1f1cbf3")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/f04e33d0-6a86-4b58-bf1a-6b07ad1dcb8f")
-		(sheetname "/")
-		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 6.22 -5.62)
-			(end 6.22 5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "026e23d0-0661-4dfe-bd26-a7774f63e9a7")
-		)
-		(fp_line
-			(start -1.22 -5.62)
-			(end 6.22 -5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "43392d33-6ff2-4f61-9960-b64ff0c9cc53")
-		)
-		(fp_line
-			(start 6.22 5.62)
-			(end -1.22 5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "1e270f7e-0e2c-4785-8288-9a36474dfd24")
-		)
-		(fp_line
-			(start -1.22 5.62)
-			(end -1.22 -5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d1ce9269-707d-4661-96b4-86ec095c30e7")
-		)
-		(fp_rect
-			(start -1.35 -5.75)
-			(end 6.35 5.75)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "e61c8fa4-0ec8-4fcf-b93c-7cdd7b2fdf6e")
-		)
-		(fp_rect
-			(start -1.1 -5.5)
-			(end 6.1 5.5)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "2df5e938-616e-4831-a1fb-a1011aa45230")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.5 0 90)
-			(layer "F.Fab")
-			(uuid "54e8a8d6-cff9-4a14-9ac6-375180435850")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole rect
-			(at 0 0 90)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U5-IN2P)")
-			(uuid "d9254076-ef13-4e40-96c8-25d86662feb9")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0 90)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(D6-COM)")
-			(uuid "5d3d2c73-5285-459a-ab87-257ab1ead366")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L7.2mm_W11.0mm_P5.00mm_FKS2_FKP2_MKS2_MKP2.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "9aa52858-249d-48e2-bd20-fa2bb6819a00")
@@ -22181,7 +21916,7 @@
 			(size 1.55 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U7B-+)")
+			(net "Net-(U7D--)")
 			(uuid "9d4d47c6-4c6c-4601-8abc-3963fc3b688d")
 		)
 		(pad "6" smd roundrect
@@ -22221,7 +21956,7 @@
 			(size 1.55 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U7B-+)")
+			(net "Net-(U7D--)")
 			(uuid "e5e6674e-1b58-4bfe-8f0c-38a9ee46c4ed")
 		)
 		(pad "11" smd roundrect
@@ -23442,6 +23177,186 @@
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
+		(uuid "a7333b31-6582-44de-adcf-565e14c8e960")
+		(at 155 101.5)
+		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor")
+		(property "Reference" "R79"
+			(at 0 -1.43 0)
+			(layer "F.SilkS")
+			(uuid "67731deb-4aeb-4e00-a9b5-9c02182840d2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 0 1.43 0)
+			(layer "F.Fab")
+			(uuid "b8e0b5e1-9fdf-443b-9e6d-661799bf759a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C95204.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb914981-7ac6-4db5-942e-6fc9174b08de")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Thin film resistor 0.1% 25ppm"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fbb99dc2-4c55-43ce-bc2f-3ba27f4e3a1a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ea82b918-e0f0-4ce3-a178-ffeb0a78cdab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4fdb9edf-ff9f-46a2-91b9-0ec6f8d3cb6d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD0710KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5f88c9d2-3e81-4297-b2e1-a6b5c44e77d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C95204"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69535de6-63d8-4786-9903-89b877ebdc4d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/3b13a815-e36d-4229-bad2-f23b01741211")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.237258 -0.5225)
+			(end 0.237258 -0.5225)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "5a8f8359-8631-46de-8aa8-5539462d058c")
+		)
+		(fp_line
+			(start -0.237258 0.5225)
+			(end 0.237258 0.5225)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ec72a2f3-ba5e-47ce-b209-358fb01cfe1a")
+		)
+		(fp_rect
+			(start -1.48 -0.73)
+			(end 1.48 0.73)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ccfe2c54-7f43-4b94-9527-2b4fc5137916")
+		)
+		(fp_rect
+			(start -0.8 -0.4125)
+			(end 0.8 0.4125)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c4cba199-7721-4400-8e6f-1e0d3bdcc4ac")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "1e7c5d56-cfb0-460b-861b-c011d8bc49a6")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.825 0)
+			(size 0.8 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/VREF_HALF")
+			(uuid "94288075-807f-4866-965a-853a16e8f6f2")
+		)
+		(pad "2" smd roundrect
+			(at 0.825 0)
+			(size 0.8 0.95)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "AGND")
+			(uuid "82a9a2b8-3c57-4bf6-821f-2fc7bb730329")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Resistor_SMD:R_0603_1608Metric"
+		(layer "F.Cu")
 		(uuid "a800fc35-238d-41b4-b781-e4bcbf1ed45e")
 		(at 140 127 90)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
@@ -23926,6 +23841,186 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "Capacitor_SMD:C_1206_3216Metric"
+		(layer "F.Cu")
+		(uuid "ac5de922-57aa-48dc-9037-5c678453966d")
+		(at 146 75.5)
+		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C20"
+			(at 0 -1.85 0)
+			(layer "F.SilkS")
+			(uuid "cd58987c-e6fe-4815-a75a-06c5a50c9fa1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "2.2u"
+			(at 0 1.85 0)
+			(layer "F.Fab")
+			(uuid "eff4364f-a4eb-4a47-8cbb-29c0f967b9c7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1e27512-89a2-4c59-94da-c80004f0d8e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e0b15bef-32bd-4809-8652-585e10b76ecf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c1107b5d-f0ef-4461-8c0d-8ac23ef7534f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fcfd1e79-ba31-4ec3-b6f5-c2e1bdaf5dfe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B225KBHNNNE"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c6cc5d78-c4d8-4e63-9e82-e2209ba538b5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C50254"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a8888791-d8f2-4869-b616-9798617529d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/089f1e53-f134-47ad-9f83-cb652841c371")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.711252 -0.91)
+			(end 0.711252 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8f0e2726-ea57-47ef-a9fc-68c09c0ae214")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "1b8c9420-5dfe-469e-88d0-d1606a567eb1")
+		)
+		(fp_rect
+			(start -2.3 -1.15)
+			(end 2.3 1.15)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "a752eaf1-56b8-4170-b4f2-4a340f927af3")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "1c8746e6-bf18-462b-ad07-78f0b4041076")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "48a052b7-aa7f-4886-9d93-30595e29a8d5")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(C17-Pad1)")
+			(uuid "f2a273c2-6c46-42b6-aade-237c5cb89e20")
+		)
+		(pad "2" smd roundrect
+			(at 1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(U3B-+)")
+			(uuid "2e7051d7-2e42-4f66-8e10-2792d4a56a5f")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "b0b9856b-cd9d-49ba-b61c-67a8cab0163f")
@@ -24296,6 +24391,186 @@
 			)
 		)
 	)
+	(footprint "Capacitor_SMD:C_1206_3216Metric"
+		(layer "F.Cu")
+		(uuid "b60e6c4f-308d-4291-a038-88fb82348b8f")
+		(at 140.5 83.5)
+		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C21"
+			(at 0 -1.85 0)
+			(layer "F.SilkS")
+			(uuid "074e8d1f-6459-47f3-97fc-32b9a371a0db")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "2.2u"
+			(at 0 1.85 0)
+			(layer "F.Fab")
+			(uuid "f35d0c6d-8cc3-47ec-a2eb-02d1234e4eb8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "04f0f3ee-808b-458d-b388-28bd576a3e30")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59942200-bca9-4317-a53d-d0df4a32d25b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3ff5d160-6f9b-4b4e-a483-b76a0af5a703")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ce4d0b55-ebb8-44a8-9118-06fd13f9bfbb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B225KBHNNNE"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7fa3891b-5c0a-4fa8-b1a1-2f19b67805f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C50254"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e66f9ff0-f074-4188-9f83-df952c4370a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/a215b48f-81a2-4c90-863d-d052f939058e")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.711252 -0.91)
+			(end 0.711252 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6df8ede9-2dd6-4cc6-9f23-a5f4f73f3514")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6e97defc-d2f3-4bef-8f35-aeb14ec6ee14")
+		)
+		(fp_rect
+			(start -2.3 -1.15)
+			(end 2.3 1.15)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "f79740c7-83a7-423e-b560-f45ff8fcb681")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6898f934-814c-4cd4-9ec8-1ba4d8ddbac6")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "44219c97-e463-42b6-9d80-c1c677c6d2e4")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(C18-Pad1)")
+			(uuid "0a1bd7e4-e6a8-428d-b027-042b2338ae34")
+		)
+		(pad "2" smd roundrect
+			(at 1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(U3A-+)")
+			(uuid "394755ea-407a-4968-be60-e4712163dd99")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "b87fa5d3-18f4-45e6-924f-62966e7255e6")
@@ -24619,203 +24894,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "USB-Sounder:WIMA_MKS2_L7.2_W11.0_P5.00mm"
-		(layer "F.Cu")
-		(uuid "bb83a868-d49b-421d-92ca-35f921600a42")
-		(at 130.5 92.5 90)
-		(descr "WIMA MKS2 metallized PET film capacitor, 63VDC 4.7uF (MKS2C044701O00). Body L7.2 x W11 x H18mm, pin pitch 5.00mm, pin 0.5mm dia, hole 0.80mm. Pin 1 at (0,0); pin 2 at (5.00,0).")
-		(tags "capacitor film WIMA MKS2 radial 5.00mm 7.2x11 MKS2C044701O00")
-		(property "Reference" "C39"
-			(at 2.5 -6.75 90)
-			(layer "F.Fab")
-			(uuid "c3593f30-34fa-4299-a656-66b654b3c950")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "4.7u"
-			(at 2.5 6.75 90)
-			(layer "F.Fab")
-			(uuid "904cfccc-715d-4359-bec3-774149843f08")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "79cb50b0-6bc5-44d5-9763-d1ae8ee6143e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "WIMA MKS2 4.7uF 63VDC 10% metallized PET film capacitor, 7.2 x 11 x 18mm, pitch 5mm. Audio coupling."
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b141c6b9-b114-42a5-93d8-6564a074993e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "WIMA"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5646c0c6-ce73-47f1-837f-bd34e1d7adfc")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "MKS2C044701O00KSSD"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e9870247-4354-49b0-bace-c166cef4c70c")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b165467f-80a7-4eda-9b4e-6b6c93ef2488")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/aa7fb133-f548-4ab8-9421-875dab9b0365")
-		(sheetname "/")
-		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 6.22 -5.62)
-			(end 6.22 5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c0091409-a1dc-4061-9481-41b2530595a8")
-		)
-		(fp_line
-			(start -1.22 -5.62)
-			(end 6.22 -5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "170c4531-034b-4b79-a231-cc322c07a7a8")
-		)
-		(fp_line
-			(start 6.22 5.62)
-			(end -1.22 5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e8bb60d2-52b2-4286-8255-b2a5ea40f6f9")
-		)
-		(fp_line
-			(start -1.22 5.62)
-			(end -1.22 -5.62)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e1ffcd63-d8b6-4a17-988b-0e47cfc66fbb")
-		)
-		(fp_rect
-			(start -1.35 -5.75)
-			(end 6.35 5.75)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "47e71bab-b028-4c9e-88ca-6949b52ec5c8")
-		)
-		(fp_rect
-			(start -1.1 -5.5)
-			(end 6.1 5.5)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "5dbdda7e-b122-488b-a422-3a3f906eed82")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.5 0 90)
-			(layer "F.Fab")
-			(uuid "1bde62e4-ab6e-49a3-a3f7-b5d9de7772a2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole rect
-			(at 0 0 90)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U5-IN1P)")
-			(uuid "b7e3264b-f760-4741-832a-a5976319cb70")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0 90)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(D7-COM)")
-			(uuid "a2dcbd8a-98c8-4b86-bb89-78655186a028")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L7.2mm_W11.0mm_P5.00mm_FKS2_FKP2_MKS2_MKP2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -27469,6 +27547,186 @@
 			)
 		)
 	)
+	(footprint "Capacitor_SMD:C_1206_3216Metric"
+		(layer "F.Cu")
+		(uuid "d3836ebb-1419-4ec7-b86f-f2453f8d3b19")
+		(at 130.5 90 90)
+		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C39"
+			(at 0 -1.85 90)
+			(layer "F.SilkS")
+			(uuid "e98fd011-bda8-4895-8a3c-a54729c6dbb2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "4.7u"
+			(at 0 1.85 90)
+			(layer "F.Fab")
+			(uuid "53947d41-4c44-44f0-9452-ca9cedf768f7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ac20fb4-86d7-4cb1-800c-8d1ef0f08506")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "305f7008-583e-4aef-9de5-028ff2608120")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "94f3e5b9-ea81-4ce7-a73b-938e08b61908")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "01d16c31-3959-42ed-93fd-9b832aabc014")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B475KBHNNNE"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "16945985-6f2c-4423-b2fa-803e278fb650")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C51205"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ad794e5b-4e05-470d-b2ee-1bb2dd509aa6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/aa7fb133-f548-4ab8-9421-875dab9b0365")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.711252 -0.91)
+			(end 0.711252 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "dbe22561-263a-455a-a9e0-34e52d78f914")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "53a1d1fd-d711-4b82-9a98-0f5023ed8293")
+		)
+		(fp_rect
+			(start -2.3 -1.15)
+			(end 2.3 1.15)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "dfcf9b3f-9a66-4595-875b-4d349ee100f9")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "ffb90a89-48b6-4875-8693-ffc5d8795fa7")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "0d22a1bd-55b7-4594-857d-742e80533d02")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.475 0 90)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(U5-IN1P)")
+			(uuid "e1ffc222-59e3-4591-8354-8fa4e889b8b3")
+		)
+		(pad "2" smd roundrect
+			(at 1.475 0 90)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(D7-COM)")
+			(uuid "7b6acaa8-a7a3-4dd4-8524-27b92c56480f")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "d3aa80a6-2cf7-4689-b953-9dabfe9a1414")
@@ -28767,7 +29025,7 @@
 			(size 0.9 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U7B-+)")
+			(net "/VREF_HALF")
 			(uuid "f6940aca-3a26-4fd5-9f88-87dfd61dca30")
 		)
 		(pad "2" smd roundrect
@@ -28965,6 +29223,186 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Capacitor_SMD:C_1206_3216Metric"
+		(layer "F.Cu")
+		(uuid "e04d583f-5d3c-4f2b-8f73-ec96e4baf571")
+		(at 130.5 121)
+		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C58"
+			(at 0 -1.85 0)
+			(layer "F.SilkS")
+			(uuid "a8a25d91-eca1-4994-bdca-eef0029b4d68")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "2.2u"
+			(at 0 1.85 0)
+			(layer "F.Fab")
+			(uuid "41dc0a39-6b43-4669-b697-b9624d6e6050")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4ac1af75-cd42-4276-bd9c-b49870d271b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9734e75-df38-4ddf-b065-fb4a601c00e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fc98b835-519c-468f-9a4c-bfc31147f462")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "427dde81-3fb7-4a3b-8b24-1b561c2dc89e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B225KBHNNNE"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "106315de-be3d-488f-9dfc-1a6d6b2a77a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C50254"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "283652cb-e7a0-4ce9-b839-16f8748537bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/868faa1d-d45f-472e-8c93-05861b0d96be")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.711252 -0.91)
+			(end 0.711252 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "503078eb-33ac-42c4-95e5-70c6ea38ea00")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "40c761c6-eb0a-4c0b-a158-782205e0a318")
+		)
+		(fp_rect
+			(start -2.3 -1.15)
+			(end 2.3 1.15)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "64b7cb87-9aa9-41f7-b63f-db74cc57b2c2")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "98ccb6e9-63f6-4b14-b47c-485372673897")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "08076efa-7f9f-488c-8581-2d02cb3424f9")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(C58-Pad1)")
+			(uuid "a2c1b19a-8d4a-4529-bc9f-142089fe564b")
+		)
+		(pad "2" smd roundrect
+			(at 1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "Net-(U10A-+)")
+			(uuid "876d3610-1e56-4382-b4b7-e1548af2fc24")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -30417,203 +30855,6 @@
 			)
 		)
 	)
-	(footprint "USB-Sounder:WIMA_MKS2_L7.2_W7.2_P5.00mm"
-		(layer "F.Cu")
-		(uuid "e84d764f-e996-4545-83ab-0bd3c4dea730")
-		(at 138 83.5)
-		(descr "WIMA MKS2 metallized PET film capacitor, 63VDC 2.2uF (MKS2C042201K00). Body L7.2 x W7.2 x H13mm, pin pitch 5.00mm, pin 0.5mm dia, hole 0.80mm. Pin 1 at (0,0); pin 2 at (5.00,0).")
-		(tags "capacitor film WIMA MKS2 radial 5.00mm 7.2x7.2 MKS2C042201K00")
-		(property "Reference" "C21"
-			(at 2.5 -4.85 0)
-			(layer "F.Fab")
-			(uuid "aefbd2ec-b333-4079-930e-3f76ead28ead")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "2.2u"
-			(at 2.5 4.85 0)
-			(layer "F.Fab")
-			(uuid "f2aab104-7c75-42a6-9c87-1e69d0216e5a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f9bea69a-0a98-4da7-a971-17ab376fd779")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "WIMA MKS2 2.2uF 63VDC 10% metallized PET film capacitor, 7.2 x 7.2 x 13mm, pitch 5mm. Audio coupling."
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4f5381b7-e8d6-421e-8a52-05705361cb19")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "WIMA"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "52a4ac58-246a-42e4-bfb7-efda4f0009ac")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "MKS2C042201K00KSSD"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3e2c4c2a-73f5-4d7b-a190-8a27799ceee8")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "92d60f09-a816-4ed8-a726-aa952bca144a")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/a215b48f-81a2-4c90-863d-d052f939058e")
-		(sheetname "/")
-		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.22 -3.72)
-			(end 6.22 -3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "4d628468-cc55-44c5-8355-48008c22d26d")
-		)
-		(fp_line
-			(start -1.22 3.72)
-			(end -1.22 -3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "91dea52e-5a03-4abf-a6a2-9091070178a0")
-		)
-		(fp_line
-			(start 6.22 -3.72)
-			(end 6.22 3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f48f6b1e-22d1-4fbc-9c69-0b85c7c385b0")
-		)
-		(fp_line
-			(start 6.22 3.72)
-			(end -1.22 3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c387f053-9647-4edd-a1ad-e8f9ea1cca5c")
-		)
-		(fp_rect
-			(start -1.35 -3.85)
-			(end 6.35 3.85)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "b32ec8f8-ff5f-4327-b1e1-9b4f89cf4263")
-		)
-		(fp_rect
-			(start -1.1 -3.6)
-			(end 6.1 3.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "28f112d9-3aac-4c52-9da0-0c376ae4a9a1")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
-			(layer "F.Fab")
-			(uuid "6ee6c301-6507-4b3d-bdc7-177efcb86f24")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole rect
-			(at 0 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(C18-Pad1)")
-			(uuid "9298c102-3463-49a0-b57e-9c421b9033b4")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U3A-+)")
-			(uuid "1b8de17c-a7f5-4697-8fec-3705c42600c4")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "e859b630-4692-44eb-8643-a9cf3905a963")
@@ -30960,7 +31201,7 @@
 			(size 0.9 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U7B-+)")
+			(net "/VREF_HALF")
 			(uuid "a68d4247-3788-408c-84df-29fd0ba740cb")
 		)
 		(pad "2" smd roundrect
@@ -31862,203 +32103,6 @@
 			)
 		)
 	)
-	(footprint "USB-Sounder:WIMA_MKS2_L7.2_W7.2_P5.00mm"
-		(layer "F.Cu")
-		(uuid "f39174bc-880a-4b59-abd2-e50cd6d1e1fc")
-		(at 128 121)
-		(descr "WIMA MKS2 metallized PET film capacitor, 63VDC 2.2uF (MKS2C042201K00). Body L7.2 x W7.2 x H13mm, pin pitch 5.00mm, pin 0.5mm dia, hole 0.80mm. Pin 1 at (0,0); pin 2 at (5.00,0).")
-		(tags "capacitor film WIMA MKS2 radial 5.00mm 7.2x7.2 MKS2C042201K00")
-		(property "Reference" "C58"
-			(at 2.5 -4.85 0)
-			(layer "F.Fab")
-			(uuid "972a5895-28b5-48da-b4bf-15f70ee1ab2a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "2.2u"
-			(at 2.5 4.85 0)
-			(layer "F.Fab")
-			(uuid "f7e50a17-451a-49b8-a39a-a44448c65b31")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bb58e642-0f8b-4528-9ff1-b5e6e071d26f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "WIMA MKS2 2.2uF 63VDC 10% metallized PET film capacitor, 7.2 x 7.2 x 13mm, pitch 5mm. Audio coupling."
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6fa46204-d99d-4e32-8ebb-1f164d07ab02")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "WIMA"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "98e363e0-dbc1-4d91-a262-f530b12650e3")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "MKS2C042201K00KSSD"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "97e1fd1e-747c-4208-90ea-a8aa59673e25")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "58d53794-95c3-485e-b29e-366b99a2b98f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/868faa1d-d45f-472e-8c93-05861b0d96be")
-		(sheetname "/")
-		(sheetfile "USB-Sounder-v1_analog.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.22 -3.72)
-			(end 6.22 -3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "6ea5ac85-295b-476a-a58f-9f3e6985c3d1")
-		)
-		(fp_line
-			(start -1.22 3.72)
-			(end -1.22 -3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "1ad745a1-4c71-4b44-b515-a364374152e5")
-		)
-		(fp_line
-			(start 6.22 -3.72)
-			(end 6.22 3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "3b156835-5e71-4ba1-9e9d-c1f8b93192f4")
-		)
-		(fp_line
-			(start 6.22 3.72)
-			(end -1.22 3.72)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5d39d198-4354-4206-8584-0bc5e7920000")
-		)
-		(fp_rect
-			(start -1.35 -3.85)
-			(end 6.35 3.85)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "4b5b94de-3135-48cf-986c-0b19badaffad")
-		)
-		(fp_rect
-			(start -1.1 -3.6)
-			(end 6.1 3.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "5c5e2027-d5f4-4b05-84ce-9790421396f2")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
-			(layer "F.Fab")
-			(uuid "2e8014d4-1f1d-488c-987d-437e2115fb39")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole rect
-			(at 0 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(C58-Pad1)")
-			(uuid "0a862939-feca-43a8-8a5c-f5cdb7e1ee0c")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(U10A-+)")
-			(uuid "b5333c48-b712-4bd5-a99d-a3de4cfe9970")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "f55be2a9-8ab3-44f2-a3fb-ff63eabb80f9")
@@ -32844,7 +32888,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U7B-+)")
+			(net "/VREF_HALF")
 			(uuid "e8df85fc-e135-4be2-bc9d-b1fecae74a83")
 		)
 		(pad "6" smd roundrect
@@ -32908,7 +32952,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U7B-+)")
+			(net "Net-(U7D--)")
 			(uuid "b7739a24-1ea8-4371-81f1-ecc6b1ca177c")
 		)
 		(pad "14" smd roundrect
@@ -32916,7 +32960,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(U7B-+)")
+			(net "Net-(U7D--)")
 			(uuid "7ccca12a-e381-497c-a2e1-1232cf2503aa")
 		)
 		(embedded_fonts no)
