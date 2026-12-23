@@ -3056,7 +3056,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "USB-Sounder:FH-2x10RG"
+		(symbol "USB-Sounder:CLP-110-02-G-DH"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -3076,7 +3076,7 @@
 					)
 				)
 			)
-			(property "Value" "FH-2x10RG"
+			(property "Value" "CLP-110-02-G-DH"
 				(at 1.27 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3086,7 +3086,7 @@
 					)
 				)
 			)
-			(property "Footprint" "USB-Sounder:FH-2x10RG"
+			(property "Footprint" "USB-Sounder:CLP-110-02-G-DH"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3097,7 +3097,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://akizukidenshi.com/goodsaffix/FH-2xXXRG.pdf"
+			(property "Datasheet" "https://suddendocs.samtec.com/prints/clp-1xx-xx-x-dh-x-xx-mkt.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3108,7 +3108,7 @@
 					)
 				)
 			)
-			(property "Description" "Chang Enn / Useconn FH-2X10RG 2.54mm dual-row right-angle female socket, 2x10, gold, 3A. Housing 25.90x5.00mm, height 8.50mm, lead 3.2mm, hole 1.02mm. Pin 1 is the solder row nearest the housing; odd pins 1-19 are on that row. Akizuki 131515."
+			(property "Description" "Samtec CLP-110-02-G-DH 1.27mm dual-row horizontal (right-angle) SMT socket, 2x10, 10u in gold. Pin 1 is the front (opening side) pad row; pin 2 the rear row. Opening faces -X."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3130,7 +3130,7 @@
 					)
 				)
 			)
-			(property "MPN" "FH-2X10RG"
+			(property "MPN" "CLP-110-02-G-DH"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3141,7 +3141,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "FH-2x10RG FH-2X10RG pin socket female right angle 2x10 Chang Enn Useconn Akizuki 131515"
+			(property "ki_keywords" "CLP-110-02-G-DH socket female 1.27mm 2x10 horizontal right angle Samtec"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3152,7 +3152,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "FH-2x10RG* PinSocket_2x10*"
+			(property "ki_fp_filters" "CLP-110-02-G-DH*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3163,7 +3163,7 @@
 					)
 				)
 			)
-			(symbol "FH-2x10RG_0_1"
+			(symbol "CLP-110-02-G-DH_0_1"
 				(rectangle
 					(start -1.27 11.43)
 					(end 3.81 -13.97)
@@ -3396,7 +3396,7 @@
 					)
 				)
 			)
-			(symbol "FH-2x10RG_1_1"
+			(symbol "CLP-110-02-G-DH_1_1"
 				(pin passive line
 					(at -5.08 10.16 0)
 					(length 3.81)
@@ -5301,7 +5301,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "USB-Sounder:PH-2x8RG"
+		(symbol "USB-Sounder:FTSH-108-01-L-D-RA"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -5317,7 +5317,7 @@
 					)
 				)
 			)
-			(property "Value" "PH-2x8RG"
+			(property "Value" "FTSH-108-01-L-D-RA"
 				(at 0 -13.97 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5327,7 +5327,7 @@
 					)
 				)
 			)
-			(property "Footprint" "USB-Sounder:PH-2x8RG"
+			(property "Footprint" "USB-Sounder:FTSH-108-01-L-D-RA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5338,7 +5338,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://akizukidenshi.com/goodsaffix/PH-2xXXRG.PDF"
+			(property "Datasheet" "https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xx-d-xx-xx-mkt.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5349,7 +5349,7 @@
 					)
 				)
 			)
-			(property "Description" "Useconn PH-2x8RG 2.54mm dual-row right-angle pin header, 2x8, gold plated, 1A. Odd pins 1-15 and even pins 2-16. Pin 1 is the row nearer the solder-tail side. Mating pin 6.0mm, tail 3.0mm, hole 1.02mm."
+			(property "Description" "Samtec FTSH-108-01-L-D-RA 1.27mm dual-row right-angle pin header, 2x8, 10u in gold, post 3.05mm. Pin 1 tail row at x=0 (rear), pin 2 at x=1.27. Pins increase along +Y. Mating pins extend toward +X."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5371,7 +5371,7 @@
 					)
 				)
 			)
-			(property "MPN" "PH-2x8RG"
+			(property "MPN" "FTSH-108-01-L-D-RA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5382,7 +5382,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "PH-2x8RG pin header 2.54mm 2x8 right angle Useconn"
+			(property "ki_keywords" "FTSH-108-01-L-D-RA pin header 1.27mm 2x8 right angle Samtec"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5393,7 +5393,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "PH-2x8RG*"
+			(property "ki_fp_filters" "FTSH-108-01-L-D-RA*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5404,7 +5404,7 @@
 					)
 				)
 			)
-			(symbol "PH-2x8RG_0_1"
+			(symbol "FTSH-108-01-L-D-RA_0_1"
 				(rectangle
 					(start -5.08 11.43)
 					(end 5.08 -11.43)
@@ -5417,7 +5417,7 @@
 					)
 				)
 			)
-			(symbol "PH-2x8RG_1_1"
+			(symbol "FTSH-108-01-L-D-RA_1_1"
 				(pin passive line
 					(at -7.62 8.89 0)
 					(length 2.54)
@@ -29703,7 +29703,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "USB-Sounder:RCJ-22_Dual"
+		(property "Footprint" "USB-Sounder:RCJ-2123"
 			(at 90.17 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -29714,7 +29714,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/rcj-21.pdf"
 			(at 90.17 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -39820,7 +39820,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "USB-Sounder:RCJ-22_Dual"
+		(property "Footprint" "USB-Sounder:RCJ-2123"
 			(at 339.09 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -39831,7 +39831,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/rcj-21.pdf"
 			(at 339.09 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -46723,7 +46723,7 @@
 		)
 	)
 	(symbol
-		(lib_id "USB-Sounder:FH-2x10RG")
+		(lib_id "USB-Sounder:CLP-110-02-G-DH")
 		(at 124.46 55.88 0)
 		(unit 1)
 		(body_style 1)
@@ -46754,7 +46754,7 @@
 				)
 			)
 		)
-		(property "Footprint" "USB-Sounder:FH-2x10RG"
+		(property "Footprint" "USB-Sounder:CLP-110-02-G-DH"
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -46765,7 +46765,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://akizukidenshi.com/goodsaffix/FH-2xXXRG.pdf"
+		(property "Datasheet" "https://suddendocs.samtec.com/prints/clp-1xx-xx-x-dh-x-xx-mkt.pdf"
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -46776,7 +46776,7 @@
 				)
 			)
 		)
-		(property "Description" "Chang Enn / Useconn FH-2X10RG 2.54mm dual-row right-angle female socket, 2x10, gold, 3A. Housing 25.90x5.00mm, height 8.50mm, lead 3.2mm, hole 1.02mm. Pin 1 is the solder row nearest the housing; odd pins 1-19 are on that row. Akizuki 131515."
+		(property "Description" "Samtec CLP-110-02-G-DH 1.27mm dual-row horizontal (right-angle) SMT socket, 2x10, 10u in gold. Pin 1 is the front (opening side) pad row; pin 2 the rear row. Opening faces -X."
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -46798,7 +46798,7 @@
 				)
 			)
 		)
-		(property "MPN" "FH-2X10RG"
+		(property "MPN" "CLP-110-02-G-DH"
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -51759,7 +51759,7 @@
 		)
 	)
 	(symbol
-		(lib_id "USB-Sounder:PH-2x8RG")
+		(lib_id "USB-Sounder:FTSH-108-01-L-D-RA")
 		(at 295.91 73.66 0)
 		(unit 1)
 		(body_style 1)
@@ -51790,7 +51790,7 @@
 				)
 			)
 		)
-		(property "Footprint" "USB-Sounder:PH-2x8RG"
+		(property "Footprint" "USB-Sounder:FTSH-108-01-L-D-RA"
 			(at 295.91 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -51801,7 +51801,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://akizukidenshi.com/goodsaffix/PH-2xXXRG.PDF"
+		(property "Datasheet" "https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xx-d-xx-xx-mkt.pdf"
 			(at 295.91 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -51812,7 +51812,7 @@
 				)
 			)
 		)
-		(property "Description" "Useconn PH-2x8RG 2.54mm dual-row right-angle pin header, 2x8, gold plated, 1A. Odd pins 1-15 and even pins 2-16. Pin 1 is the row nearer the solder-tail side. Mating pin 6.0mm, tail 3.0mm, hole 1.02mm."
+		(property "Description" "Samtec FTSH-108-01-L-D-RA 1.27mm dual-row right-angle pin header, 2x8, 10u in gold, post 3.05mm. Pin 1 tail row at x=0 (rear), pin 2 at x=1.27. Pins increase along +Y. Mating pins extend toward +X."
 			(at 295.91 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -51834,7 +51834,7 @@
 				)
 			)
 		)
-		(property "MPN" "PH-2x8RG"
+		(property "MPN" "FTSH-108-01-L-D-RA"
 			(at 295.91 73.66 0)
 			(hide yes)
 			(show_name no)

@@ -32,7 +32,7 @@ MCU は SoC 基板の U6。回路の正は `Circuit/USB-Sounder-v1_soc.kicad_sch
 | 5    | PC1      | DEBUG_LED。D8 を Q2 経由で +12V 駆動。詳細は [USB-Sounder.mdc](./USB-Sounder.mdc) の「デバッグ用LED」                                                         |
 | 6    | PC2      | SD_LED。D1 を Q1 経由で +12V 駆動。詳細は [SD-CARD.mdc](./SD-CARD.mdc)                                                                                        |
 | 7    | PC3      | 未接続。テストパッドに出してよい                                                                                                                             |
-| 8    | VSSA     | AGND。J5 の 20 番からアナログ基板の AGND (J2 の 20 番) へ出る。VSS_1 と VSS_3、USB / SD のシールド、Flash の GND は DGND。DGND と AGND は基板間コネクタ J5 / J2 の偶数ピンと 20 番でつながる                                                 |
+| 8    | VSSA     | AGND。J5 の 20 番からアナログ基板の AGND (J2 の 20 番) へ出る。VSS_1 と VSS_3、USB / SD のシールド、Flash の GND は DGND。SoC 基板の VSSA は、測定入力の GND と同じ「島」で、DGND とは GND ベタの首 1 か所でだけつながる (ネットは DGND に統一)。基板間コネクタ J5 / J2 の偶数ピンと 20 番でも DGND と AGND はつながる                                                 |
 | 9    | VDDA     | +A3.3V。J5 の 19 番 (アナログ基板の AZ1117 出力) から供給。C19 1µF と C23 0.1µF で VSSA へ。SoC 基板上で +D3.3V とは繋がっていない。フェライトも無い。AP63203 の EN 遅延のため、VDD_IO より先に立ち上がる (PA3 を駆動する U2 も +A3.3V。要確認)。LQFP48 で VREF+ が別ピンかは要確認 |
 | 10   | PA0      | SW3 MAIN。反対側は DGND。C13 0.1µF。外付けプルアップは無く、ファームウェアで内蔵プルアップ入力にする。モード決定。長押しとダブルクリックはファームウェア     |
 | 11   | PA1      | SW4 UP。PA0 と同じ。C16 0.1µF。押すと DGND、内蔵プルアップ                                                                                                   |
