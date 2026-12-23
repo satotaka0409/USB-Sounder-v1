@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Useconn PH-2x8RG 2.54mm dual-row right-angle pin header, 2x8. Body 20.32x5.00mm, pin 0.64mm square, recommended hole 1.02mm. Pin 1 is the row nearer the solder tails (x=0); pin 2 is the far row (x=2.54). Odd pins 1-15 on the pin-1 row. Mating pins extend 6.0mm toward +X.")
+	(descr "Useconn PH-2x8RG 2.54mm dual-row right-angle pin header, 2x8. Body 20.32x5.00mm, pin 0.64mm square, recommended hole 1.02mm. Pin 1 is the row nearer the mating pins (x=2.54); pin 2 is the rear row (x=0). Odd pins 1-15 on the pin-1 row. Mating pins extend 6.0mm toward +X.")
 	(tags "pin header male right-angle 2.54mm 2x8 PH-2x8RG")
 	(property "Reference" "REF**"
 		(at 1.27 -2.6 0)
@@ -51,6 +51,20 @@
 			)
 		)
 	)
+	(property "Manufacturer" "Useconn"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "930f5aa3-df4d-4a42-a5c1-5ccda289f507")
+		(effects (font (size 1.27 1.27) (thickness 0.15)))
+	)
+	(property "MPN" "PH-2x8RG"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d3e8ab06-049a-4067-894c-04f780cd523f")
+		(effects (font (size 1.27 1.27) (thickness 0.15)))
+	)
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
@@ -86,8 +100,8 @@
 		(uuid "84bb9d8c-145d-40d8-ba0b-b32f0e15839e")
 	)
 	(fp_line
-		(start -1.6 -1.7)
-		(end -0.4 -1.7)
+		(start 2.94 -1.7)
+		(end 4.14 -1.7)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -96,8 +110,8 @@
 		(uuid "3b24137b-03a1-4b04-9f54-fa4169527ba9")
 	)
 	(fp_line
-		(start -1.6 -1.7)
-		(end -1.6 -0.5)
+		(start 4.14 -1.7)
+		(end 4.14 -0.5)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -128,7 +142,7 @@
 		)
 	)
 	(pad "1" thru_hole rect
-		(at 0.00 0.00)
+		(at 2.54 0.00)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -136,7 +150,7 @@
 		(uuid "90256db1-7e61-446a-adf4-3bf557467169")
 	)
 	(pad "2" thru_hole circle
-		(at 2.54 0.00)
+		(at 0.00 0.00)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -144,7 +158,7 @@
 		(uuid "3e845f4b-d2a2-4138-a568-e014cc8cd52e")
 	)
 	(pad "3" thru_hole circle
-		(at 0.00 2.54)
+		(at 2.54 2.54)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -152,7 +166,7 @@
 		(uuid "37f4a4e7-d3d8-4b33-832e-f4932bc02c75")
 	)
 	(pad "4" thru_hole circle
-		(at 2.54 2.54)
+		(at 0.00 2.54)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -160,7 +174,7 @@
 		(uuid "5f70344c-e05b-40fd-9e4b-35e047e8fe39")
 	)
 	(pad "5" thru_hole circle
-		(at 0.00 5.08)
+		(at 2.54 5.08)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -168,7 +182,7 @@
 		(uuid "2d8edd03-e7a7-4788-b2ff-3071ece0e7ff")
 	)
 	(pad "6" thru_hole circle
-		(at 2.54 5.08)
+		(at 0.00 5.08)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -176,7 +190,7 @@
 		(uuid "7361e8d0-0507-4d25-9286-714aff2d58c3")
 	)
 	(pad "7" thru_hole circle
-		(at 0.00 7.62)
+		(at 2.54 7.62)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -184,7 +198,7 @@
 		(uuid "794a0172-277d-4b81-b5e6-8da9ff444233")
 	)
 	(pad "8" thru_hole circle
-		(at 2.54 7.62)
+		(at 0.00 7.62)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -192,7 +206,7 @@
 		(uuid "9cc72103-d37f-4b3a-b745-b5ed9ce85d16")
 	)
 	(pad "9" thru_hole circle
-		(at 0.00 10.16)
+		(at 2.54 10.16)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -200,7 +214,7 @@
 		(uuid "e1288aed-4ca3-4432-a948-e99622c3fec6")
 	)
 	(pad "10" thru_hole circle
-		(at 2.54 10.16)
+		(at 0.00 10.16)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -208,7 +222,7 @@
 		(uuid "8611f4ce-c22f-44e8-a03c-cb22e94f6908")
 	)
 	(pad "11" thru_hole circle
-		(at 0.00 12.70)
+		(at 2.54 12.70)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -216,7 +230,7 @@
 		(uuid "8d48a533-6676-4663-9e11-f0bc9c2f7e86")
 	)
 	(pad "12" thru_hole circle
-		(at 2.54 12.70)
+		(at 0.00 12.70)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -224,7 +238,7 @@
 		(uuid "16b200b3-90df-419b-9f13-2e197dbc460b")
 	)
 	(pad "13" thru_hole circle
-		(at 0.00 15.24)
+		(at 2.54 15.24)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -232,7 +246,7 @@
 		(uuid "3861cf79-fac9-4594-b691-5b5bdf842b01")
 	)
 	(pad "14" thru_hole circle
-		(at 2.54 15.24)
+		(at 0.00 15.24)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -240,7 +254,7 @@
 		(uuid "14adbd69-0138-450d-9946-0efc331146fb")
 	)
 	(pad "15" thru_hole circle
-		(at 0.00 17.78)
+		(at 2.54 17.78)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")
@@ -248,7 +262,7 @@
 		(uuid "8cb72f0c-3d2e-419b-9fbc-84557a250562")
 	)
 	(pad "16" thru_hole circle
-		(at 2.54 17.78)
+		(at 0.00 17.78)
 		(size 1.7 1.7)
 		(drill 1.02)
 		(layers "*.Cu" "*.Mask")

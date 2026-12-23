@@ -31,6 +31,20 @@
 		(uuid "c4a2cf10-3ec7-4f56-81dd-c87dddd629ee")
 		(effects (font (size 1.27 1.27) (thickness 0.15)))
 	)
+	(property "Manufacturer" "Chang Enn"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cd8a1376-f24a-4792-9607-c02a681cea1c")
+		(effects (font (size 1.27 1.27) (thickness 0.15)))
+	)
+	(property "MPN" "FH-2x8RG"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5cc478f2-ae84-4935-8da7-09519064e225")
+		(effects (font (size 1.27 1.27) (thickness 0.15)))
+	)
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect

@@ -19,6 +19,8 @@ alwaysApply: true
 - 外に出ているコネクタのピン配列
   - `.cursor/rules/外部コネクタピン配列.csv`
   - 回路図の正: `Circuit/USB-Sounder-v1_soc.kicad_sch`、`Circuit/USB-Sounder-v1_analog.kicad_sch`
+- コネクタのデータシート
+  - `.cursor/rules/UsedConnector/` (FH-2xXXRG.pdf、PH-2xXXRG.pdf を含む)
 - MCU のピン番号
   - `.cursor/rules/CH32V305CCT6.mdc`
 - チップとバス

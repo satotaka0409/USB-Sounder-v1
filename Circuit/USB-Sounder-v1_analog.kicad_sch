@@ -3056,7 +3056,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "USB-Sounder:CLP-110-02-G-DH"
+		(symbol "USB-Sounder:FH-2x10RG"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -3076,7 +3076,7 @@
 					)
 				)
 			)
-			(property "Value" "CLP-110-02-G-DH"
+			(property "Value" "FH-2x10RG"
 				(at 1.27 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3086,7 +3086,7 @@
 					)
 				)
 			)
-			(property "Footprint" "USB-Sounder:CLP-110-02-G-DH"
+			(property "Footprint" "USB-Sounder:FH-2x10RG"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3097,7 +3097,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://suddendocs.samtec.com/prints/clp-1xx-xx-x-dh-x-xx-mkt.pdf"
+			(property "Datasheet" "https://akizukidenshi.com/goodsaffix/FH-2xXXRG.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3108,7 +3108,29 @@
 					)
 				)
 			)
-			(property "Description" "Samtec CLP-110-02-G-DH 1.27mm dual-row horizontal (right-angle) SMT socket, 2x10, 10u in gold. Pin 1 is the front (opening side) pad row; pin 2 the rear row. Opening faces -X."
+			(property "Description" "Chang Enn / Useconn FH-2X10RG 2.54mm dual-row right-angle female socket, 2x10, gold, 3A. Housing 25.90x5.00mm, height 8.50mm, lead 3.2mm, hole 1.02mm. Pin 1 is the solder row nearest the housing; odd pins 1-19 are on that row. Akizuki 131515."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "FH-2x10RG FH-2X10RG pin socket female right angle 2x10 Chang Enn Useconn Akizuki 131515"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "FH-2x10RG* PinSocket_2x10*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3130,7 +3152,7 @@
 					)
 				)
 			)
-			(property "MPN" "CLP-110-02-G-DH"
+			(property "MPN" "FH-2X10RG"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3141,29 +3163,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "CLP-110-02-G-DH socket female 1.27mm 2x10 horizontal right angle Samtec"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "CLP-110-02-G-DH*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "CLP-110-02-G-DH_0_1"
+			(symbol "FH-2x10RG_0_1"
 				(rectangle
 					(start -1.27 11.43)
 					(end 3.81 -13.97)
@@ -3187,107 +3187,19 @@
 					)
 				)
 				(rectangle
-					(start -1.27 7.747)
-					(end 0 7.493)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -10.033)
-					(end 0 -10.287)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -12.573)
-					(end 0 -12.827)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
 					(start 3.81 10.287)
 					(end 2.54 10.033)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -3308,8 +3220,30 @@
 					)
 				)
 				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
 					(start 3.81 5.207)
 					(end 2.54 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -3330,8 +3264,30 @@
 					)
 				)
 				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
 					(start 3.81 0.127)
 					(end 2.54 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -3352,8 +3308,30 @@
 					)
 				)
 				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
 					(start 3.81 -4.953)
 					(end 2.54 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -3374,8 +3352,30 @@
 					)
 				)
 				(rectangle
+					(start -1.27 -10.033)
+					(end 0 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
 					(start 3.81 -10.033)
 					(end 2.54 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -12.573)
+					(end 0 -12.827)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -3396,7 +3396,7 @@
 					)
 				)
 			)
-			(symbol "CLP-110-02-G-DH_1_1"
+			(symbol "FH-2x10RG_1_1"
 				(pin passive line
 					(at -5.08 10.16 0)
 					(length 3.81)
@@ -3542,7 +3542,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at -5.08 0.00 0)
 					(length 3.81)
 					(name "Pin_9"
 						(effects
@@ -3560,7 +3560,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at 7.62 0.00 180)
 					(length 3.81)
 					(name "Pin_10"
 						(effects
@@ -3722,7 +3722,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -12.7 0)
+					(at -5.08 -12.70 0)
 					(length 3.81)
 					(name "Pin_19"
 						(effects
@@ -3740,7 +3740,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -12.7 180)
+					(at 7.62 -12.70 180)
 					(length 3.81)
 					(name "Pin_20"
 						(effects
@@ -7219,7 +7219,415 @@
 			)
 			(embedded_fonts no)
 		)
-	)
+	
+        	(symbol "USB-Sounder:PH-2x8RG"
+    		(pin_names
+    			(offset 0.508)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "J"
+    			(at 0 13.97 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Value" "PH-2x8RG"
+    			(at 0 -13.97 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Footprint" "USB-Sounder:PH-2x8RG"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" "https://akizukidenshi.com/goodsaffix/PH-2xXXRG.PDF"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "Useconn PH-2x8RG 2.54mm dual-row right-angle pin header, 2x8, gold plated, 1A. Odd pins 1-15 and even pins 2-16. Pin 1 is the row nearer the mating pins. Mating pin 6.0mm, tail 3.0mm, hole 1.02mm."
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "PH-2x8RG pin header 2.54mm 2x8 right angle Useconn"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_fp_filters" "PH-2x8RG*"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Manufacturer" "Useconn"
+    			(at 0 0 0)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "MPN" "PH-2x8RG"
+    			(at 0 0 0)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "PH-2x8RG_0_1"
+    			(rectangle
+    				(start -5.08 11.43)
+    				(end 5.08 -11.43)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type background)
+    				)
+    			)
+    		)
+    		(symbol "PH-2x8RG_1_1"
+    			(pin passive line
+    				(at -7.62 8.89 0)
+    				(length 2.54)
+    				(name "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 7.62 8.89 180)
+    				(length 2.54)
+    				(name "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -7.62 6.35 0)
+    				(length 2.54)
+    				(name "3"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "3"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 7.62 6.35 180)
+    				(length 2.54)
+    				(name "4"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "4"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -7.62 3.81 0)
+    				(length 2.54)
+    				(name "5"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "5"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 7.62 3.81 180)
+    				(length 2.54)
+    				(name "6"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "6"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -7.62 1.27 0)
+    				(length 2.54)
+    				(name "7"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "7"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 7.62 1.27 180)
+    				(length 2.54)
+    				(name "8"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "8"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -7.62 -1.27 0)
+    				(length 2.54)
+    				(name "9"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "9"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 7.62 -1.27 180)
+    				(length 2.54)
+    				(name "10"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "10"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -7.62 -3.81 0)
+    				(length 2.54)
+    				(name "11"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "11"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 7.62 -3.81 180)
+    				(length 2.54)
+    				(name "12"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "12"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -7.62 -6.35 0)
+    				(length 2.54)
+    				(name "13"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "13"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 7.62 -6.35 180)
+    				(length 2.54)
+    				(name "14"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "14"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -7.62 -8.89 0)
+    				(length 2.54)
+    				(name "15"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "15"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 7.62 -8.89 180)
+    				(length 2.54)
+    				(name "16"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "16"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+  )
 	(text "-9V"
 		(exclude_from_sim no)
 		(at 445.008 299.72 0)
@@ -46888,7 +47296,7 @@
 		)
 	)
 	(symbol
-		(lib_id "USB-Sounder:CLP-110-02-G-DH")
+		(lib_id "USB-Sounder:FH-2x10RG")
 		(at 124.46 55.88 0)
 		(unit 1)
 		(body_style 1)
@@ -46919,7 +47327,7 @@
 				)
 			)
 		)
-		(property "Footprint" "USB-Sounder:CLP-110-02-G-DH"
+		(property "Footprint" "USB-Sounder:FH-2x10RG"
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -46930,7 +47338,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://suddendocs.samtec.com/prints/clp-1xx-xx-x-dh-x-xx-mkt.pdf"
+		(property "Datasheet" "https://akizukidenshi.com/goodsaffix/FH-2xXXRG.pdf"
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -46941,7 +47349,7 @@
 				)
 			)
 		)
-		(property "Description" "Samtec CLP-110-02-G-DH 1.27mm dual-row horizontal (right-angle) SMT socket, 2x10, 10u in gold. Pin 1 is the front (opening side) pad row; pin 2 the rear row. Opening faces -X."
+		(property "Description" "Chang Enn / Useconn FH-2X10RG 2.54mm dual-row right-angle female socket, 2x10, gold, 3A. Housing 25.90x5.00mm, height 8.50mm, lead 3.2mm, hole 1.02mm. Pin 1 is the solder row nearest the housing; odd pins 1-19 are on that row. Akizuki 131515."
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -46963,7 +47371,7 @@
 				)
 			)
 		)
-		(property "MPN" "CLP-110-02-G-DH"
+		(property "MPN" "FH-2X10RG"
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -51924,150 +52332,6 @@
 		)
 	)
 	(symbol
-		(lib_id "USB-Sounder:FTSH-108-01-L-D-RA")
-		(at 295.91 73.66 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "dab07515-4a2a-47b6-9427-22b543960b0f")
-		(property "Reference" "J3"
-			(at 295.91 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SPI I2C Connector"
-			(at 295.91 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "USB-Sounder:FTSH-108-01-L-D-RA"
-			(at 295.91 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xx-d-xx-xx-mkt.pdf"
-			(at 295.91 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Samtec FTSH-108-01-L-D-RA 1.27mm dual-row right-angle pin header, 2x8, 10u in gold, post 3.05mm. Pin 1 tail row at x=0 (rear), pin 2 at x=1.27. Pins increase along +Y. Mating pins extend toward +X."
-			(at 295.91 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Useconn"
-			(at 295.91 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "FTSH-108-01-L-D-RA"
-			(at 295.91 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "8"
-			(uuid "70224306-969a-442f-a9aa-b41862afd10e")
-		)
-		(pin "10"
-			(uuid "712040ab-3e7b-4806-8290-c7b11e4b4a63")
-		)
-		(pin "1"
-			(uuid "849d81ce-0476-45c5-bc91-efd2c5180971")
-		)
-		(pin "3"
-			(uuid "2c0636e2-e3c1-49b9-a49c-a21bd4153fb1")
-		)
-		(pin "4"
-			(uuid "516c4671-ef0a-4887-9ba1-a6406400bf4d")
-		)
-		(pin "6"
-			(uuid "3531c7f9-9f07-43af-bebf-2e3d973343f9")
-		)
-		(pin "9"
-			(uuid "bdda37cc-36d5-4b6b-b393-e46321df626c")
-		)
-		(pin "16"
-			(uuid "4ad69151-c5c1-444c-83fb-bf0d99f0ce5a")
-		)
-		(pin "14"
-			(uuid "109ce4d5-7386-4bfe-b45d-82a85bfad621")
-		)
-		(pin "15"
-			(uuid "4669ff6d-da98-4a41-b1c2-d3d0f95125a8")
-		)
-		(pin "7"
-			(uuid "10357ba3-2f87-45e8-abec-99d5ad328179")
-		)
-		(pin "2"
-			(uuid "5e8ff814-ee3c-4b97-ad41-3a26d9529a9b")
-		)
-		(pin "5"
-			(uuid "acb603ff-79a6-481d-a852-5d42a9a70a79")
-		)
-		(pin "11"
-			(uuid "822c9a2b-993c-4225-a4c6-39fe6e63c498")
-		)
-		(pin "12"
-			(uuid "0e5c42b1-aa19-4102-aea9-6687241a7515")
-		)
-		(pin "13"
-			(uuid "4b52f302-d935-4dcc-b1b1-24a2ceef6f32")
-		)
-		(instances
-			(project "USB-Sounder-v1_analog"
-				(path "/36a53b1c-6317-4905-a535-c011c94bd04e"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 187.96 180.34 0)
 		(unit 1)
@@ -55658,7 +55922,92 @@
 			)
 		)
 	)
-	(sheet_instances
+	  (symbol (lib_id "USB-Sounder:PH-2x8RG") (at 295.91 73.66 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "33d1b804-524a-4263-9bfd-cf2ea8809ff8")
+    (property "Reference" "J3"
+      (at 295.91 57.15 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Value" "SPI I2C Connector"
+      (at 295.91 59.69 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Footprint" "USB-Sounder:PH-2x8RG"
+      (at 295.91 73.66 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Datasheet" "https://akizukidenshi.com/goodsaffix/PH-2xXXRG.PDF"
+      (at 295.91 73.66 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				) (hide yes))
+    )
+    (property "Description" "Useconn PH-2x8RG 2.54mm dual-row right-angle pin header, 2x8, gold plated, 1A. Odd pins 1-15 and even pins 2-16. Pin 1 is the row nearer the mating pins. Mating pin 6.0mm, tail 3.0mm, hole 1.02mm."
+      (at 295.91 73.66 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				) (hide yes))
+    )
+    (property "Manufacturer" "Useconn" (at 295.91 73.66 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "PH-2x8RG" (at 295.91 73.66 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (pin "1" (uuid "3ab820f0-b8d3-49a5-8e17-3c3440bf0766"))
+    (pin "10" (uuid "fda35bb5-4e5d-4e73-abde-b450dc029650"))
+    (pin "11" (uuid "d0614a0e-3f81-4ac4-b5ca-2ed591c6ecb8"))
+    (pin "12" (uuid "7080f5db-f1a9-4277-ab9f-9a0fc4a2f3bc"))
+    (pin "13" (uuid "2c4e2928-8dad-4d70-8b6c-759208d428a3"))
+    (pin "14" (uuid "00256041-b535-4a76-b296-526a2ca097f8"))
+    (pin "15" (uuid "56ba374e-a13e-46c2-8cae-29b0d96a0537"))
+    (pin "16" (uuid "59421b08-89b6-4505-b620-d2cf78bade0a"))
+    (pin "2" (uuid "40f0155a-6a5d-4ba1-a6b2-09a35acf75e2"))
+    (pin "3" (uuid "76fbbb12-faac-4c72-8a66-db68b1746b8d"))
+    (pin "4" (uuid "636a787b-bae4-4449-830c-c89cf6fc2350"))
+    (pin "5" (uuid "3d248d92-ec43-44ed-8bce-944285ae460a"))
+    (pin "6" (uuid "0820bd19-ed60-4473-b949-a570ec7e6972"))
+    (pin "7" (uuid "b94ed58e-3e58-4ff4-a523-85c41a41374b"))
+    (pin "8" (uuid "12aa8e65-602d-493f-99b2-c119eaaa8370"))
+    (pin "9" (uuid "e1a49004-911a-4b30-bbd9-b0d9feeabfa7"))
+    (instances
+      (project "USB-Sounder-v1_analog"
+        (path "/36a53b1c-6317-4905-a535-c011c94bd04e"
+          (reference "J3")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (sheet_instances
 		(path "/"
 			(page "1")
 		)
