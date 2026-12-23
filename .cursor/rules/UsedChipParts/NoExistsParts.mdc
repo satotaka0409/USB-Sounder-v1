@@ -1,0 +1,43 @@
+---
+alwaysApply: false
+---
+
+# データシート未取得・MPN 未設定だったチップパーツ (解決済み)
+
+以前 `UsedChipParts` に格納できなかった部品と、MPN が決まっていなかった部品の記録。2026-12-23 にすべて解決した。データシートは JLCPCB のミラーから取得して、このフォルダに置いてある。
+
+新しく取得できない部品が出たら、この表に行を追加する。
+
+## 採用した部品
+
+在庫と単価は 2026-12-23 時点の JLCPCB の値。単価は 1 個のときの USD。
+
+| 参照記号 | 基板 | 値 | MPN / メーカー | LCSC | フットプリント | データシート |
+|---|---|---|---|---|---|---|
+| L1 | soc | 100µH | BCIHP1040-101M / BC (Bao Cheng Elec) | C237954 | L_Wuerth_HCI-1040 (変更なし。推奨ランドと一致) | BC_BCIHP1040-101M_C237954.pdf |
+| L2 | soc | 1µH | SWPA4020S1R0NT / Sunlord | C91254 | `Inductor_SMD:L_Sunlord_SWPA4020S` (MAPI-4020 から変更) | Sunlord_SWPA_series.pdf |
+| L4 | soc | 4.7µH | SWPA4020S4R7MT / Sunlord | C48427 | `Inductor_SMD:L_Sunlord_SWPA4020S` (MAPI-4020 から変更) | Sunlord_SWPA_series.pdf |
+| D3 | soc | B230 | B230-13-F / Diodes Incorporated | C110482 | SMB | Diodes_B230-13-F_C110482.pdf |
+| D6 | soc | BZX384C4V3 | BZX384-C4V3,115 / Nexperia | C454988 | SOD-323 | Nexperia_BZX384-C4V3_C454988.pdf |
+| D9 | soc | 1N4148W | 1N4148W / Semtech Electronics | C81598 (Basic) | `Diode_SMD:D_SOD-123` (DO-35 THT から変更) | Semtech_1N4148W_C81598.pdf |
+| D1, D2, D5, D10, D11, D12, D13 | analog | 1N4148W | 1N4148W / Semtech Electronics | C81598 (Basic) | `Diode_SMD:D_SOD-123` (DO-35 THT から変更) | Semtech_1N4148W_C81598.pdf |
+| D2 | soc | PESD3V3L1BA | PESD3V3L1BA,115 / Nexperia | C51450 | SOD-323 | Nexperia_PESD3V3L1BA_C51450.pdf |
+| D3, D4, D8, D9, D14, D15 | analog | PESD12VL1BA | PESD12VL1BA,115 / Nexperia | C38558 | SOD-323 | Nexperia_PESD12VL1BA_C38558.pdf |
+
+PESD の 2 品種は、データシートを取得しただけで、回路図に LCSC 番号は書いていない。
+
+## 選定の理由
+
+- L1: MC34063 の電流制限は R20 で 0.3V ÷ 0.24Ω ≒ 1.25A。BCIHP1040-101M の Isat は 3.0A、Irms は 2.25A、DCR は 355mΩ。シールド型を選んだ。推奨ランドは外寸 11.8 / パッド間隔 4.45 / パッド高さ 4.6、今の HCI-1040 は 11.5 / 4.5 / 4.0。
+- L2: −12V 出力の後段フィルタ。流れるのはアナログ基板の −9V LDO 分だけ。Isat は 4.78A、DCR は 38mΩ、単価は 0.055。
+- L4: AP63203 の出力。負荷は数百 mA。Isat は 2.5A、Irms は 1.34A、DCR は 98mΩ。Würth 純正の 74438357047 (C6707914) は単価 3.18 と高いので見送った。
+- SWPA4020 の推奨ランドはパッド間隔 1.9、パッド幅 1.1、高さ 3.7。MAPI-4020 のパッドは内側 (中心 ±1.185、幅 0.98) にあるので、フットプリントを替えた。
+- D3: 元の B230 そのもの。30V 2A、Vf 0.5V@2A。MSKSEMI の互換品は Vf が 0.7V あるので見送った。
+- D6: 4.3V ±5%、300mW。消費は約 40mW ((12 − 4.3) ÷ 820Ω × 4.3V)。
+- 1N4148 → 1N4148W: DO-35 の THT をやめて、SOD-123 のチップ品にした。100V 150mA。JLCPCB の Basic 部品。
+
+## 基板の変更点
+
+- soc D9: SOD-123 にして B.Cu に置いた。旧 THT パッドの中心 (88.6, 49.5) と (88.6, 41.88) にビアを打ち、新しいパッドへ配線している。
+- soc L2 / L4: 中心は同じ位置のまま、フットプリントだけ替えた。既存の配線はそのままつながっている。
+- analog の 1N4148W 7 個: 旧パッドの中点に置き、カソード (1 番ピン) の向きを旧 K 側に合わせた。

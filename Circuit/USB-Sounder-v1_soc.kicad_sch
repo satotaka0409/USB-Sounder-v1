@@ -32596,7 +32596,7 @@
 				)
 			)
 		)
-		(property "Value" "1N4148"
+		(property "Value" "1N4148W"
 			(at 287.274 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32606,7 +32606,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+		(property "Footprint" "Diode_SMD:D_SOD-123"
 			(at 287.02 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -32617,7 +32617,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1811061725_ST-Semtech-1N4148W_C81598.pdf"
 			(at 287.02 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -32651,6 +32651,39 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 287.02 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Semtech Electronics"
+			(at 287.02 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 287.02 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C81598"
 			(at 287.02 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -33875,7 +33908,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Wuerth_MAPI-4020"
+		(property "Footprint" "Inductor_SMD:L_Sunlord_SWPA4020S"
 			(at 233.68 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -33886,7 +33919,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2310251551_Sunlord-SWPA4020S1R0NT_C91254.pdf"
 			(at 233.68 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -33898,6 +33931,39 @@
 			)
 		)
 		(property "Description" "Inductor"
+			(at 233.68 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Sunlord"
+			(at 233.68 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SWPA4020S1R0NT"
+			(at 233.68 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C91254"
 			(at 233.68 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -37359,7 +37425,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/power-inductors_bc-bao-cheng-elec-bcihp1040-101m_C237954.html"
 			(at 212.09 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -37371,6 +37437,39 @@
 			)
 		)
 		(property "Description" "Inductor"
+			(at 212.09 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "BC(Bao Cheng Elec)"
+			(at 212.09 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BCIHP1040-101M"
+			(at 212.09 184.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C237954"
 			(at 212.09 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -39005,7 +39104,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Wuerth_MAPI-4020"
+		(property "Footprint" "Inductor_SMD:L_Sunlord_SWPA4020S"
 			(at 323.85 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -39016,7 +39115,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2310251551_Sunlord-SWPA4020S4R7MT_C48427.pdf"
 			(at 323.85 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -39028,6 +39127,39 @@
 			)
 		)
 		(property "Description" "Inductor"
+			(at 323.85 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Sunlord"
+			(at 323.85 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SWPA4020S4R7MT"
+			(at 323.85 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C48427"
 			(at 323.85 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -40549,7 +40681,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.jameco.com/Jameco/Products/ProdDS/1538777.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Diodes-Incorporated-B230-13-F_C110482.pdf"
 			(at 154.94 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -40561,6 +40693,39 @@
 			)
 		)
 		(property "Description" "30V 2A Schottky Barrier Rectifier Diode, SMB"
+			(at 154.94 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Diodes Incorporated"
+			(at 154.94 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B230-13-F"
+			(at 154.94 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C110482"
 			(at 154.94 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -44845,7 +45010,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/85764/bzx384.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2407241029_Nexperia-BZX384-C4V3-115_C454988.pdf"
 			(at 228.6 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -44857,6 +45022,39 @@
 			)
 		)
 		(property "Description" "300mW Zener Diode, SOD-323"
+			(at 228.6 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Nexperia"
+			(at 228.6 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BZX384-C4V3,115"
+			(at 228.6 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C454988"
 			(at 228.6 85.09 0)
 			(hide yes)
 			(show_name no)
