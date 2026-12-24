@@ -77,8 +77,11 @@ constexpr std::uint8_t kPasiRxChEn = 1u << 5;
 constexpr std::uint8_t kPasiRxCh2SlotStereo = 1;
 constexpr std::uint8_t kPasiRxCh2SlotMono = 0;
 
-// CLK_CFG0 (0x32): bit7:2 = PASI_SAMP_RATE (10 = 192kHz)
+// CLK_CFG0 (0x32): bit7:2 = PASI_SAMP_RATE (0 = 自動検出、10 = 192kHz、15 = 96kHz、20 = 48kHz)
+constexpr std::uint8_t kSampRateAuto = 0u << 2;
 constexpr std::uint8_t kSampRate192k = 10u << 2;
+constexpr std::uint8_t kSampRate96k = 15u << 2;
+constexpr std::uint8_t kSampRate48k = 20u << 2;
 
 // CLK_CFG2 (0x34): bit6 = AUTO_PLL_FR_ALLOW (既定 1), bit3:1 = CLK_SRC_SEL
 constexpr std::uint8_t kAutoPllFrAllow = 1u << 6;
@@ -133,5 +136,24 @@ bool init(Status *status = nullptr, bool mono = false);
 // 引数: なし
 // 戻り値: true = I2C 書き込み成功、false = 失敗
 bool sleep();
+
+// サンプルレートを切り替えるために ADC / DAC をパワーダウンし、クロックを設定する (パワーアップは power_up() で行う)。
+//   48000 / 96000 / 192000: コントローラ構成。24.576MHz の CCLK から BCLK / FSYNC を出す
+//   44100: ターゲット構成。BCLK / FSYNC は入力になり、MCU (I2S2 マスタ) の BCLK から PLL でクロックを作る
+// 44.1kHz へ切り替えるときは、この関数で BCLK / FSYNC を入力にしてから MCU 側を出力にすること (出力どうしの衝突を避ける)。
+// init() の後で呼ぶ。約 kConfigWaitMs ブロックする。
+// 引数: hz = サンプルレート (Hz。44100 / 48000 / 96000 / 192000)
+// 戻り値: true = 設定した、false = 非対応のレート (何もしない) または I2C 書き込みに失敗
+bool configure_clock(std::uint32_t hz);
+
+// configure_clock() の後で ADC / DAC をパワーアップする。44.1kHz では MCU の BCLK を出してから呼ぶ。
+// 引数: なし
+// 戻り値: true = I2C 書き込み成功、false = 失敗
+bool power_up();
+
+// サンプルレートが TAC5212 のコントローラ構成 (24.576MHz CCLK) で作るものか。
+// 引数: hz = サンプルレート (Hz)
+// 戻り値: true = 48000 / 96000 / 192000 (TAC5212 が BCLK / FSYNC を出す)、false = それ以外 (44100 は MCU が出す)
+constexpr bool is_controller_rate(std::uint32_t hz) { return hz == 48000 || hz == 96000 || hz == 192000; }
 
 }  // namespace chips::tac5212

@@ -48,22 +48,17 @@ void UsbPlayback::update_feedback(std::uint32_t fill) {
     device_.set_feedback(static_cast<std::uint32_t>(static_cast<std::int32_t>(nominal_) + adj));
 }
 
-void UsbPlayback::on_playback_data(const std::uint8_t *data, std::uint16_t len) {
-    const std::uint32_t frames = len / usb::UsbAudioDevice::kBytesPerFrame;
+void UsbPlayback::on_playback_frames(const std::int32_t *lr, unsigned frames) {
     const std::uint32_t head = head_;
     const std::uint32_t fill = head - tail_;
 
     if (frames > kRingFrames - fill) {
         overruns_ = overruns_ + 1;  // 溢れる分はパケットごと捨てる
     } else {
-        for (std::uint32_t i = 0; i < frames; ++i, data += usb::UsbAudioDevice::kBytesPerFrame) {
+        for (std::uint32_t i = 0; i < frames; ++i, lr += 2) {
             std::int32_t *dst = &ring_[((head + i) & kMask) * 2];
-            for (unsigned ch = 0; ch < 2; ++ch) {
-                // 24bit リトルエンディアンを上位に左詰めする
-                dst[ch] = static_cast<std::int32_t>((static_cast<std::uint32_t>(data[ch * 3]) << 8) |
-                                                    (static_cast<std::uint32_t>(data[ch * 3 + 1]) << 16) |
-                                                    (static_cast<std::uint32_t>(data[ch * 3 + 2]) << 24));
-            }
+            dst[0] = lr[0];
+            dst[1] = lr[1];
         }
         barrier();
         head_ = head + frames;

@@ -39,6 +39,11 @@ public:
     // 戻り値: 文字列 (終端あり)。無ければ NULL (STALL になる)
     virtual const char *string(std::uint8_t index) = 0;
 
+    // BOS ディスクリプタ (デバイス能力を含む全体) を返す。bcdUSB を 0x0201 以上にした機能だけが返す。
+    // 引数: len = ディスクリプタ全体のバイト数 (出力)
+    // 戻り値: ディスクリプタ (呼び出しのあとも有効な配列)。無ければ NULL (既定。STALL になる)
+    virtual const std::uint8_t *bos_descriptor(std::uint16_t & /*len*/) { return nullptr; }
+
     // --- 状態通知 ---
 
     // バスリセットを通知する (構成は UsbDevice が on_configured(0) で解除済み)。
@@ -60,6 +65,11 @@ public:
     // 引数: itf = インターフェース番号
     // 戻り値: 現在の代替設定
     virtual std::uint8_t get_interface(std::uint8_t /*itf*/) { return 0; }
+
+    // CLEAR_FEATURE(ENDPOINT_HALT) を通知する (構成済みのときだけ)。バルクのデータトグルを DATA0 に戻すのに使う。
+    // 引数: ep = エンドポイントアドレス (bit7 = IN、EP0 は通知しない)
+    // 戻り値: なし
+    virtual void on_clear_halt(std::uint8_t /*ep*/) {}
 
     // --- クラス / ベンダリクエスト (EP0) ---
 

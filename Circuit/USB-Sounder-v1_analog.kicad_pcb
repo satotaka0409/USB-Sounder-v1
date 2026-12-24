@@ -3033,7 +3033,7 @@
 	(footprint "USB-Sounder:RCJ-2123"
 		(layer "F.Cu")
 		(uuid "1fb51a28-799d-4eae-861d-905b24691313")
-		(at 122 50)
+		(at 126.9 50)
 		(descr "Same Sky (CUI) RCJ-2123 side-by-side dual RCA jack (RCJ-21 series, X1 red, X2 white), right angle, PCB mount. Origin = housing front face centre; plug opening faces -Y (place on board edge). Land pattern from the RCJ-21 datasheet recommended PCB layout: barrel terminals 1 and 3 at x=+7 and x=-7 (2.5mm holes), centre terminals 2 at x=+3 and 4 at x=-11 (1.2mm holes), mounting tab slots 2.5x4.2mm at x=+-12.15. Pad numbers follow the schematic symbol: 1 = X1 centre (datasheet 2), 2 = X2 centre (datasheet 4), 3 = both barrels (datasheet 1 and 3). Housing depth is estimated from the datasheet.")
 		(tags "RCA dual side-by-side Same Sky CUI RCJ-21 RCJ-2123 audio jack")
 		(property "Reference" "J1"
@@ -9599,7 +9599,7 @@
 	(footprint "USB-Sounder:FH-2x10RG"
 		(layer "F.Cu")
 		(uuid "62751011-0fca-4235-893d-78549d7f8e1f")
-		(at 101.5 63.8)
+		(at 106.5 60.95)
 		(descr "Chang Enn / Useconn FH-2x10RG 2.54mm dual-row right-angle female socket, 2x10. Housing 25.90x5.00mm, height 8.50mm, lead 3.2mm, pin 0.60x0.40mm, recommended hole 1.02mm. Opening faces -X. Pin 1 is the solder row nearest the housing (x=0); pin 2 is the far row (x=2.54). Odd pins 1-19 on the near row.")
 		(tags "pin socket female right-angle 2.54mm 2x10 FH-2X10RG")
 		(property "Reference" "J2"
@@ -9686,7 +9686,7 @@
 			(uuid "34530684-be5f-40e5-830f-1783b9d85a2a")
 		)
 		(fp_rect
-			(start -6.72 -1.64)
+			(start -10.22 -1.64)
 			(end -1.48 24.5)
 			(stroke
 				(width 0.12)
@@ -9697,7 +9697,7 @@
 			(uuid "f23e0579-b9b7-4d89-863c-1616b2f08d90")
 		)
 		(fp_rect
-			(start -6.85 -1.77)
+			(start -10.35 -1.77)
 			(end 3.64 24.63)
 			(stroke
 				(width 0.05)
@@ -9708,8 +9708,8 @@
 			(uuid "f626382a-555f-4b8f-b44b-011211030d4b")
 		)
 		(fp_line
-			(start -6.6 -0.52)
-			(end -5.6 -1.52)
+			(start -10.1 -0.52)
+			(end -9.1 -1.52)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -9718,7 +9718,7 @@
 			(uuid "a5a9b393-3132-46de-b662-f6f0de79842f")
 		)
 		(fp_rect
-			(start -6.6 -1.52)
+			(start -10.1 -1.52)
 			(end -1.6 24.38)
 			(stroke
 				(width 0.1)
@@ -9729,7 +9729,7 @@
 			(uuid "ef2e6874-cfe5-4c6f-b907-9a0e8c778ada")
 		)
 		(fp_text user "${REFERENCE}"
-			(at -4.1 11.43 90)
+			(at -5.85 11.43 90)
 			(layer "F.Fab")
 			(uuid "a468d56f-05b1-4d1e-ace9-6c9378676fae")
 			(effects
@@ -22121,7 +22121,7 @@
 	(footprint "USB-Sounder:PH-2x8RG"
 		(layer "F.Cu")
 		(uuid "ddf1d0c1-268c-4792-9e98-2ee15b5286e4")
-		(at 104.54 113.7 180)
+		(at 108.04 114.05 180)
 		(descr "Useconn PH-2x8RG 2.54mm dual-row right-angle pin header, 2x8. Body 20.32x5.00mm, pin 0.64mm square, recommended hole 1.02mm. Pin 1 is the row nearer the mating pins (x=2.54); pin 2 is the rear row (x=0). Odd pins 1-15 on the pin-1 row. Mating pins extend 6.0mm toward +X.")
 		(tags "pin header male right-angle 2.54mm 2x8 PH-2x8RG")
 		(property "Reference" "J3"
@@ -22198,8 +22198,8 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 4.14 -1.7)
-			(end 4.14 -0.5)
+			(start 1.74 -1.5)
+			(end 1.74 -1.1)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -22208,8 +22208,8 @@
 			(uuid "515bdceb-1be4-4a75-b2f4-39814e459576")
 		)
 		(fp_line
-			(start 2.94 -1.7)
-			(end 4.14 -1.7)
+			(start 1.74 -1.5)
+			(end 3.34 -1.5)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -22218,8 +22218,8 @@
 			(uuid "b37c867a-96d4-4287-bc60-164f712b6a36")
 		)
 		(fp_rect
-			(start -1.35 -1.39)
-			(end 3.89 19.17)
+			(start 3.82 -1.39)
+			(end 6.56 19.17)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -22229,8 +22229,8 @@
 			(uuid "04f45e72-1634-4027-81db-ff31057bccd5")
 		)
 		(fp_rect
-			(start -1.85 -1.9)
-			(end 10.05 19.67)
+			(start -1.1 -1.52)
+			(end 6.69 19.3)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -22240,8 +22240,8 @@
 			(uuid "22df4d19-ed72-435c-90f0-eb71f766a38d")
 		)
 		(fp_line
-			(start -1.23 -0.4)
-			(end -0.4 -1.27)
+			(start 3.94 -0.4)
+			(end 4.77 -1.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -22250,8 +22250,8 @@
 			(uuid "e2464b14-9119-4384-bf6c-00381cf5e106")
 		)
 		(fp_rect
-			(start -1.23 -1.27)
-			(end 3.77 19.05)
+			(start 3.94 -1.27)
+			(end 6.44 19.05)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -22261,7 +22261,7 @@
 			(uuid "ab512d16-2449-4638-adaa-1134b34e2e25")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 1.27 8.89 270)
+			(at 5.19 8.89 270)
 			(layer "F.Fab")
 			(uuid "c6c506ce-eed7-4cf8-85f6-377f6bbe0b7e")
 			(effects
@@ -43669,8 +43669,8 @@
 		)
 	)
 	(gr_line
-		(start 100 50)
-		(end 180 50)
+		(start 101 50)
+		(end 179 50)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -43678,9 +43678,31 @@
 		(layer "Edge.Cuts")
 		(uuid "c328e6f8-c752-4b08-94f2-2083493dc018")
 	)
+	(gr_arc
+		(start 100 51)
+		(mid 100.292893 50.292893)
+		(end 101 50)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7c2d9e40-1b3a-4d65-9f20-1a2b3c4d5e01")
+	)
+	(gr_arc
+		(start 179 50)
+		(mid 179.707107 50.292893)
+		(end 180 51)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7c2d9e40-1b3a-4d65-9f20-1a2b3c4d5e02")
+	)
 	(gr_line
-		(start 100 125)
-		(end 100 50)
+		(start 100 124)
+		(end 100 51)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -43689,8 +43711,8 @@
 		(uuid "d0dd41e6-c74c-4f79-98d8-c86e81eb4d7d")
 	)
 	(gr_line
-		(start 172 125)
-		(end 100 125)
+		(start 171.055728 125)
+		(end 101 125)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -43699,9 +43721,31 @@
 		(uuid "aa201393-23d1-42dd-9faf-0d1a55e9d423")
 	)
 	(gr_arc
-		(start 172 125)
-		(mid 174.343145 119.343145)
-		(end 180 117)
+		(start 101 125)
+		(mid 100.292893 124.707107)
+		(end 100 124)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7c2d9e40-1b3a-4d65-9f20-1a2b3c4d5e03")
+	)
+	(gr_arc
+		(start 171.055728 125)
+		(mid 171.722395 124.745356)
+		(end 172.049536 124.111111)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7c2d9e40-1b3a-4d65-9f20-1a2b3c4d5e04")
+	)
+	(gr_arc
+		(start 172.049536 124.111111)
+		(mid 174.343146 119.343146)
+		(end 179.111111 117.049536)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -43709,9 +43753,20 @@
 		(layer "Edge.Cuts")
 		(uuid "b33e8741-3c47-461e-a307-3e169be1b373")
 	)
+	(gr_arc
+		(start 179.111111 117.049536)
+		(mid 179.745356 116.722395)
+		(end 180 116.055728)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7c2d9e40-1b3a-4d65-9f20-1a2b3c4d5e05")
+	)
 	(gr_line
-		(start 180 50)
-		(end 180 117)
+		(start 180 51)
+		(end 180 116.055728)
 		(stroke
 			(width 0.05)
 			(type default)

@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Useconn PH-2x10RG 2.54mm dual-row right-angle pin header, 2x10. Body 25.40x5.00mm, pin 0.64mm square, recommended hole 1.02mm. Pin 1 is the row nearer the mating pins (x=2.54); pin 2 is the rear row (x=0). Odd pins 1-19 on the pin-1 row. Mating pins extend 6.0mm toward +X.")
+	(descr "Useconn PH-2x10RG 2.54mm dual-row right-angle pin header, 2x10. Body 25.40x5.00mm (2.50mm thick, front face x=6.44), pin 0.64mm square, recommended hole 1.02mm. Pin 1 is the row nearer the mating pins (x=2.54); pin 2 is the rear row (x=0). Odd pins 1-19 on the pin-1 row. Mating pins extend 6.0mm toward +X from the front face; the pin-1 row is 3.9mm behind it.")
 	(tags "pin header male right-angle 2.54mm 2x10 PH-2x10RG")
 	(property "Reference" "REF**"
 		(at 1.27 -2.6 0)
@@ -68,8 +68,8 @@
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
-		(start -1.23 -1.27)
-		(end 3.77 24.13)
+		(start 3.94 -1.27)
+		(end 6.44 24.13)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -79,8 +79,8 @@
 		(uuid "73e56d12-1ed1-4c90-8d37-489ac4d8df08")
 	)
 	(fp_line
-		(start -1.23 -0.4)
-		(end -0.4 -1.27)
+		(start 3.94 -0.4)
+		(end 4.77 -1.27)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -89,8 +89,8 @@
 		(uuid "e682e928-8d46-4ac0-bb21-19f005743e22")
 	)
 	(fp_rect
-		(start -1.35 -1.39)
-		(end 3.89 24.25)
+		(start 3.82 -1.39)
+		(end 6.56 24.25)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -100,8 +100,8 @@
 		(uuid "a18261f3-fdd2-4940-88f6-772f189b12a9")
 	)
 	(fp_line
-		(start 2.94 -1.7)
-		(end 4.14 -1.7)
+		(start 1.74 -1.5)
+		(end 3.34 -1.5)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -110,8 +110,8 @@
 		(uuid "f01b25c9-de2b-402c-b8e6-b7e9446242ca")
 	)
 	(fp_line
-		(start 4.14 -1.7)
-		(end 4.14 -0.5)
+		(start 1.74 -1.5)
+		(end 1.74 -1.1)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -120,8 +120,8 @@
 		(uuid "7e146278-081a-45fa-9630-269b5052a2e5")
 	)
 	(fp_rect
-		(start -1.85 -1.9)
-		(end 10.05 24.75)
+		(start -1.1 -1.52)
+		(end 6.69 24.38)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -131,7 +131,7 @@
 		(uuid "f0bb382c-56cb-45fa-8452-c42682037a47")
 	)
 	(fp_text user "${REFERENCE}"
-		(at 1.27 11.43 90)
+		(at 5.19 11.43 90)
 		(layer "F.Fab")
 		(uuid "642edbc4-3c25-42cb-b92d-b9698f481c99")
 		(effects

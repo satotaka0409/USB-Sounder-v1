@@ -4,7 +4,7 @@
 #include <cstdint>
 
 // SPI2 の I2S 機能による送信 (MCU → TAC5212 DIN)。PB12=WS(FSYNC) / PB13=CK(BCLK) / PB15=SD(DIN)。
-// PB14 (DOUT、ADC 側) の受信は未対応。
+// ADC 側 (TAC5212 DOUT → PB5) の受信は I2S3 の io::I2sIn が行う。
 // 形式は Philips I2S、32bit データ x 2ch (BCLK = 64 x fs)。
 //
 // ダブルバッファ: 内部に前半 (kFirst) / 後半 (kSecond) の 2 面を持ち、DMA1 ch5 がサーキュラで
@@ -13,7 +13,8 @@
 // buffer() へサンプルを書いて commit() する。
 //   使い方: init() → 両面を buffer()/commit() で埋める → start() → ループで poll()
 //   kSlave : TAC5212 がコントローラ (tac5212::kControllerMode=true)。WS/CK は入力
-//   kMaster: MCU が WS/CK を出力 (HCLK 分周のため 192kHz は誤差が出る。目安用)
+//   kMaster: MCU が WS/CK を出力 (HCLK 分周のため誤差が出る。USB の 44.1kHz は 44.1176kHz になる)。
+//            WS/CK は I2S3 (io::I2sIn) と TAC5212 (ターゲット構成) へも入る
 namespace io {
 
 // I2S の動作ロール。kSlave: WS/CK は外部 (TAC5212) からの入力、kMaster: MCU が WS/CK を出力する
@@ -35,8 +36,9 @@ public:
     bool init(I2sRole role, std::uint32_t sample_rate_hz = 192000);
 
     // 送信開始 (先頭は kFirst 面)。DMA と I2S を有効にする。
+    // kSlave では WS (PB12) の立ち上がりを待ってから有効にする (先頭を左チャンネルに合わせる。最大 i2s_sync::kClockWaitMs)
     // 引数: なし
-    // 戻り値: true = 開始した、false = すでに送信中
+    // 戻り値: true = 開始した、false = すでに送信中、または kSlave で WS が来ない (止めたまま)
     bool start();
 
     // 送信停止。I2S・DMA を止めて割り込みフラグを消す。
@@ -94,6 +96,7 @@ private:
     alignas(4) std::int32_t buf_[2][kSamplesPerHalf] = {};  // [0] = kFirst 面、[1] = kSecond 面
     volatile std::uint8_t pending_ = 0;  // bit0: 前半が空き、bit1: 後半が空き
     volatile std::uint32_t overruns_ = 0;  // 通知の取りこぼし回数 (割り込みで加算)
+    I2sRole role_ = I2sRole::kSlave;       // init() で指定したロール
     bool running_ = false;
 };
 

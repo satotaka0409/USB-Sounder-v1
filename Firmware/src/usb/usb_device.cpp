@@ -234,7 +234,11 @@ bool UsbDevice::handle_standard(const SetupPacket &s, const std::uint8_t *&data,
             len = 2;
             return true;
         }
-        return s.request == kSetFeature || s.request == kClearFeature;  // HALT は無視
+        // SET_FEATURE(HALT) は無視。CLEAR_FEATURE(HALT) はデータトグルを戻せるよう機能へ通知する
+        if (s.request == kClearFeature && s.value == 0 && (s.index & 0x0F) != 0 && state_ == State::kConfigured) {
+            fn_->on_clear_halt(static_cast<std::uint8_t>(s.index & 0x8F));
+        }
+        return s.request == kSetFeature || s.request == kClearFeature;
     default:
         return false;
     }
@@ -251,6 +255,9 @@ bool UsbDevice::handle_get_descriptor(const SetupPacket &s, const std::uint8_t *
     case kDescConfig:
         if (index != 0) return false;
         data = fn_->config_descriptor(len);
+        return data != nullptr;
+    case kDescBos:
+        data = fn_->bos_descriptor(len);
         return data != nullptr;
     case kDescString: {
         if (index == 0) {
@@ -285,6 +292,8 @@ bool UsbDevice::handle_get_descriptor(const SetupPacket &s, const std::uint8_t *
         scratch_[0] = 10;
         scratch_[1] = kDescDeviceQualifier;
         std::memcpy(scratch_ + 2, d + 2, 6);  // bcdUSB, class, subclass, protocol, EP0 サイズ
+        scratch_[2] = 0x00;                   // bcdUSB は 2.00 に固定 (デバイス側が 2.01 でも)
+        scratch_[3] = 0x02;
         scratch_[8] = 1;                      // 他速度の構成数
         scratch_[9] = 0;
         data = scratch_;

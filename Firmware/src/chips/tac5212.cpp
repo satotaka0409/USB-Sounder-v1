@@ -71,4 +71,31 @@ bool sleep() {
     return ok;
 }
 
+// パワーダウン → クロック構成 (コントローラ / ターゲット) とサンプルレートを書く
+bool configure_clock(std::uint32_t hz) {
+    std::uint8_t rate;
+    switch (hz) {
+        case 44100: rate = kSampRateAuto; break;  // ターゲット構成は FSYNC から検出させる
+        case 48000: rate = kSampRate48k; break;
+        case 96000: rate = kSampRate96k; break;
+        case 192000: rate = kSampRate192k; break;
+        default: return false;
+    }
+    bool ok = wr(kPwrCfg, 0);
+    board::delay_ms(kConfigWaitMs);
+    if (is_controller_rate(hz)) {
+        ok &= wr(kCntClkCfg2, kCclk24p576Mhz | kPasiController | kFsMode48kFamily);
+        ok &= wr(kClkCfg2, kAutoPllFrAllow | kClkSrcFixedCclk);
+    } else {
+        ok &= wr(kCntClkCfg2, kCclk24p576Mhz);  // PASI_CNT_CFG = 0: BCLK / FSYNC は入力
+        ok &= wr(kClkCfg2, kAutoPllFrAllow | kClkSrcPasiBclk);
+    }
+    ok &= wr(kClkCfg0, rate);
+    return ok;
+}
+
+bool power_up() {
+    return wr(kPwrCfg, kAdcPdz | kDacPdz);
+}
+
 }  // namespace chips::tac5212

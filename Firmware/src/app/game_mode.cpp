@@ -27,12 +27,12 @@ static_assert(game::kRamSize + sizeof(GameModeMem) <= util::kOverlayBytes, "ゲ�
 constexpr int kRowHeight = 12;        // 選択画面の 1 行の高さ (px)
 constexpr unsigned kVisibleRows = 4;  // 選択画面に同時に出す行数
 
-// ゲーム選択画面の項目数 (ゲーム + 末尾の「戻る」)。
+// ゲーム選択画面の項目数 (ゲーム + 末尾の「Back」)。
 // 引数: m = ゲームモードのメモリ (ゲーム数の取得に使う)
 // 戻り値: 項目数 (1 以上)
 unsigned item_count(const GameModeMem &m) { return m.bundle.count() + 1; }
 
-// ゲーム選択画面を描いて表示装置へ反映する。項目は、ゲームの名前と、末尾の「戻る」(モード選択へ戻る)。
+// ゲーム選択画面を描いて表示装置へ反映する。項目は、ゲームの名前と、末尾の「Back」(モード選択へ戻る)。
 // ゲームが 1 つもなければ見出しに「NO GAME」も出す。
 // 選択中の行が見えるようにスクロールし、その行の左に「>」を付ける。
 // 引数: d = 描画先の表示装置、m = ゲームモードのメモリ (一覧の取得に使う)、selected = 選択中の項目の番号 (0 始まり)
@@ -47,7 +47,7 @@ void draw_list(display::Display &d, const GameModeMem &m, unsigned selected) {
         const unsigned i = first + row;
         const int y = 14 + static_cast<int>(row) * kRowHeight;
         if (i == selected) d.draw_text(0, y, ">");
-        d.draw_text(8, y, i < m.bundle.count() ? m.bundle.name(i) : "戻る");
+        d.draw_text(8, y, i < m.bundle.count() ? m.bundle.name(i) : "Back");
     }
     d.flush();
 }
@@ -73,7 +73,7 @@ void run_game_mode(Env &env) {
     while (true) {
         draw_list(env.display, *m, selected);
 
-        // ゲーム選択: UP/DOWN で選び、メインのクリックで決定。末尾の「戻る」を決定するとモード選択へ戻る
+        // ゲーム選択: UP/DOWN で選び、メインのクリックで決定。末尾の「Back」を決定するとモード選択へ戻る
         bool start = false;
         while (!start) {
             env.buttons.update(board::millis());
@@ -91,7 +91,7 @@ void run_game_mode(Env &env) {
             board::delay_ms(5);
         }
 
-        if (selected >= m->bundle.count()) reset_into(ModeId::kMenu);  // 「戻る」
+        if (selected >= m->bundle.count()) reset_into(ModeId::kMenu);  // 「Back」
 
         const int result = m->bundle.run(selected, game::bind_host(ctx));
         m->synth.stop_all();

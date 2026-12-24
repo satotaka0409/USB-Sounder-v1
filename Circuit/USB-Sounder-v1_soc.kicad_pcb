@@ -4114,7 +4114,7 @@
 	(footprint "USB-Sounder:PH-2x10RG"
 		(layer "F.Cu")
 		(uuid "19181d94-b3f3-4e15-8c41-5873e29fae9f")
-		(at 114.51 53.8)
+		(at 111.06 50.95)
 		(descr "Useconn PH-2x10RG 2.54mm dual-row right-angle pin header, 2x10. Body 25.40x5.00mm, pin 0.64mm square, recommended hole 1.02mm. Pin 1 is the row nearer the mating pins (x=2.54); pin 2 is the rear row (x=0). Odd pins 1-19 on the pin-1 row. Mating pins extend 6.0mm toward +X.")
 		(tags "pin header male right-angle 2.54mm 2x10 PH-2x10RG")
 		(property "Reference" "J5"
@@ -4191,8 +4191,8 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 2.94 -1.7)
-			(end 4.14 -1.7)
+			(start 1.74 -1.5)
+			(end 3.34 -1.5)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4201,8 +4201,8 @@
 			(uuid "f01b25c9-de2b-402c-b8e6-b7e9446242ca")
 		)
 		(fp_line
-			(start 4.14 -1.7)
-			(end 4.14 -0.5)
+			(start 1.74 -1.5)
+			(end 1.74 -1.1)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4211,8 +4211,8 @@
 			(uuid "7e146278-081a-45fa-9630-269b5052a2e5")
 		)
 		(fp_rect
-			(start -1.35 -1.39)
-			(end 3.89 24.25)
+			(start 3.82 -1.39)
+			(end 6.56 24.25)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4222,8 +4222,8 @@
 			(uuid "a18261f3-fdd2-4940-88f6-772f189b12a9")
 		)
 		(fp_rect
-			(start -1.85 -1.9)
-			(end 10.05 24.75)
+			(start -1.1 -1.52)
+			(end 6.69 24.38)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4233,8 +4233,8 @@
 			(uuid "f0bb382c-56cb-45fa-8452-c42682037a47")
 		)
 		(fp_line
-			(start -1.23 -0.4)
-			(end -0.4 -1.27)
+			(start 3.94 -0.4)
+			(end 4.77 -1.27)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -4243,8 +4243,8 @@
 			(uuid "e682e928-8d46-4ac0-bb21-19f005743e22")
 		)
 		(fp_rect
-			(start -1.23 -1.27)
-			(end 3.77 24.13)
+			(start 3.94 -1.27)
+			(end 6.44 24.13)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -4254,7 +4254,7 @@
 			(uuid "73e56d12-1ed1-4c90-8d37-489ac4d8df08")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 1.27 11.43 90)
+			(at 5.19 11.43 90)
 			(layer "F.Fab")
 			(uuid "642edbc4-3c25-42cb-b92d-b9698f481c99")
 			(effects
@@ -16210,7 +16210,7 @@
 	(footprint "USB-Sounder:FH-2x8RG"
 		(layer "F.Cu")
 		(uuid "9b7f42ea-2ea2-4dba-9f1c-9b5ae689990d")
-		(at 118.7 103.7 180)
+		(at 114.6 104.05 180)
 		(descr "Chang Enn / Useconn FH-2x8RG 2.54mm dual-row right-angle female socket, 2x8. Housing 20.82x5.00mm, height 8.50mm, lead 3.2mm, pin 0.60x0.40mm, recommended hole 1.02mm. Opening faces -X. Pin 1 is the solder row nearest the housing (x=0); pin 2 is the far row (x=2.54). Odd pins 1-15 on the near row.")
 		(tags "pin socket female right-angle 2.54mm 2x8 FH-2x8RG FH-2X8RG")
 		(property "Reference" "J7"
@@ -16297,7 +16297,7 @@
 			(uuid "a8ce3af7-6042-4fc5-aa9e-ae5f5ff5d34f")
 		)
 		(fp_rect
-			(start -6.72 -1.64)
+			(start -10.22 -1.64)
 			(end -1.48 19.42)
 			(stroke
 				(width 0.12)
@@ -16308,7 +16308,7 @@
 			(uuid "2a124b6c-e28c-4c11-abd2-aa4ec095d8dc")
 		)
 		(fp_rect
-			(start -6.85 -1.77)
+			(start -10.35 -1.77)
 			(end 3.64 19.55)
 			(stroke
 				(width 0.05)
@@ -16319,8 +16319,8 @@
 			(uuid "82522231-4a42-411b-abd6-2781342c4432")
 		)
 		(fp_line
-			(start -6.6 -0.52)
-			(end -5.6 -1.52)
+			(start -10.1 -0.52)
+			(end -9.1 -1.52)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -16329,7 +16329,7 @@
 			(uuid "8763f4c5-6965-423b-9e13-5cad3b3fd867")
 		)
 		(fp_rect
-			(start -6.6 -1.52)
+			(start -10.1 -1.52)
 			(end -1.6 19.3)
 			(stroke
 				(width 0.1)
@@ -16340,7 +16340,7 @@
 			(uuid "bcfb6683-3c7e-428f-8d09-4c07b1fe589f")
 		)
 		(fp_text user "${REFERENCE}"
-			(at -4.1 8.89 270)
+			(at -5.85 8.89 270)
 			(layer "F.Fab")
 			(uuid "09f3b61d-beac-494b-b4ee-466ebc3beb6a")
 			(effects
@@ -32207,8 +32207,8 @@
 		(uuid "947e3d55-6efb-4ddf-9b06-ddce17f9a31e")
 	)
 	(gr_line
-		(start 40 107)
-		(end 40 40)
+		(start 40 106.055728)
+		(end 40 41)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -32217,19 +32217,19 @@
 		(uuid "cea786e0-fdb4-4d2f-9d77-9dc9dbfad16b")
 	)
 	(gr_arc
-		(start 40 107)
-		(mid 45.656854 109.343146)
-		(end 48 115)
+		(start 40 41)
+		(mid 40.292893 40.292893)
+		(end 41 40)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "5f0c1d2e-8a4b-4c6e-9f10-3b2a7d6e8c41")
+		(uuid "3a1b7c10-5d2e-4f01-8a11-0c0e1f2a3b01")
 	)
 	(gr_line
-		(start 44 40)
-		(end 124.1 40)
+		(start 41 40)
+		(end 119.1 40)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -32237,9 +32237,20 @@
 		(layer "Edge.Cuts")
 		(uuid "cbb5071b-a67d-4843-9954-c8396ca3bcf3")
 	)
+	(gr_arc
+		(start 119.1 40)
+		(mid 119.807107 40.292893)
+		(end 120.1 41)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "3a1b7c10-5d2e-4f01-8a11-0c0e1f2a3b02")
+	)
 	(gr_line
-		(start 120.1 40)
-		(end 120.1 115)
+		(start 120.1 41)
+		(end 120.1 114)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -32247,15 +32258,59 @@
 		(layer "Edge.Cuts")
 		(uuid "f9da2872-09ad-44e1-8cf3-6006f2903e2b")
 	)
+	(gr_arc
+		(start 120.1 114)
+		(mid 119.807107 114.707107)
+		(end 119.1 115)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "3a1b7c10-5d2e-4f01-8a11-0c0e1f2a3b03")
+	)
 	(gr_line
-		(start 120.1 115)
-		(end 48 115)
+		(start 119.1 115)
+		(end 48.944272 115)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
 		(uuid "ad6208e6-5888-41b8-968c-09cb3a06b9da")
+	)
+	(gr_arc
+		(start 48.944272 115)
+		(mid 48.277605 114.745356)
+		(end 47.950464 114.111111)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "3a1b7c10-5d2e-4f01-8a11-0c0e1f2a3b04")
+	)
+	(gr_arc
+		(start 47.950464 114.111111)
+		(mid 45.656854 109.343146)
+		(end 40.888889 107.049536)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "5f0c1d2e-8a4b-4c6e-9f10-3b2a7d6e8c41")
+	)
+	(gr_arc
+		(start 40.888889 107.049536)
+		(mid 40.254644 106.722395)
+		(end 40 106.055728)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "3a1b7c10-5d2e-4f01-8a11-0c0e1f2a3b05")
 	)
 	(gr_text "B: GND VCC SDA SCL"
 		(at 103 83.5 0)

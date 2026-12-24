@@ -65,8 +65,8 @@ OLED (SSD1306 / SSD1309、[SSD1306.mdc](./SSD1306.mdc)) は I2C で表示 RAM (G
 | モード | 置き場所 | 内容 | 使用量 |
 |---|---|---|---|
 | モード選択 (`app/menu.cpp`) | 使わない | | 0 |
-| バイパス (`app/bypass_mode.cpp`) | 使わない | 表示だけ。ADC → DAC の接続は未実装 | 0 |
-| DAC/ADC (`app/dac_adc_mode.cpp`) | 使わない (未実装) | 表示と VBUS の監視だけ。USB Audio は未接続 | 0 (見積りは後述) |
+| バイパス (`app/bypass_mode.cpp`) | 先頭 (offset 0) | `BypassMem` (下記) | 約 12.4KB |
+| DAC/ADC (`app/dac_adc_mode.cpp`) | 先頭 (offset 0) | `DacAdcMem` (下記) | 約 32.8KB |
 | SD プレイヤー (`app/sd_player_mode.cpp`) | 先頭 (offset 0) | `PlayerMem` | 約 8.6KB |
 | ゲーム (`app/game_mode.cpp`) | offset 0 から 16KB はゲームのロード先。その後ろに `GameModeMem` | 下の表 | 16KB + 約 5.1KB |
 | 書き込みモード・裏モード (`app/flash_mode.cpp`) | 先頭 (offset 0) | `FlashMem` | 約 4.5KB |
@@ -91,9 +91,22 @@ SD プレイヤー: `PlayerMem`
 - 本体 FW 更新の 1 段階目 (SD → 外付け Flash の退避領域) は、この作業バッファを使う
 - 2 段階目は、RAM から実行する関数 (`.ramfunc`、`.data` に入る) で内蔵 Flash を書き換える。外付け Flash の退避領域から 256B ページを 1 つずつ読み、そのページ用の 256B はスタックに取る (`flash_store/self_update.cpp`)。このとき `.arena` の内容は使わない
 
+バイパス: `BypassMem` (約 12.4KB)
+- I2S3 受信リング 8,192B (1,024 フレーム × 2ch × 4B。192kHz で約 5.3ms。DMA2 ch1 が書く)
+- `io::I2sOut` 4,116B、`io::I2sIn`、`sound::Sound`
+- I2S2 の DMA 割り込みのフックが、空いた送信面 (256 フレーム) を受信リングの書き込み位置の 320 フレーム手前からコピーする。送受信とも TAC5212 の同じ BCLK / WS に従うので、差は一定に保たれる (入力から出力までの遅れは約 3〜4ms)
+- 残りの約 28KB は空き
+
+DAC/ADC: `DacAdcMem` (33,596B)
+- `sound::UsbPlayback` 16,420B (再生リング 2,048 フレーム × 2ch × 4B。192kHz で約 10.7ms)
+- `sound::UsbCapture` 約 8.2KB (`io::I2sIn` の DMA2 ch1 が書く録音リング 1,024 フレーム × 2ch × 4B。192kHz で約 5.3ms)
+- `io::I2sOut` 4,116B、`usb::UsbAudioDevice` (録音 / 再生の変換バッファ込み)、橋渡し `AudioBridge`、`sound::Sound`
+- `usb::UsbUpdateLink` 約 4.3KB (更新インターフェースの要求バッファ 4,112B と MS OS 2.0 ディスクリプタセット 178B。END の読み戻しの作業バッファにも使う)、`app::UsbUpdateService` (`flash_store::StreamWriter` 込み)
+- `io::UsbHs` 10,352B (エンドポイントの DMA バッファ) は `UsbHs::instance()` の静的領域なので `.bss` に載る。`usb::UsbDevice` はスタック
+- 残りの約 7KB は空き
+
 ### 未実装のモードの見積り
 
-- DAC/ADC モード (USB Audio): `io::UsbHs` 10,352B (エンドポイントの DMA バッファ: IN / OUT × EP0〜4 × 2 面 × 512B)、`sound::UsbPlayback` 16,420B (再生リング 2,048 フレーム × 2ch × 4B = 16KB。192kHz で約 10.7ms)、`io::I2sOut` 4,116B、`usb::UsbAudioDevice` 268B、`usb::UsbDevice` 168B で合計約 31KB。40KB に収まる。ただし `UsbHs::instance()` は関数内の static (`io/usb_hs.cpp`) なので、そのまま使うと `.arena` ではなく `.bss` に載る (空きの約 20.2KB に収まるが、`.arena` を他モードと共用する前提と食い違う。置き場所は要判断)
 - 圧縮音声の再生 (`decode::Arena`): 静的な `decode::Arena` (`decode/arena.cpp`) は `.arena` の先頭から 40KB 全部を使うバンプアロケータ。MP3 は入力バッファ 4KB と minimp3 のスクラッチ約 16KB、WAV は入力バッファ 2KB、FLAC は 4,096 サンプルのステレオで約 36KB を取る。同時に開けるデコーダは 1 つ。デコーダを使うモードを作るときは、`Arena` と `PlayerMem` が先頭で重なるので、FAT と曲の一覧をどこに置くかを決める必要がある (現状どのモードもデコーダを呼んでいない)- 測定器 (LABO): モード選択に項目はあるが未実装 (選べない)。`.arena` の使い方は未定
 
 ## IO (周辺レジスタ)
@@ -118,7 +131,7 @@ SD プレイヤー: `PlayerMem`
 | PFIC | 0xE000E000 | IENR1 は 0xE000E100、IENR2 は 0xE000E104、IENR3 は 0xE000E108、IRER2 は 0xE000E184、CFGR は 0xE000E048 (ソフトウェアリセットに使う) | 各 `io/*.cpp`、`app/boot_request.cpp` |
 | SysTick | 0xE000F000 | `board::millis()` の時間計測 | `board.cpp` |
 
-- I2S3 (受信 = ADC 出力) と内蔵 ADC (PA3) は未実装で、レジスタは触っていない。TIM3 は ADC の変換トリガ用に予約 ([CH32V305CCT6.mdc](./CH32V305CCT6.mdc))
+- I2S3 (受信 = ADC 出力、0x40003C00) は `io/i2s_in.cpp`。内蔵 ADC (PA3) は未実装で、レジスタは触っていない。TIM3 は ADC の変換トリガ用に予約 ([CH32V305CCT6.mdc](./CH32V305CCT6.mdc))
 - レジスタは `io::hw::reg(addr)` の `volatile` 参照で直接読み書きする (`io/mmio.hpp`)。ペリフェラルを使う前に RCC のクロック許可ビットを立てる
 
 ### DMA
@@ -126,8 +139,8 @@ SD プレイヤー: `PlayerMem`
 | チャンネル | 用途 | モード | 実装 |
 |---|---|---|---|
 | DMA1 ch2 | TIM1_CH1 の CCR へ WS2812B のフレームを流す (1 回転送) | 常時 | `chips/ws2812.cpp` |
-| DMA1 ch5 | I2S2 送信。循環、半分と全部の完了で割り込み (IRQ 31) | ゲーム (DAC/ADC は未実装) | `io/i2s_out.cpp` |
-| DMA2 ch1 | I2S3 受信 (予定) | DAC/ADC・バイパス | 未実装 |
+| DMA1 ch5 | I2S2 送信。循環、半分と全部の完了で割り込み (IRQ 31) | ゲーム・DAC/ADC・バイパス | `io/i2s_out.cpp` |
+| DMA2 ch1 | I2S3 受信。循環、割り込みなし (読み出し側が CNTR から書き込み位置を求める) | DAC/ADC・バイパス | `io/i2s_in.cpp` |
 
 - ch4 / ch5 は USART1 の TX / RX と共用。I2S2 の送信に ch5 を使うので、USART1 を DMA で動かしてはいけない
 - DMA の転送元・先は、上の RAM のどこでもよいが、I2S の面は `alignas(4)` (`io/i2s_out.hpp`)、USB のバッファも `alignas(4)` (`io/usb_hs.hpp`) で 4 バイト境界に置く

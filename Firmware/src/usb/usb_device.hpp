@@ -80,7 +80,7 @@ private:
     // 戻り値: true = 処理した、false = 未対応 (STALL にする)
     bool handle_standard(const SetupPacket &s, const std::uint8_t *&data, std::uint16_t &len);
 
-    // GET_DESCRIPTOR を処理する (デバイス / 構成 / 文字列 / デバイスクオリファイア)。
+    // GET_DESCRIPTOR を処理する (デバイス / 構成 / BOS / 文字列 / デバイスクオリファイア)。
     // 引数: s = SETUP パケット、data = 返すディスクリプタ (出力)、len = そのバイト数 (出力)
     // 戻り値: true = 処理した、false = 未対応 (STALL にする)
     bool handle_get_descriptor(const SetupPacket &s, const std::uint8_t *&data, std::uint16_t &len);

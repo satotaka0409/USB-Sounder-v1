@@ -57,6 +57,7 @@ usb_sounder_add_firmware(usb_sounder_fw src/main.cpp)
 add_library(usb_sounder_chips STATIC
     src/io/i2c_master.cpp
     src/io/spi1.cpp
+    src/io/i2s_in.cpp
     src/io/i2s_out.cpp
     src/io/usb_hs.cpp
     src/io/ch32v305.cpp
@@ -76,10 +77,12 @@ add_library(usb_sounder_chips STATIC
     src/file_sys/fat32.cpp
     src/file_sys/track_list.cpp
     src/sound/sound.cpp
+    src/sound/usb_capture.cpp
     src/sound/usb_playback.cpp
     src/labo/signal_generator.cpp
     src/usb/usb_device.cpp
     src/usb/usb_audio.cpp
+    src/usb/usb_update_link.cpp
     src/decode/arena.cpp
     src/game/game_bundle.cpp
     src/game/game_host.cpp
@@ -91,11 +94,13 @@ add_library(usb_sounder_chips STATIC
     src/app/menu.cpp
     src/app/sd_player_mode.cpp
     src/app/dac_adc_mode.cpp
+    src/app/usb_update_service.cpp
     src/app/bypass_mode.cpp
     src/app/flash_mode.cpp
     src/flash_store/flash_store.cpp
     src/flash_store/settings_log.cpp
     src/flash_store/self_update.cpp
+    src/flash_store/stream_writer.cpp
     src/decode/mp3_decoder.cpp
     src/decode/flac_decoder.cpp
     src/decode/wav_decoder.cpp

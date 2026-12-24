@@ -8,15 +8,19 @@ alwaysApply: true
 
 - PCの周辺機器モードとして動作する
 - USB-Hispeed モードで動作(480Mbps)。CH32V305 内蔵 USB-HS PHY を使用 (PB6=USBHS_DM / PB7=USBHS_DP)
-- USB Audio Class 2.0 (UAC2) の同期方式は Asynchronous。TAC5212 が I2S コントローラで、USB とは別クロックのため、フィードバックエンドポイントで実サンプルレートを PC に通知する
+- USB Audio Class 2.0 (UAC2) の同期方式は Asynchronous。I2S のクロック (TAC5212 または MCU) は USB とは別クロックのため、フィードバックエンドポイントで実サンプルレートを PC に通知する
 - 1 つの USB 構成にスピーカー (再生) とマイク (録音) の両方を持たせる (全二重)。I2S は単方向のため、再生は I2S2 の送信、録音は I2S3 の受信で受ける ([CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の「I2S」)
 - OS 標準ドライバ: Linux / macOS は標準 UAC2 ドライバ。Windows 10 (1703 以降) は標準 UAC2 ドライバ (ただし高解像度/ASIO は専用ドライバ推奨、要確認)
-- サンプリング周波数の切り替えは、PC のクロック設定 (Clock Source) で行い、切り替え時に I2S/TAC5212 のクロックを再設定する (TAC5212 は FSYNC/BCLK 比を自動検出)
+- サンプリング周波数の切り替えは、PC のクロック設定 (Clock Source) で行い、切り替え時に I2S/TAC5212 のクロックを再設定する (`app/dac_adc_mode.cpp` の `switch_rate()`。ミュート → I2S 停止 → TAC5212 再設定 → I2S 再開)
+  - 48 / 96 / 192kHz: TAC5212 がコントローラ。アナログ基板の 24.576MHz (CCLK) から BCLK / FSYNC を作り、MCU の I2S2 / I2S3 はスレーブ
+  - 44.1kHz: 24.576MHz からは作れないので、MCU の I2S2 がマスタで BCLK / FSYNC を出す (SYSCLK 144MHz の分周で 44.1176kHz、+0.04%)。TAC5212 はターゲット構成で、BCLK を基準に PLL で動く。I2S3 はスレーブ
+  - 向きを変えるときは、先に TAC5212 側を入力にしてから MCU 側を出力にする (出力どうしの衝突を避ける)
+- ビット長はストリーミングインターフェースの代替設定で選ぶ (alt 1 = 16bit、alt 2 = 24bit。再生 / 録音で別々に選べる)。I2S 上は常に 32bit スロット
 
 ### DAC側 (PC → USB → I2S → TAC5212 DAC 出力)
 
 - チャンネル数: 2ch (ステレオ)
-- サンプリング周波数: 44.1 / 48 / 88.2 / 96 / 176.4 / 192 kHz (本機の USB オーディオは 192kHz まで。TAC5212 自体は 768kHz まで対応)
+- サンプリング周波数: 44.1 / 48 / 96 / 192 kHz (本機の USB オーディオは 192kHz まで。TAC5212 自体は 768kHz まで対応)
 - サンプルビット数: 16bit / 24bit (USB 上のサブスロットサイズは 24bit = 3 バイト、16bit = 2 バイト)。I2S では 32bit スロットに格納
 - 基準モード: 192kHz / 24bit / 2ch (USB 転送量は約 9.2Mbps、HS の帯域に対して十分余裕がある)
 - DSD/PCM 以外のフォーマットは未対応
@@ -34,6 +38,62 @@ alwaysApply: true
 - USB 通信は BULK/ISO のうち、オーディオデータは Isochronous を使う。マイクロフレーム (125µs) 単位でパケットを送受信するため、192kHz では 1 マイクロフレームあたり 24 サンプルが目安 (192000/8000)
 - USB 抜去・再接続時は I2S/TAC5212 を停止してから再初期化する
 - 電源投入時に USB に PC が接続されていれば DAC/ADC モード、未接続なら他のモードで起動する (USB-Sounder.mdc 参照)
+
+### 更新インターフェース (FW / フォント / ゲームの書き込み)
+
+DAC/ADC モードの USB 構成には、オーディオ (インターフェース 0〜2、IAD でまとめる) とは別に、PC アプリ (更新ツール) 用のベンダ固有インターフェースを 1 つ持たせる。SD カードを使わずに、PC から本体 FW (FIRM.BIN)・フォント (FONT.BIN)・ゲーム (GAME.BIN) を書き込める。オーディオの再生 / 録音と同時に使える (書き込みはメインループで処理し、音声は I2S の DMA 割り込みで流し続ける)。
+
+- 更新ツール (PC アプリ) の機能は、ファームウェア更新・フォント書き込み・ゲーム更新の 3 つだけ。PC アプリはまだ作っていない (Application フォルダは空)。測定器アプリは別に作る (下の「測定器モード」)
+- 実装: `usb/usb_update_link.{hpp,cpp}` (ディスクリプタと要求の組み立て)、`usb/update_protocol.hpp` (プロトコル定義)、`app/usb_update_service.{hpp,cpp}` (要求の処理)、`flash_store/stream_writer.{hpp,cpp}` (外付け Flash への順次書き込みと検証)
+- ディスクリプタ
+  - インターフェース 3: クラス 0xFF / サブクラス 0 / プロトコル 0、alt 0 のみ、名前 (文字列 3) "USB-Sounder Update"
+  - エンドポイント: EP3 OUT (0x03) / EP3 IN (0x83)、バルク、最大パケット 512 バイト
+  - デバイスは bcdUSB 2.01 / bcdDevice 1.01。BOS に USB 2.0 拡張 (LPM なし) と MS OS 2.0 プラットフォーム能力 (ベンダコード 0x20) を入れる
+  - MS OS 2.0 ディスクリプタセット (178 バイト、ベンダリクエスト bmRequestType 0xC0 / bRequest 0x20 / wIndex 7): 機能サブセット (インターフェース 3) に CompatibleID "WINUSB" と DeviceInterfaceGUIDs = `{90070DC4-4D8F-45FA-B075-49C4C301B515}`。Windows 8.1 以降はドライバのインストールなしで WinUSB が割り当たる。PC アプリはこの GUID でデバイスを開く
+  - Windows は MS OS ディスクリプタの有無を VID/PID/bcdDevice ごとに覚えるので、ディスクリプタを変えたら bcdDevice を上げる
+  - CLEAR_FEATURE(ENDPOINT_HALT) (WinUsb_ResetPipe) を受けると EP3 を開き直してデータトグルを DATA0 に戻す
+- 通信方式: ストップ・アンド・ウェイト。PC は要求を 1 つ Bulk OUT で送り、応答 16 バイトを Bulk IN で受け取ってから次の要求を送る。本体は処理中に届いたパケットを捨てる (コントローラ側で NAK できないため)。応答待ちのタイムアウトは DATA で 2 秒、END は FIRM で 5 秒程度を目安にする
+- 要求 (リトルエンディアン): ヘッダ 16 バイト + ペイロード 0〜4096 バイト。要求の終わりはヘッダのペイロード長で判断する (ZLP は不要)。長さが合わない要求には status 6 を返す
+
+| オフセット | 大きさ | 内容 |
+|---|---|---|
+| 0 | 1 | cmd |
+| 1 | 1 | target (1 = FONT、2 = GAME、3 = FIRM。使わないコマンドは 0) |
+| 2 | 2 | ペイロード長 (バイト、0〜4096) |
+| 4 | 4 | arg0 |
+| 8 | 4 | arg1 |
+| 12 | 4 | 予約 (0) |
+
+- 応答: 16 バイト固定。[0] cmd (エコー)、[1] status、[2..3] 予約、[4..7] value0、[8..11] value1、[12..15] value2
+
+| cmd | 名前 | 要求 | 応答 |
+|---|---|---|---|
+| 0x01 | INFO | なし | value0 = プロトコル版 (1)、value1 = ペイロード最大長 (4096)、value2 = bit0 フォントあり / bit1 ゲームあり |
+| 0x10 | BEGIN | target、arg0 = 全体サイズ、arg1 = ファイル全体の CRC32 (zlib.crc32 と同じ) | value0 = その target の上限サイズ |
+| 0x11 | DATA | arg0 = オフセット、ペイロード = ファイルのその位置から min(4096, 残り) バイト | value0 = 書き込み済みバイト数 |
+| 0x12 | END | なし | value0 = 全体サイズ |
+| 0x13 | ABORT | なし | なし |
+| 0x20 | REBOOT | なし | なし (応答のあとリセット。電源投入時と同じ起動モード判定) |
+
+| status | 意味 |
+|---|---|
+| 0 | 成功 |
+| 1 | 未知のコマンド |
+| 2 | 順序が違う (BEGIN 前の DATA / END) |
+| 3 | 引数が不正 (target・サイズ・オフセット・ペイロード長)。DATA のオフセット / 長さ違いでは書き込み中の状態は保つので、正しい DATA を送り直せる |
+| 4 | ファイル不正 (ヘッダ不正・CRC32 不一致)。書き込みは中止 |
+| 5 | Flash の消去 / 書き込み / 読み戻しに失敗。書き込みは中止 |
+| 6 | 要求の長さがヘッダのペイロード長と合わない (送り直してよい) |
+
+- 書き込みの流れ: INFO → BEGIN → DATA (オフセット 0 から 4096 ずつ順番に) → END
+  - 送るファイルは SD 用の FONT.BIN / GAME.BIN / FIRM.BIN と同じもの ([外付けFlash.mdc](./外付けFlash.mdc))。上限は FONT 448KB、GAME 256KB、FIRM 256KB (FIRM は 256 バイト以上)
+  - DATA を受け取るたびに、その 4KB セクタを消去して書く (1 回 50ms 前後)。BEGIN では Flash に触らない
+  - FONT / GAME: 最初の DATA でヘッダ (マジック・ヘッダ CRC32・全体サイズ) を検査し、ヘッダ 32 バイトは RAM に取っておく。END で受信データの CRC32 (BEGIN の値・ヘッダのデータ CRC32) と Flash の読み戻しを照合してから、最後にヘッダを書く。途中で止まると領域は未書き込み扱いになる (フォントが無いと、次の起動は SD の書き込みモード)
+  - FONT の END が成功すると、応答のあと DAC/ADC モードでリセットする (フォントの配置のキャッシュを捨てるため。USB は再列挙される)。フォントの書き込み中は画面に文字を描けないので、進捗バーだけを更新する
+  - GAME の END が成功してもリセットしない
+  - FIRM: 外付け Flash の退避領域 (0x0C0000〜) へ書く。最初の DATA で先頭ワードが 0xFFFFFFFF でないことを確認する。END で受信データと読み戻しの CRC32 を BEGIN の値と照合し、成功したら応答のあと、音を止めて USB を切り離し、RAM 上の関数で内蔵 Flash を書き換えてリセットする (裏モードの「本体FW更新」と同じ `self_update::apply()`。書き換え中に電源を切ると起動しなくなる)
+- 画面: 書き込み中は「USB UPDATE」・書き込み先 (Font / Game / Firmware)・進捗バー・「Do not unplug USB」。終わると DAC/ADC の画面の最下行に「Update done / failed / aborted」を出す
+- RAM: 要求バッファ (4112 バイト) と MS OS 2.0 ディスクリプタセットは DAC/ADC モードの作業領域 (.arena の DacAdcMem) に置く
 
 ## 測定器モード
 

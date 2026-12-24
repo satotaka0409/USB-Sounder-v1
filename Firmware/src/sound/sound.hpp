@@ -50,10 +50,10 @@ public:
     bool wake();
 
     // 音量 (0〜100 %)。範囲外は 100 に丸める。ミュート中は値だけ保持して出力は 0 のまま。
-    // 設定ログへ保存する。
-    // 引数: percent = 音量 (0〜100 %)
+    // save = true なら設定ログへ保存する (ボタンで連続して変えるときは false にし、操作が止まってから remember_volume() で保存する)。
+    // 引数: percent = 音量 (0〜100 %)、save = 設定ログへ保存するか (省略時 true)
     // 戻り値: true = 成功、false = 電子ボリュームへの書き込みに失敗
-    bool set_volume(std::uint8_t percent);
+    bool set_volume(std::uint8_t percent, bool save = true);
 
     // 現在の音量。
     // 引数: なし

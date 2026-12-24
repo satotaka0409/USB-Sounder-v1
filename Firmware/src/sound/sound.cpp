@@ -48,9 +48,9 @@ bool Sound::wake() {
     return apply_volume();
 }
 
-bool Sound::set_volume(std::uint8_t percent) {
+bool Sound::set_volume(std::uint8_t percent, bool save) {
     volume_ = percent > kMaxVolume ? kMaxVolume : percent;
-    remember_volume(volume_);
+    if (save) remember_volume(volume_);
     return apply_volume();
 }
 

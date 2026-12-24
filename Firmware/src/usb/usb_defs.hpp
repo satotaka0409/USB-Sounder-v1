@@ -74,6 +74,8 @@ enum DescType : std::uint8_t {
     kDescEndpoint = 5,
     kDescDeviceQualifier = 6,
     kDescInterfaceAssoc = 11,
+    kDescBos = 0x0F,               // BOS (bcdUSB 0x0201 以上で読まれる)
+    kDescDeviceCapability = 0x10,  // BOS の中のデバイス能力
     kDescCsInterface = 0x24,
     kDescCsEndpoint = 0x25,
 };

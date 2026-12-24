@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <cstring>
+#include <new>
 
 #include "../board.hpp"
 #include "mmio.hpp"
@@ -145,8 +146,10 @@ constexpr unsigned kIrqUsbHs = 85;  // USBHS の割り込み番号 (IENR3 の bi
 }  // namespace
 
 UsbHs &UsbHs::instance() {
-    static UsbHs inst;
-    return inst;
+    // 破棄しない静的領域に作る (関数内 static のオブジェクトだと、デストラクタの atexit 登録で __dso_handle が要る)
+    alignas(UsbHs) static std::uint8_t storage[sizeof(UsbHs)];
+    static UsbHs *inst = new (storage) UsbHs();
+    return *inst;
 }
 
 void UsbHs::reset_endpoints() {

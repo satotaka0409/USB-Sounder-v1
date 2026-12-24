@@ -40,6 +40,11 @@ enum class Result : std::uint8_t {
 // 戻り値: true = ヘッダが正しい、false = 未書き込み / 不正
 bool present(const Region &region);
 
+// ヘッダのマジックと、末尾 4 バイトに入っているヘッダ CRC32 (先頭 kHeaderBytes - 4 バイトが対象) を確認する。
+// 引数: region = 領域 (kFont / kGame)、h = ヘッダ (kHeaderBytes バイト、NULL 不可)
+// 戻り値: true = マジックと CRC32 が一致、false = 不一致
+bool header_valid(const Region &region, const std::uint8_t *h);
+
 // region.file を SD から読んで検証し、Flash の領域へ書き込む (消去 → 書き込み → ベリファイ → ヘッダの順)。
 // 検証が済むまでは Flash を消さない。時間がかかるので、呼び出し側で他の処理が止まることに注意。
 // 引数: region = 書き込み先の領域、fs = マウント済みの FAT32 (SD カード)、

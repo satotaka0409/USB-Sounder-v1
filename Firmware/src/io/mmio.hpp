@@ -68,6 +68,13 @@ inline void gpio_write(Port port, unsigned pin, bool high) {
     reg(gpio_base(port) + 0x10) = 1u << (high ? pin : pin + 16);  // BSHR
 }
 
+// 1 ピンの入力レベルを読む (INDR)。
+// 引数: port = GPIO ポート、pin = ピン番号 (0〜15)
+// 戻り値: true = High、false = Low
+inline bool gpio_read(Port port, unsigned pin) {
+    return (reg(gpio_base(port) + 0x08) >> pin) & 1u;
+}
+
 // ペリフェラルのフラグ待ち用の上限回数 (HSI 8MHz で数十 ms。144MHz では数 ms 程度)
 constexpr std::uint32_t kSpinLimit = 200000;
 

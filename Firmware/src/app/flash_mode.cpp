@@ -111,20 +111,20 @@ void blink_error(Result r) {
 
 // 裏モードのメニュー項目。
 enum Item : unsigned { kEraseAll, kWriteGame, kUpdateSelf, kItemCount };
-constexpr const char *kItemNames[kItemCount] = {"全消去", "ゲームのみ書き込み", "本体FW更新"};
+constexpr const char *kItemNames[kItemCount] = {"Erase all", "Write game only", "Update firmware"};
 
 // 裏モードのメニュー画面を描いて表示装置へ反映する。選択中の項目の左に「>」を付ける。
 // 引数: d = 描画先の表示装置、selected = 選択中の項目 (0 〜 kItemCount - 1)
 // 戻り値: なし
 void draw_list(display::Display &d, unsigned selected) {
     d.clear();
-    d.draw_text(0, 0, "裏モード");
+    d.draw_text(0, 0, "SERVICE MODE");
     for (unsigned i = 0; i < kItemCount; ++i) {
         const int y = 16 + static_cast<int>(i) * 14;
         if (i == selected) d.draw_text(0, y, ">");
         d.draw_text(8, y, kItemNames[i]);
     }
-    d.draw_text(0, 52, "長押し:戻る");
+    d.draw_text(0, 52, "Hold MAIN: back");
     d.flush();
 }
 
@@ -143,7 +143,7 @@ void show(display::Display &d, const char *line1, const char *line2 = nullptr) {
 // 引数: env = 共有ハードウェア (ボタンを更新する)、line1 = 確認画面の 1 行目の文字列 (UTF-8、NULL 不可)
 // 戻り値: true = メインを 2 秒押し続けた (実行を確定)、false = UP/DOWN が押された、または 10 秒経った (取り消し)
 bool confirm_hold(Env &env, const char *line1) {
-    show(env.display, line1, "メイン2秒で実行");
+    show(env.display, line1, "Hold MAIN 2s to run");
     const std::uint32_t start = board::millis();
     std::uint32_t held_since = 0;
     bool held = false;
@@ -171,16 +171,16 @@ bool confirm_hold(Env &env, const char *line1) {
 // 引数: env = 共有ハードウェア (表示装置とボタン)
 // 戻り値: なし (確定しなかったときは何もせず戻る。消去に失敗したときはエラーを表示して戻る。成功時は戻らない)
 void erase_all(Env &env) {
-    if (!confirm_hold(env, "全消去します")) return;
+    if (!confirm_hold(env, "Erase all data?")) return;
     led(0, 0, 255);
-    show(env.display, "消去中...");
+    show(env.display, "Erasing...");
     if (chips::w25q16::erase_chip()) {
-        show(env.display, "消去しました", "再起動します");
+        show(env.display, "Erased", "Restarting...");
         led(0, 255, 0);
         board::delay_ms(1500);
         reset_into(ModeId::kMenu);  // フォントが無いので、次の起動は書き込みモードになる
     }
-    show(env.display, "消去に失敗");
+    show(env.display, "Erase failed");
     blink_error(Result::kFlashFail);
 }
 
@@ -189,17 +189,17 @@ void erase_all(Env &env) {
 // 戻り値: なし (結果は画面に 1.5 秒表示する。成功のときは LED が緑)
 void write_game(Env &env, FlashMem &m) {
     led(0, 0, 255);
-    show(env.display, "書き込み中...");
+    show(env.display, "Writing...");
     Result r = Result::kNoCard;
     if (mount(m)) r = flash_store::write_from_sd(flash_store::kGame, m.fs, m.buf);
 
-    const char *msg = "完了";
+    const char *msg = "Done";
     switch (r) {
         case Result::kOk: led(0, 255, 0); break;
-        case Result::kNoCard: msg = "SDカードなし"; break;
-        case Result::kNoFile: msg = "GAME.BINなし"; break;
-        case Result::kBadFile: msg = "ファイル不正"; break;
-        case Result::kFlashFail: msg = "書き込み失敗"; break;
+        case Result::kNoCard: msg = "No SD card"; break;
+        case Result::kNoFile: msg = "GAME.BIN not found"; break;
+        case Result::kBadFile: msg = "Invalid file"; break;
+        case Result::kFlashFail: msg = "Write failed"; break;
     }
     show(env.display, msg);
     board::delay_ms(1500);
@@ -211,21 +211,21 @@ void write_game(Env &env, FlashMem &m) {
 // 引数: env = 共有ハードウェア (表示装置とボタン)、m = 作業領域 (SD のマウントと作業バッファ)
 // 戻り値: なし (確定しなかったとき、または失敗したときだけ戻る)
 void update_self(Env &env, FlashMem &m) {
-    if (!confirm_hold(env, "本体FW更新")) return;
+    if (!confirm_hold(env, "Update firmware?")) return;
     led(0, 0, 255);
-    show(env.display, "検証・退避中...");
+    show(env.display, "Verifying...");
     Result r = Result::kNoCard;
     std::uint32_t size = 0;
     if (mount(m)) r = self_update::stage_from_sd(m.fs, m.buf, size);
     if (r == Result::kOk) {
-        show(env.display, "書き換え中", "電源を切らない");
+        show(env.display, "Updating firmware", "Do not power off");
         self_update::apply(size);
     }
 
-    const char *msg = "SDカードなし";
-    if (r == Result::kNoFile) msg = "FIRM.BINなし";
-    if (r == Result::kBadFile) msg = "ファイル不正";
-    if (r == Result::kFlashFail) msg = "退避に失敗";
+    const char *msg = "No SD card";
+    if (r == Result::kNoFile) msg = "FIRM.BIN not found";
+    if (r == Result::kBadFile) msg = "Invalid file";
+    if (r == Result::kFlashFail) msg = "Staging failed";
     show(env.display, msg);
     blink_error(r);
     led(32, 32, 32);

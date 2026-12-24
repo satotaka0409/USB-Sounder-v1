@@ -28,14 +28,6 @@ std::uint32_t le32(const std::uint8_t *p) {
            (static_cast<std::uint32_t>(p[2]) << 16) | (static_cast<std::uint32_t>(p[3]) << 24);
 }
 
-// ヘッダのマジックと、末尾 4 バイトに入っているヘッダ CRC32 (先頭 kHeaderBytes - 4 バイトが対象) を確認する。
-// 引数: r = 領域、h = ヘッダ (kHeaderBytes バイト、NULL 不可)
-// 戻り値: true = マジックと CRC32 が一致、false = 不一致
-bool header_ok(const Region &r, const std::uint8_t *h) {
-    if (std::memcmp(h, r.magic, r.magic_len) != 0) return false;
-    return util::crc32_update(0, h, kHeaderBytes - 4) == le32(h + kHeaderBytes - 4);
-}
-
 // Flash の [base + 32, base + total) の CRC32 が expected と一致するか調べる。buf を作業用に使う。
 // 引数: r = 領域、total = ヘッダを含む全体サイズ (バイト、kHeaderBytes より大きいこと)、
 //       expected = 期待する CRC32、buf = 作業バッファ (kChunkBytes 以上)
@@ -60,7 +52,7 @@ Result write_open(const Region &r, file_sys::File &f, std::uint8_t *buf) {
     std::uint8_t h[kHeaderBytes];
     std::uint32_t n = 0;
     if (f.read(h, kHeaderBytes, n) != file_sys::Error::kOk) return Result::kNoCard;
-    if (n != kHeaderBytes || !header_ok(r, h)) return Result::kBadFile;
+    if (n != kHeaderBytes || !header_valid(r, h)) return Result::kBadFile;
 
     const std::uint32_t total = le32(h + r.total_off);
     const std::uint32_t data_crc = le32(h + r.crc_off);
@@ -100,10 +92,15 @@ Result write_open(const Region &r, file_sys::File &f, std::uint8_t *buf) {
 
 }  // namespace
 
+bool header_valid(const Region &r, const std::uint8_t *h) {
+    if (std::memcmp(h, r.magic, r.magic_len) != 0) return false;
+    return util::crc32_update(0, h, kHeaderBytes - 4) == le32(h + kHeaderBytes - 4);
+}
+
 bool present(const Region &region) {
     std::uint8_t h[kHeaderBytes];
     chips::w25q16::read(region.base, h, kHeaderBytes);
-    return header_ok(region, h);
+    return header_valid(region, h);
 }
 
 Result write_from_sd(const Region &region, file_sys::Fat32 &fs, std::uint8_t *buf) {

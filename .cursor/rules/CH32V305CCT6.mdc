@@ -193,7 +193,9 @@ CH32V305 の内蔵タイマーは TIM1〜TIM8 (要確認。データシート参
 | 7 | I2S_WS | PB12 (I2S2_WS)、PA15 (I2S3_WS) | FSYNC (R15) |
 
 - **I2S は単方向 (半二重)。** 参照マニュアル V2.5 の 20.1.2 は「Support simplex communication」で、SD は MOSI ピンだけに割り当てられる。WCH 公式の `ch32v30x.h` に I2S2ext は無く、STM32 の I2S2ext_SD (PB14) に当たる機能は無い (PB14 は未接続)。同時入出力は I2S2 と I2S3 を 1 本ずつ使う (WCH サンプル `I2S/HostRx_SlaveTx`)。そのため BCLK と FSYNC は、I2S2 (PB13 / PB12) と I2S3 (PB3 / PA15) の両方へ入れる。どちらもスレーブで入力。
-- I2S2 は送信 (PB15 = DIN)、I2S3 は受信 (PB5 = DOUT) に使う。現行ファーム (`io/i2s_out.cpp`) の送信は PB15 のままで合っている。I2S3 の受信は未実装。
+- I2S2 は送信 (PB15 = DIN)、I2S3 は受信 (PB5 = DOUT) に使う。送信は `io/i2s_out.cpp`、受信は `io/i2s_in.cpp` (I2S3 スレーブ、DMA2 ch1 サーキュラ)。
+- USB の 44.1kHz だけは I2S2 をマスタにして MCU が BCLK / FSYNC を出す (TAC5212 の 24.576MHz から作れないため)。このとき I2S3 と TAC5212 は I2S2 のクロックに従う ([USBConnect.mdc](./USBConnect.mdc))。
+- スレーブの I2S は WS が High の間に I2SE を立てる (`io/i2s_sync.hpp`)。左チャンネルからそろえるため。
 - ADC と DAC の同時動作 (バイパスモード、USB の DAC/ADC モード) は、I2S2 の送信と I2S3 の受信を同時に動かして行う。どちらも TAC5212 の BCLK / FSYNC に従うスレーブなので、同じクロックで同期する。バイパスモードは I2S3 の受信バッファ (DMA2 ch1) から I2S2 の送信バッファ (DMA1 ch5) へ、MCU でコピーして通す。
 - I2S3 のピンはデフォルト配置 (リマップなし)。PA15 / PB3 のリセット後の主機能は GPIO。PWR_EN は PB5 から PB4 へ移した。
 - DMA (参照マニュアル Table 11-3): I2S2 の送信は DMA1 ch5 (受信は ch4)。USART1_TX (ch4) / USART1_RX (ch5) と共用なので、I2S2 を DMA で使う間は USART1 の DMA を使えない。I2S3 の受信は DMA2 ch1 (送信は ch2)。

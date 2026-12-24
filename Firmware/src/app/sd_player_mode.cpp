@@ -80,18 +80,18 @@ bool load(PlayerMem &m) {
 
         // 入った直後で未読込なら読み込む
         if (!loaded) {
-            show(env.display, "SD PLAYER", "読み込み中...");
+            show(env.display, "SD PLAYER", "Loading...");
             if (load(*m)) {
                 loaded = true;
                 selected = 0;
                 if (m->list.count() == 0) {
-                    show(env.display, "SD PLAYER", "曲がありません");
+                    show(env.display, "SD PLAYER", "No tracks");
                 } else {
                     draw_track(env.display, m->list, selected);
                 }
             } else {
                 // 1 秒待ってから、次の周回で読み込みをやり直す
-                show(env.display, "SD PLAYER", "読み込み失敗");
+                show(env.display, "SD PLAYER", "Load failed");
                 board::delay_ms(1000);
             }
         }

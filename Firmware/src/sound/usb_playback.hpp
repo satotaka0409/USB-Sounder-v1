@@ -25,7 +25,8 @@ public:
     // 戻り値: なし
     explicit UsbPlayback(usb::UsbAudioDevice &device);
 
-    // メインループから呼ぶ。I2sOut の空き面があればリングから埋める (なければ何もしない)。
+    // I2sOut の空き面があればリングから埋める (なければ何もしない)。
+    // メインループ、または I2sOut のフック (DMA 割り込み) のどちらか一方から呼ぶ。
     // 引数: i2s = 出力先の I2sOut
     // 戻り値: なし
     void service(io::I2sOut &i2s);
@@ -52,11 +53,11 @@ public:
     // 戻り値: なし
     void on_sample_rate(std::uint32_t hz) override;
 
-    // 受信した 24bit パックのデータを、32bit に左詰めしてリングへ書く。溢れるときはパケットごと捨てる。
+    // 受信したフレーム (上位に左詰めした 32bit、L/R 交互) をリングへ書く。溢れるときはパケットごと捨てる。
     // 書いたあとでフィードバック値を更新する。
-    // 引数: data = 受信データ (24bit リトルエンディアン、L/R 交互)、len = バイト数 (端数は捨てる)
+    // 引数: lr = 受信したサンプル、frames = フレーム数
     // 戻り値: なし
-    void on_playback_data(const std::uint8_t *data, std::uint16_t len) override;
+    void on_playback_frames(const std::int32_t *lr, unsigned frames) override;
 
 private:
     // リングの充填量から、フィードバック値を更新する (移動平均を取り、目標との差に比例して公称値を補正)。

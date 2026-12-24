@@ -3,8 +3,6 @@
 
 #include "usb_audio.hpp"
 
-#include <cstring>
-
 namespace usb {
 
 namespace {
@@ -21,6 +19,7 @@ constexpr std::uint8_t kIdCapOut = 6;   // 出力ターミナル (USB ストリ�
 constexpr std::uint8_t kItfControl = 0;
 constexpr std::uint8_t kItfPlayback = 1;
 constexpr std::uint8_t kItfCapture = 2;
+constexpr std::uint8_t kItfUpdate = UsbAudioDevice::kItfUpdate;  // 更新ツール用のベンダインターフェース
 
 // クラス固有リクエスト (UAC2 の bRequest / コントロールセレクタ)
 constexpr std::uint8_t kReqCur = 0x01;       // CUR
@@ -39,22 +38,24 @@ constexpr std::uint16_t kVid = 0x1209;  // 仮の値 (製品化時に取得し�
 constexpr std::uint16_t kPid = 0x0001;
 
 constexpr std::uint16_t kAcTotal = 93;       // AudioControl のクラス固有ディスクリプタ (ヘッダ自身を含む) の合計長
-constexpr std::uint16_t kConfigTotal = 236;  // 構成ディスクリプタ全体の長さ (wTotalLength)
+constexpr std::uint16_t kConfigTotal = 335 + UsbUpdateLink::kItfDescBytes;  // 構成ディスクリプタ全体の長さ (wTotalLength)
 
 // デバイスディスクリプタ (USB 2.0 の標準デバイスディスクリプタ)
+// bcdUSB 2.01 で BOS (MS OS 2.0) を読ませる。bcdDevice は Windows が MS OS ディスクリプタの有無を
+// VID/PID/bcdDevice ごとにキャッシュするので、BOS を足したときに 1.01 へ上げた
 constexpr std::uint8_t kDeviceDesc[] = {
     18, kDescDevice,
-    USB_LE16(0x0200),  // bcdUSB
+    USB_LE16(0x0201),  // bcdUSB
     0xEF, 0x02, 0x01,  // Miscellaneous / Common / IAD
     kEp0Size,
     USB_LE16(kVid),
     USB_LE16(kPid),
-    USB_LE16(0x0100),  // bcdDevice
+    USB_LE16(0x0101),  // bcdDevice
     1, 2, 0,           // 製造元 / 製品名 / シリアル (文字列インデックス)
     1,                 // 構成数
 };
 
-// 録音 / 再生で共通のストリーミングインターフェース記述 (alt1)
+// 録音 / 再生で共通のストリーミングインターフェース記述 (alt1 / alt2)
 // AS_GENERAL: クラス固有 AS インターフェース (bTerminalLink = link、bFormatType = 1、PCM、2ch、L/R)
 // AS_FORMAT: Format Type I (bSubslotSize = subslot バイト、bBitResolution = bits)
 // AS_CS_EP: クラス固有の等時エンドポイント記述 (制御なし)
@@ -63,10 +64,28 @@ constexpr std::uint8_t kDeviceDesc[] = {
 #define AS_FORMAT(subslot, bits) 6, kDescCsInterface, 0x02, 0x01, (subslot), (bits)
 #define AS_CS_EP 8, kDescCsEndpoint, 0x01, 0x00, 0x00, 0x00, USB_LE16(0)
 
-// 構成ディスクリプタ全体 (IAD、AudioControl、再生 / 録音の AudioStreaming)
+// 再生の代替設定 1 つ分 (インターフェース + AS_GENERAL + 形式 + 等時 OUT + フィードバック IN)。
+// 等時 OUT (非同期) は bInterval 1 (ハイスピードで 125us ごと)。フィードバックは 4B、bInterval 4 (= 1ms)
+#define PLAY_ALT(alt, subslot, bits, maxpkt)                                                  \
+    9, kDescInterface, kItfPlayback, (alt), 2, 0x01, 0x02, 0x20, 0,                           \
+    AS_GENERAL(kIdPlayIn),                                                                    \
+    AS_FORMAT(subslot, bits),                                                                 \
+    7, kDescEndpoint, UsbAudioDevice::kEpPlayback, 0x05, USB_LE16(maxpkt), 1,                 \
+    AS_CS_EP,                                                                                 \
+    7, kDescEndpoint, UsbAudioDevice::kEpFeedback, 0x11, USB_LE16(4), 4
+
+// 録音の代替設定 1 つ分 (インターフェース + AS_GENERAL + 形式 + 等時 IN (非同期、bInterval 1))
+#define CAP_ALT(alt, subslot, bits, maxpkt)                                                   \
+    9, kDescInterface, kItfCapture, (alt), 1, 0x01, 0x02, 0x20, 0,                            \
+    AS_GENERAL(kIdCapOut),                                                                    \
+    AS_FORMAT(subslot, bits),                                                                 \
+    7, kDescEndpoint, UsbAudioDevice::kEpCapture, 0x05, USB_LE16(maxpkt), 1,                  \
+    AS_CS_EP
+
+// 構成ディスクリプタ全体 (IAD、AudioControl、再生 / 録音の AudioStreaming、更新用ベンダインターフェース)
 constexpr std::uint8_t kConfigDesc[] = {
-    // 構成 (3 インターフェース、構成値 1、バスパワー、最大 100mA)
-    9, kDescConfig, USB_LE16(kConfigTotal), 3, 1, 0, 0x80, 50,
+    // 構成 (4 インターフェース、構成値 1、バスパワー、最大 100mA)
+    9, kDescConfig, USB_LE16(kConfigTotal), 4, 1, 0, 0x80, 50,
     // IAD (UAC2 の 3 インターフェースをまとめる)
     8, kDescInterfaceAssoc, kItfControl, 3, 0x01, 0x00, 0x20, 0,
     // AudioControl
@@ -85,25 +104,18 @@ constexpr std::uint8_t kConfigDesc[] = {
     // 出力ターミナル: USB ストリーム
     12, kDescCsInterface, 0x03, kIdCapOut, USB_LE16(0x0101), 0, kIdCapIn, kIdClock, USB_LE16(0), 0,
 
-    // 再生 AudioStreaming alt0 (帯域なし) / alt1 (データ + フィードバック)
+    // 再生 AudioStreaming alt0 (帯域なし) / alt1 (16bit) / alt2 (24bit)
     9, kDescInterface, kItfPlayback, 0, 0, 0x01, 0x02, 0x20, 0,
-    9, kDescInterface, kItfPlayback, 1, 2, 0x01, 0x02, 0x20, 0,
-    AS_GENERAL(kIdPlayIn),
-    AS_FORMAT(3, 24),
-    // 等時 OUT (非同期)、最大 kMaxPacket バイト、bInterval 1 (ハイスピードで 125us ごと)
-    7, kDescEndpoint, UsbAudioDevice::kEpPlayback, 0x05, USB_LE16(UsbAudioDevice::kMaxPacket), 1,
-    AS_CS_EP,
-    // フィードバック (等時 IN、4B、bInterval 4 = 2^(4-1) マイクロフレーム = 1ms)
-    7, kDescEndpoint, UsbAudioDevice::kEpFeedback, 0x11, USB_LE16(4), 4,
+    PLAY_ALT(UsbAudioDevice::kAlt16, 2, 16, UsbAudioDevice::kMaxPacket16),
+    PLAY_ALT(UsbAudioDevice::kAlt24, 3, 24, UsbAudioDevice::kMaxPacket24),
 
-    // 録音 AudioStreaming alt0 / alt1
+    // 録音 AudioStreaming alt0 / alt1 (16bit) / alt2 (24bit)
     9, kDescInterface, kItfCapture, 0, 0, 0x01, 0x02, 0x20, 0,
-    9, kDescInterface, kItfCapture, 1, 1, 0x01, 0x02, 0x20, 0,
-    AS_GENERAL(kIdCapOut),
-    AS_FORMAT(3, 24),
-    // 等時 IN (非同期)、最大 kMaxPacket バイト、bInterval 1
-    7, kDescEndpoint, UsbAudioDevice::kEpCapture, 0x05, USB_LE16(UsbAudioDevice::kMaxPacket), 1,
-    AS_CS_EP,
+    CAP_ALT(UsbAudioDevice::kAlt16, 2, 16, UsbAudioDevice::kMaxPacket16),
+    CAP_ALT(UsbAudioDevice::kAlt24, 3, 24, UsbAudioDevice::kMaxPacket24),
+
+    // 更新ツール用のベンダインターフェース (IAD の外。WinUSB、バルク EP3 OUT / IN)
+    USB_UPDATE_ITF_DESC(kItfUpdate, 3),
 };
 
 static_assert(sizeof(kDeviceDesc) == 18, "device descriptor size");
@@ -141,61 +153,77 @@ const char *UsbAudioDevice::string(std::uint8_t index) {
     switch (index) {
     case 1: return "USB-Sounder";
     case 2: return "USB-Sounder Audio";
+    case 3: return "USB-Sounder Update";
     default: return nullptr;
     }
 }
 
-void UsbAudioDevice::stop_streams() {
-    if (playback_) {
+const std::uint8_t *UsbAudioDevice::bos_descriptor(std::uint16_t &len) { return UsbUpdateLink::bos_descriptor(len); }
+
+void UsbAudioDevice::on_clear_halt(std::uint8_t ep) {
+    if (update_) update_->on_clear_halt(*port(), ep);
+}
+
+void UsbAudioDevice::set_playback_alt(std::uint8_t alt) {
+    if (alt == play_alt_) return;
+    if (play_alt_ != 0) {
         port()->close_endpoint(kEpPlayback);
         port()->close_endpoint(kEpFeedback);
-        playback_ = false;
+        play_alt_ = 0;
         if (listener_) listener_->on_playback_state(false);
     }
-    if (capture_) {
-        port()->close_endpoint(kEpCapture);
-        capture_ = false;
-        if (listener_) listener_->on_capture_state(false);
+    if (alt != 0) {
+        port()->open_endpoint(kEpPlayback, EpType::kIsochronous, alt == kAlt16 ? kMaxPacket16 : kMaxPacket24);
+        port()->open_endpoint(kEpFeedback, EpType::kIsochronous, 4);
+        play_alt_ = alt;
+        send_feedback();
+        if (listener_) listener_->on_playback_state(true);
     }
 }
 
-void UsbAudioDevice::on_bus_reset() { stop_streams(); }
+void UsbAudioDevice::set_capture_alt(std::uint8_t alt) {
+    if (alt == cap_alt_) return;
+    if (cap_alt_ != 0) {
+        port()->close_endpoint(kEpCapture);
+        cap_alt_ = 0;
+        if (listener_) listener_->on_capture_state(false);
+    }
+    if (alt != 0) {
+        port()->open_endpoint(kEpCapture, EpType::kIsochronous, alt == kAlt16 ? kMaxPacket16 : kMaxPacket24);
+        cap_alt_ = alt;
+        capture_acc_ = 0;
+        // 開始を先に通知して、最初のパケットからリスナーのデータを送れるようにする
+        if (listener_) listener_->on_capture_state(true);
+        send_capture_packet();
+    }
+}
+
+void UsbAudioDevice::on_bus_reset() {
+    set_playback_alt(0);
+    set_capture_alt(0);
+    if (update_) update_->on_configured(*port(), false);
+}
 
 void UsbAudioDevice::on_configured(std::uint8_t cfg) {
-    if (cfg == 0) stop_streams();
+    if (cfg == 0) {
+        on_bus_reset();
+    } else if (update_) {
+        update_->on_configured(*port(), true);
+    }
 }
 
 bool UsbAudioDevice::on_set_interface(std::uint8_t itf, std::uint8_t alt) {
-    if (alt > 1) return false;
     switch (itf) {
     case kItfControl:
+    case kItfUpdate:
         return alt == 0;
     case kItfPlayback:
-        if (alt == 1 && !playback_) {
-            port()->open_endpoint(kEpPlayback, EpType::kIsochronous, kMaxPacket);
-            port()->open_endpoint(kEpFeedback, EpType::kIsochronous, 4);
-            playback_ = true;
-            send_feedback();
-            if (listener_) listener_->on_playback_state(true);
-        } else if (alt == 0 && playback_) {
-            port()->close_endpoint(kEpPlayback);
-            port()->close_endpoint(kEpFeedback);
-            playback_ = false;
-            if (listener_) listener_->on_playback_state(false);
-        }
+        if (alt > kAlt24) return false;
+        set_playback_alt(alt);
         return true;
     case kItfCapture:
-        if (alt == 1 && !capture_) {
-            port()->open_endpoint(kEpCapture, EpType::kIsochronous, kMaxPacket);
-            capture_ = true;
-            capture_acc_ = 0;
-            send_capture_packet();
-            if (listener_) listener_->on_capture_state(true);
-        } else if (alt == 0 && capture_) {
-            port()->close_endpoint(kEpCapture);
-            capture_ = false;
-            if (listener_) listener_->on_capture_state(false);
-        }
+        if (alt > kAlt24) return false;
+        set_capture_alt(alt);
         return true;
     default:
         return false;
@@ -203,8 +231,8 @@ bool UsbAudioDevice::on_set_interface(std::uint8_t itf, std::uint8_t alt) {
 }
 
 std::uint8_t UsbAudioDevice::get_interface(std::uint8_t itf) {
-    if (itf == kItfPlayback) return playback_ ? 1 : 0;
-    if (itf == kItfCapture) return capture_ ? 1 : 0;
+    if (itf == kItfPlayback) return play_alt_;
+    if (itf == kItfCapture) return cap_alt_;
     return 0;
 }
 
@@ -228,6 +256,7 @@ bool UsbAudioDevice::set_rate(std::uint32_t hz) {
 }
 
 ControlResult UsbAudioDevice::on_control_in(const SetupPacket &s, const std::uint8_t *&data, std::uint16_t &len) {
+    if (update_ && update_->on_control_in(s, data, len)) return ControlResult::kOk;
     if (s.type() != kReqTypeClass || s.recipient() != kRecipientInterface) return ControlResult::kStall;
     if ((s.index & 0xFF) != kItfControl) return ControlResult::kStall;
 
@@ -317,33 +346,56 @@ void UsbAudioDevice::send_feedback() {
     port()->write(kEpFeedback, fb_buf_, 4);
 }
 
-// 1 マイクロフレーム (125us) ぶんのサンプル数 (rate/8000 の端数は持ち越し) を録音データとして送る
+// 1 マイクロフレーム (125us) ぶんのサンプル数 (rate/8000 の端数は持ち越し) を公称値として、リスナーのデータを詰めて送る
 void UsbAudioDevice::send_capture_packet() {
     capture_acc_ += rate_;
-    const std::uint32_t samples = capture_acc_ / kUframesPerSec;
+    unsigned nominal = capture_acc_ / kUframesPerSec;
     capture_acc_ %= kUframesPerSec;
-    std::uint16_t bytes = static_cast<std::uint16_t>(samples * kBytesPerFrame);
-    if (bytes > kMaxPacket) bytes = kMaxPacket;
+    if (nominal > kMaxFramesPerPacket - 1) nominal = kMaxFramesPerPacket - 1;
+    const unsigned max_frames = nominal + 1;
 
-    std::uint16_t got = 0;
+    unsigned frames = nominal;
     if (listener_) {
-        got = listener_->on_capture_data(cap_buf_, bytes);
-        if (got > bytes) got = bytes;
+        frames = listener_->on_capture_frames(frames_, nominal, max_frames);
+        if (frames > max_frames) frames = max_frames;
+    } else {
+        for (unsigned i = 0; i < frames * 2; ++i) frames_[i] = 0;
     }
-    std::memset(cap_buf_ + got, 0, bytes - got);
-    port()->write(kEpCapture, cap_buf_, bytes);
+
+    // 上位に左詰めした 32bit から、上位 2 / 3 バイトをリトルエンディアンで取り出す
+    const unsigned bytes = cap_alt_ == kAlt16 ? 2 : 3;
+    const unsigned shift = 32 - 8 * bytes;
+    std::uint8_t *p = cap_buf_;
+    for (unsigned i = 0; i < frames * 2; ++i, p += bytes) {
+        put_le(p, static_cast<std::uint32_t>(frames_[i]) >> shift, bytes);
+    }
+    port()->write(kEpCapture, cap_buf_, static_cast<std::uint16_t>(p - cap_buf_));
 }
 
 void UsbAudioDevice::on_in_complete(std::uint8_t ep) {
-    if (ep == kEpFeedback && playback_) {
+    if (ep == kEpFeedback && play_alt_ != 0) {
         send_feedback();
-    } else if (ep == kEpCapture && capture_) {
+    } else if (ep == kEpCapture && cap_alt_ != 0) {
         send_capture_packet();
+    } else if (ep == UsbUpdateLink::kEpIn && update_) {
+        update_->on_in_complete();
     }
 }
 
 void UsbAudioDevice::on_out_complete(std::uint8_t ep, const std::uint8_t *data, std::uint16_t len) {
-    if (ep == kEpPlayback && playback_ && listener_) listener_->on_playback_data(data, len);
+    if (ep == (UsbUpdateLink::kEpOut & 0x0F)) {
+        if (update_) update_->on_out_complete(data, len);
+        return;
+    }
+    if (ep != kEpPlayback || play_alt_ == 0 || !listener_) return;
+    const unsigned bytes = play_alt_ == kAlt16 ? 2 : 3;
+    const unsigned shift = 32 - 8 * bytes;
+    unsigned frames = len / (2 * bytes);
+    if (frames > kMaxFramesPerPacket) frames = kMaxFramesPerPacket;
+    for (unsigned i = 0; i < frames * 2; ++i, data += bytes) {
+        frames_[i] = static_cast<std::int32_t>(get_le(data, bytes) << shift);
+    }
+    listener_->on_playback_frames(frames_, frames);
 }
 
 }  // namespace usb

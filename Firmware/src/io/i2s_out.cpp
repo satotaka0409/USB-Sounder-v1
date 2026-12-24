@@ -2,6 +2,7 @@
 #include "i2s_out.hpp"
 
 #include "../board.hpp"
+#include "i2s_sync.hpp"
 #include "mmio.hpp"
 
 namespace io {
@@ -83,6 +84,7 @@ inline void irq_restore(std::uint32_t prev) {
 
 bool I2sOut::init(I2sRole role, std::uint32_t sample_rate_hz) {
     g_instance = this;
+    role_ = role;
     for (auto &half : buf_) {
         for (auto &s : half) s = 0;
     }
@@ -134,7 +136,15 @@ bool I2sOut::start() {
     reg(kDmaCfgr) |= kDmaEn;
 
     reg(kCtlr2) |= kCtlr2TxDmaEn;
-    reg(kI2sCfgr) |= kI2sEn;
+    if (role_ == I2sRole::kSlave) {
+        // スレーブは WS に合わせて有効にする (DMA バッファの先頭を左チャンネルにする)
+        if (!i2s_sync::enable_on_ws_high(kPortB, 12, kI2sCfgr, kI2sEn)) {
+            stop();
+            return false;
+        }
+    } else {
+        reg(kI2sCfgr) |= kI2sEn;
+    }
     running_ = true;
     return true;
 }
