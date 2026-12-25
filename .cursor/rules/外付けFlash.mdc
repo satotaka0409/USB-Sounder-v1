@@ -4,7 +4,7 @@ alwaysApply: true
 
 # フォント格納用と、余った領域を活用するため簡単なゲームを入れるためのFlashチップ
 
-W25Q16 (16Mbit = 2MB、SOIC-8 150mil)。SPI1 を SD カードと共有し、CS は PB2。書き込み・消去の手順、書き込みモード・裏モードの動作は USB-Sounder.mdc の「フォント用 SPI Flash の管理」を参照。この文書は Flash 上のデータ構造の正とする。
+W25Q16 (16Mbit = 2MB、SOIC-8 150mil)。SPI1 を SD カードと共有し、CS は PC4。書き込み・消去の手順、書き込みモード・裏モードの動作は USB-Sounder.mdc の「フォント用 SPI Flash の管理」を参照。この文書は Flash 上のデータ構造の正とする。
 
 共通事項
 - 数値はすべてリトルエンディアン。FONT / GAME の CRC32 は IEEE 802.3 (zlib.crc32 と同じ)。設定ログだけ CRC16
@@ -122,7 +122,7 @@ GAME.BIN と領域 (0x080000〜) は同じ内容。複数のゲームを束ね�
 
 ## FIRM.BINの構造
 
-FIRM.BIN は本体 (CH32V305 の内蔵 Flash) の更新用で、ヘッダを持たない素のバイナリ (`objcopy -O binary` の出力そのまま)。
+FIRM.BIN は本体 (CH32V307 の内蔵 Flash) の更新用で、ヘッダを持たない素のバイナリ (`objcopy -O binary` の出力そのまま)。
 
 - 内容: 内蔵 Flash の 0x00000000 (エイリアス 0x08000000) からそのまま置かれる全体。256 バイト〜256KB
 - 検査: サイズの範囲と、先頭ワードが 0xFFFFFFFF でないこと。それ以外は CRC32 を SD と退避領域の読み戻しで照合するだけで、本体用のイメージかどうかは確認しない

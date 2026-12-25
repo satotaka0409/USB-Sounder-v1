@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Winbond W25Q16JV (16Mbit SPI NOR、フォント用)。SPI1 を SD カードと共有、CS=PB2。
+// Winbond W25Q16JV (16Mbit SPI NOR、フォント用)。SPI1 を SD カードと共有、CS=PC4。
 namespace chips::w25q16 {
 
 // 命令 (コマンドバイト)

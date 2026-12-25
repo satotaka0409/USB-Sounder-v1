@@ -1,6 +1,6 @@
 #pragma once
 
-// FAT32 ファイルシステム (File / Dir / Fat32) の宣言。
+// FAT32 / exFAT ファイルシステム (File / Dir / Fat32) の宣言。
 
 #include <cstdint>
 
@@ -10,6 +10,8 @@
 // - セクタ 512 バイト、FAT 2 面、ヒープ不使用 (512 バイトのセクタキャッシュ 1 面のみ)
 // - パスは UTF-8、区切りは '/'。名前の大文字小文字は ASCII の範囲で区別しない
 // - 時刻は RTC が無いため固定値 (2024-01-01 00:00:00)
+// - exFAT は読み込みのみ (マウント・ファイルの読み込み・ディレクトリ一覧・stat・空き容量)。
+//   書き込み系 (kOpenWrite / mkdir / remove) は kDenied。format は FAT32 のみ
 namespace file_sys {
 
 // ファイルシステム操作のエラー値。
@@ -17,7 +19,7 @@ enum class Error : std::uint8_t {
     kOk,
     kIo,           // ブロックデバイスの読み書き失敗
     kNotMounted,   // マウントされていない
-    kBadFs,        // FAT32 として不正
+    kBadFs,        // FAT32 / exFAT として不正
     kTooSmall,     // format: 容量が FAT32 の最小 (約 33MB) 未満
     kNotFound,     // パスの要素が見つからない (Dir::read では終端)
     kExists,       // 作ろうとした名前がすでにある (ルートの mkdir も含む)
@@ -26,7 +28,7 @@ enum class Error : std::uint8_t {
     kNotEmpty,     // 空でないディレクトリを remove しようとした
     kIsDir,        // ファイルのつもりの操作の対象がディレクトリ
     kNotDir,       // ディレクトリのつもりの操作の対象がファイル
-    kDenied,       // 書き込み権限なしで書こうとした (読み込み権限なしの読み込みも含む)
+    kDenied,       // 書き込み権限なしで書こうとした (読み込み権限なしの読み込み、exFAT への書き込みも含む)
     kInvalidArg,   // 引数が不正 (未オープンのファイル、範囲外のシークなど)
 };
 
@@ -52,6 +54,7 @@ struct DirCursor {
     std::uint32_t cluster = 0;  // 現在のクラスタ
     std::uint32_t cl_idx = 0;   // 現在のクラスタが先頭から何番目か
     std::uint32_t index = 0;    // 32 バイトエントリ番号
+    std::uint32_t contig = 0;   // exFAT の NoFatChain (クラスタが連続) ならそのクラスタ数。0 = FAT のチェーンをたどる
 };
 
 class Fat32;
@@ -114,6 +117,7 @@ private:
     std::uint32_t pos_ = 0;          // 読み書き位置 (バイト)
     std::uint32_t cur_ = 0;          // pos_ 付近のクラスタ (0=未確定)
     std::uint32_t cur_idx_ = 0;      // cur_ がファイル内で何番目か
+    std::uint32_t contig_ = 0;       // exFAT の NoFatChain ならクラスタ数。0 = FAT のチェーンをたどる
     std::uint8_t flags_ = 0;         // open() のモード (kOpen*)
     bool dirty_ = false;             // 先頭クラスタ / サイズが未反映
 };
@@ -132,7 +136,7 @@ private:
     DirCursor cur_;
 };
 
-// FAT32 ファイルシステム本体。1 つの BlockDevice に対し 1 つだけ使う。
+// FAT32 / exFAT ファイルシステム本体。1 つの BlockDevice に対し 1 つだけ使う。
 class Fat32 {
 public:
     // dev に FAT32 を作る (MBR + 1 パーティション、論理セクタ 512B、2 FAT)。全データは消える。
@@ -140,9 +144,9 @@ public:
     // 戻り値: Error::kOk = 成功、kTooSmall = 容量不足、kIo = 書き込み失敗
     static Error format(BlockDevice &dev, const char *label = nullptr);
 
-    // FAT32 をマウントする (MBR 付き / 無し両対応)。
+    // FAT32 または exFAT (読み込みのみ) をマウントする (MBR 付き / 無し両対応)。
     // 引数: dev = 対象のブロックデバイス (アンマウントまで有効であること)
-    // 戻り値: Error::kOk = 成功、kIo = 読み込み失敗、kBadFs = FAT32 として不正 (失敗時は未マウントのまま)
+    // 戻り値: Error::kOk = 成功、kIo = 読み込み失敗、kBadFs = FAT32 / exFAT として不正 (失敗時は未マウントのまま)
     Error mount(BlockDevice &dev);
 
     // キャッシュを書き戻してアンマウントする (未マウントなら何もしない)。
@@ -164,7 +168,7 @@ public:
     // 引数: path = ファイルのパス (UTF-8、'/' 区切り)、flags = kOpen* の組み合わせ (kOpenRead か kOpenWrite が必須。
     //       kOpenCreate / kOpenTruncate / kOpenAppend は kOpenWrite が必須)、file = 開いた結果 (出力)
     // 戻り値: Error::kOk = 成功、kNotFound = 無い (kOpenCreate なし)、kIsDir = ディレクトリ、
-    //         kInvalidArg = flags が不正、kInvalidName / kNotMounted / kNoSpace / kIo などのエラー
+    //         kInvalidArg = flags が不正、kDenied = exFAT で kOpenWrite、kInvalidName / kNotMounted / kNoSpace / kIo などのエラー
     Error open(const char *path, std::uint8_t flags, File &file);
 
     // ディレクトリを開く ("/" や "" はルート)。
@@ -174,14 +178,14 @@ public:
 
     // ディレクトリを 1 つ作る (親は存在すること)。
     // 引数: path = 作るディレクトリのパス
-    // 戻り値: Error::kOk = 成功、kExists = すでにある、kNotFound / kNotDir = 親が無い、
-    //         kInvalidName / kNoSpace / kIo などのエラー
+    // 戻り値: Error::kOk = 成功、kExists = すでにある、kNotFound / kNotDir = 親が無い、kDenied = exFAT、
+    //         kInvalidName / kNotMounted / kNoSpace / kIo などのエラー
     Error mkdir(const char *path);
 
     // ファイルまたは空のディレクトリを削除する (ルートは不可)。
     // 引数: path = 削除対象のパス
     // 戻り値: Error::kOk = 成功、kNotFound = 無い、kNotEmpty = 空でないディレクトリ、
-    //         kInvalidArg = ルート / "." / ".."、その他 = 読み書きエラー
+    //         kInvalidArg = ルート / "." / ".."、kDenied = exFAT、その他 = 読み書きエラー
     Error remove(const char *path);
 
     // ファイル / ディレクトリの情報を得る。
@@ -189,9 +193,9 @@ public:
     // 戻り値: Error::kOk = 成功、kNotFound = 無い、その他 = 読み込みエラー
     Error stat(const char *path, FileInfo &info);
 
-    // 空き容量を求める (FAT 全体を走査するので時間がかかる)。
+    // 空き容量を求める (FAT32 は FAT 全体、exFAT は割り当てビットマップ全体を走査するので時間がかかる)。
     // 引数: bytes = 空きバイト数 (出力)
-    // 戻り値: Error::kOk = 成功、kNotMounted = 未マウント、その他 = 読み込みエラー
+    // 戻り値: Error::kOk = 成功、kNotMounted = 未マウント、kBadFs = exFAT のビットマップが無い、その他 = 読み込みエラー
     Error free_bytes(std::uint64_t &bytes);
 
     // キャッシュをカードへ書き出す。
@@ -205,16 +209,17 @@ private:
 
     static constexpr unsigned kNameBuf = 260;  // LFN 最大 20 エントリ x 13 文字
 
-    // ディレクトリエントリ (論理: LFN + 短縮名を 1 つにまとめたもの)
+    // ディレクトリエントリ (論理: FAT32 は LFN + 短縮名、exFAT は File / Stream / FileName のエントリセットを 1 つにまとめたもの)
     struct Entry {
         char16_t name[kNameBuf];     // UTF-16 の名前 (LFN があればそれ、無ければ短縮名から復元)
         std::uint16_t name_len;      // name の文字数
-        std::uint8_t short11[11];    // 短縮名 (8.3、空白詰め 11 バイト)
-        std::uint8_t attr;           // 属性バイト
+        std::uint8_t short11[11];    // 短縮名 (8.3、空白詰め 11 バイト。exFAT は空白のみ)
+        std::uint8_t attr;           // 属性バイト (exFAT はディレクトリなら kAttrDir、それ以外は 0)
         std::uint32_t cluster;       // 先頭クラスタ
-        std::uint32_t size;          // ファイルサイズ (バイト)
-        std::uint32_t start_index;  // 先頭 (LFN があれば LFN の先頭) エントリ番号
-        std::uint32_t short_index;  // 短縮名エントリ番号 (ルートは kNoIndex)
+        std::uint32_t size;          // ファイルサイズ (バイト。exFAT は ValidDataLength を 0xFFFFFFFF で頭打ち)
+        std::uint32_t contig;        // exFAT の NoFatChain ならクラスタ数。0 = FAT のチェーンをたどる
+        std::uint32_t start_index;  // 先頭 (LFN があれば LFN の先頭) エントリ番号 (exFAT は File エントリ)
+        std::uint32_t short_index;  // 短縮名エントリ番号 (ルートは kNoIndex。exFAT は File エントリ)
     };
     static constexpr std::uint32_t kNoIndex = 0xFFFFFFFF;  // 「無い」を表すエントリ番号 / キャッシュ LBA
 
@@ -248,7 +253,7 @@ private:
     std::uint32_t cluster_lba(std::uint32_t c) const { return data_lba_ + (c - 2) * spc_; }
 
     // FAT のエントリ (チェーン上の次のクラスタ) を読む。
-    // 引数: c = クラスタ番号、next = 次のクラスタ番号 (出力。0 = 空き、kEocMin 以上 = 終端)
+    // 引数: c = クラスタ番号、next = 次のクラスタ番号 (出力。0 = 空き、kEocMin 以上 = 終端。exFAT の終端・不良クラスタも kEoc にそろえる)
     // 戻り値: Error::kOk = 成功、kBadFs = c が範囲外、kIo = 読み込み失敗
     Error fat_get(std::uint32_t c, std::uint32_t &next);
 
@@ -275,9 +280,10 @@ private:
     // ディレクトリ
 
     // カーソルを、ディレクトリの先頭から数えた index 番目のエントリへ向ける (実際の読み出しはしない)。
-    // 引数: c = カーソル (出力)、first = ディレクトリの先頭クラスタ、index = エントリ番号
+    // 引数: c = カーソル (出力)、first = ディレクトリの先頭クラスタ、index = エントリ番号、
+    //       contig = exFAT の NoFatChain ならクラスタ数 (0 = FAT のチェーンをたどる)
     // 戻り値: なし
-    void dir_seek(DirCursor &c, std::uint32_t first, std::uint32_t index) const;
+    void dir_seek(DirCursor &c, std::uint32_t first, std::uint32_t index, std::uint32_t contig = 0) const;
 
     // カーソル位置のエントリ (32 バイト) をキャッシュへ読む。
     // 引数: c = カーソル (入出力。クラスタ位置が進む)、extend = true ならチェーン末尾でクラスタを追加する、
@@ -290,10 +296,16 @@ private:
     // 戻り値: Error::kOk = 成功、kNotFound = 終端、その他 = 読み込みエラー
     Error scan_next(DirCursor &c, Entry &out);
 
+    // scan_next() の exFAT 版。File (0x85) + Stream Extension (0xC0) + File Name (0xC1) のエントリセットを読む。
+    // 引数: c = カーソル (入出力。読んだ次の位置に進む)、out = 読んだエントリ (出力)
+    // 戻り値: Error::kOk = 成功、kNotFound = 終端、その他 = 読み込みエラー
+    Error scan_next_exfat(DirCursor &c, Entry &out);
+
     // ディレクトリから名前でエントリを探す (大文字小文字は ASCII のみ区別しない。8.3 の別名でも一致する)。
-    // 引数: dir = ディレクトリの先頭クラスタ、name = UTF-16 の名前、len = name の文字数、out = 見つけたエントリ (出力)
+    // 引数: dir = ディレクトリの先頭クラスタ、dir_contig = dir の NoFatChain クラスタ数 (0 = FAT のチェーン)、
+    //       name = UTF-16 の名前、len = name の文字数、out = 見つけたエントリ (出力)
     // 戻り値: Error::kOk = 見つかった、kNotFound = 無い、その他 = 読み込みエラー
-    Error find(std::uint32_t dir, const char16_t *name, unsigned len, Entry &out);
+    Error find(std::uint32_t dir, std::uint32_t dir_contig, const char16_t *name, unsigned len, Entry &out);
 
     // ディレクトリに同じ短縮名のエントリがあるか調べる。
     // 引数: dir = ディレクトリの先頭クラスタ、short11 = 短縮名 (11 バイト)、exists = あれば true (出力)
@@ -309,10 +321,11 @@ private:
 
     // パスを親ディレクトリと最後の要素に分ける (途中の要素はすべて存在するディレクトリであること)。
     // 引数: path = パス (UTF-8)、parent = 親ディレクトリの先頭クラスタ (出力)、
+    //       parent_contig = 親の NoFatChain クラスタ数 (出力。0 = FAT のチェーン)、
     //       leaf = 最後の要素 (出力、kMaxNameUtf8 + 1 バイト以上。ルートなら空文字列)
     // 戻り値: Error::kOk = 成功、kNotMounted = 未マウント、kInvalidName = 名前が不正、kNotFound = 途中の要素が無い、
     //         kNotDir = 途中の要素がファイル、その他 = 読み込みエラー
-    Error resolve_parent(const char *path, std::uint32_t &parent, char *leaf);
+    Error resolve_parent(const char *path, std::uint32_t &parent, std::uint32_t &parent_contig, char *leaf);
 
     // パスのエントリを探す (ルートも可)。
     // 引数: path = パス (UTF-8)、out = 見つけたエントリ (出力。ディレクトリの cluster は 0 のときルートにそろえる)、
@@ -328,7 +341,7 @@ private:
     // ファイル入出力 (File から呼ばれる)
 
     // pos を含むクラスタを f.cur_ に求める (チェーンをたどる)。
-    // 引数: f = 対象のファイル (入出力)、pos = ファイル内の位置 (バイト)、
+    // 引数: f = 対象のファイル (入出力。contig_ があればチェーンをたどらず連続とみなす)、pos = ファイル内の位置 (バイト)、
     //       alloc = true ならチェーンを延長 / 先頭クラスタを割り当てる (false で不足なら失敗)
     // 戻り値: Error::kOk = 成功、kBadFs = チェーンが不正または不足、kInvalidArg = 未割り当てで alloc = false、
     //         kNoSpace / kIo = 空きなし / 入出力エラー
@@ -357,8 +370,9 @@ private:
     std::uint32_t root_cluster_ = 0;  // ルートディレクトリの先頭クラスタ
     std::uint32_t cluster_count_ = 0;  // データ領域のクラスタ数 (クラスタ番号は 2 〜 cluster_count_ + 1)
     std::uint32_t next_free_ = 2;  // 空きクラスタ探索の開始位置
-    std::uint8_t spc_ = 0;         // クラスタあたりのセクタ数
+    std::uint32_t spc_ = 0;        // クラスタあたりのセクタ数 (exFAT は最大 65536)
     std::uint8_t num_fats_ = 0;    // FAT の面数
+    bool exfat_ = false;           // true = exFAT (読み込みのみ)
 
     std::uint8_t cache_[kSectorSize];     // セクタキャッシュ (1 面)
     std::uint32_t cache_lba_ = kNoIndex;  // cache_ の内容のセクタ番号。kNoIndex = 無効

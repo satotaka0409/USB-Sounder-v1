@@ -5,7 +5,7 @@
 #include "../chips/mcp4651.hpp"
 #include "../chips/tac5212.hpp"
 #include "../flash_store/self_update.hpp"
-#include "../io/ch32v305.hpp"
+#include "../io/ch32v307.hpp"
 #include "../io/i2s_out.hpp"
 #include "../io/usb_hs.hpp"
 #include "../sound/sound.hpp"
@@ -333,7 +333,7 @@ void service_update(Env &env, DacAdcMem &m, usb::UsbDevice &dev) {
 
         if (now - last_poll >= kPollMs) {
             last_poll = now;
-            lost = io::ch32v305::vbus_present() ? 0 : lost + 1;
+            lost = io::ch32v307::vbus_present() ? 0 : lost + 1;
             if (lost >= kLostPolls) reset_into(ModeId::kMenu);
 
             ViewState v;

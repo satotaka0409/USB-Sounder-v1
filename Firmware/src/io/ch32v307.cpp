@@ -1,10 +1,10 @@
-// io::ch32v305 の実装。pins.hpp のピン割り当てに従って GPIO を設定する。
-#include "ch32v305.hpp"
+// io::ch32v307 の実装。pins.hpp のピン割り当てに従って GPIO を設定する。
+#include "ch32v307.hpp"
 
 #include "../board.hpp"
 #include "pins.hpp"
 
-namespace io::ch32v305 {
+namespace io::ch32v307 {
 
 // 周辺チップで使う GPIO ポートのクロックを有効にし、SPI Flash / SD の CS を設定する
 void init() {
@@ -30,7 +30,7 @@ void init() {
     gpio_write(pins::kPwrEnPort, pins::kPwrEnPin, false);
     gpio_config(pins::kPwrEnPort, pins::kPwrEnPin, kGpioOutPp);
 
-    // GPO1 が Hi-Z の間、PB0 を浮かさない
+    // GPO1 が Hi-Z の間、PC6 を浮かさない
     gpio_config(pins::kCodecGpoPort, pins::kCodecGpoPin, kGpioInPull);
     gpio_write(pins::kCodecGpoPort, pins::kCodecGpoPin, true);
 }
@@ -49,4 +49,4 @@ bool vbus_present() {
     return true;
 }
 
-}  // namespace io::ch32v305
+}  // namespace io::ch32v307

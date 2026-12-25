@@ -19,7 +19,7 @@ constexpr std::uint32_t kMinBytes = 256;             // FIRM.BIN の下限 (バ�
 // FIRM.BIN を検証し (大きさ・先頭ワードが 0xFFFFFFFF でないこと・全体の CRC32)、
 // 外付け Flash の退避領域へ写して読み戻し照合する。内蔵 Flash には触らない。
 // SD と外付け Flash の読み書きで時間がかかる。
-// 引数: fs = マウント済みの FAT32 (SD カード)、buf = 作業バッファ (flash_store::kChunkBytes 以上、NULL 不可)、
+// 引数: fs = マウント済みの FAT32 / exFAT (SD カード)、buf = 作業バッファ (flash_store::kChunkBytes 以上、NULL 不可)、
 //       size = 出力。成功時だけ FIRM.BIN の大きさ (バイト) を書く
 // 戻り値: flash_store::Result (kOk = 成功、kNoCard / kNoFile / kBadFile / kFlashFail = 失敗の種類)
 flash_store::Result stage_from_sd(file_sys::Fat32 &fs, std::uint8_t *buf, std::uint32_t &size);

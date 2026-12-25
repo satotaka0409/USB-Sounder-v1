@@ -59,7 +59,7 @@ function Install-GitHubZip($repo, $pattern, $dest) {
 Install-Winget 'cmake' 'Kitware.CMake'
 Install-Winget 'ninja' 'Ninja-build.Ninja'
 
-# 2. RISC-V GCC (xPack)。接頭辞は cmake\ch32v305.cmake の riscv-none-elf- と同じ
+# 2. RISC-V GCC (xPack)。接頭辞は cmake\ch32v307.cmake の riscv-none-elf- と同じ
 $gccDir = Join-Path $tools 'riscv-gcc'
 $gccBin = Join-Path $gccDir 'bin'
 if (-not (Has 'riscv-none-elf-gcc') -and -not (Test-Path (Join-Path $gccBin 'riscv-none-elf-gcc.exe'))) {

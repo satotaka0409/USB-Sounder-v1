@@ -9,7 +9,7 @@
 #include "display/display.hpp"
 #include "flash_store/flash_store.hpp"
 #include "io/buttons.hpp"
-#include "io/ch32v305.hpp"
+#include "io/ch32v307.hpp"
 #include "io/sd_detect.hpp"
 #include "version.h"
 
@@ -49,7 +49,7 @@ int main() {
 
     // 電源投入直後は、USB (PC 接続) と SD カードの有無で起動モードを決める。両方あれば USB を優先する
     if (!requested) {
-        const bool usb = io::ch32v305::vbus_present();
+        const bool usb = io::ch32v307::vbus_present();
         const bool sd = io::sd_detect::present();
         mode = app::select_power_on_mode(usb, sd);
         std::printf("boot: usb=%d sd=%d mode=%u\r\n", usb, sd, static_cast<unsigned>(mode));

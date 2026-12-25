@@ -4,7 +4,7 @@
 
 // Micro SD (検出スイッチ付き。SD-CARD.mdc 参照)。
 // SPI: CS=PA4 (pin2 DAT3)、CLK=PA5 (pin5)、MISO=PA6 (pin7 DAT0)、MOSI=PA7 (pin3 CMD)。
-// 挿入の有無は PC4 (SD_DET) の割り込みで検出する。PB1 は使わない。
+// 挿入の有無は PC3 (SD_DET) の割り込みで検出する。
 namespace chips::sd_card {
 
 // コマンド番号 (送信時は 0x40 を加える)。名前の Cmd は CMDn、Acmd は ACMDn (CMD55 の後に送る)。
@@ -58,7 +58,7 @@ struct Result {
     bool ok() const { return type != CardType::kNone; }
 };
 
-// SD_DET (PC4) でカードが挿入されているか。抜き差しは割り込み (io/sd_detect) で受ける。
+// SD_DET (PC3) でカードが挿入されているか。抜き差しは割り込み (io/sd_detect) で受ける。
 // 引数: なし
 // 戻り値: true = 挿入されている、false = 未挿入
 bool card_present();

@@ -3,7 +3,7 @@
 
 #include "../board.hpp"
 #include "../chips/mcp4651.hpp"
-#include "../io/ch32v305.hpp"
+#include "../io/ch32v307.hpp"
 #include "../io/i2c_master.hpp"
 #include "../io/mmio.hpp"
 #include "boot_request.hpp"
@@ -52,7 +52,7 @@ std::uint32_t g_hold_ticks = 0;  // 3 ボタンが続けて押されている回
     io::i2c_init(chips::mcp4651::kBus);
     chips::mcp4651::set_volume(chips::mcp4651::kMuteStep);
 
-    io::ch32v305::set_pwr_en(false);
+    io::ch32v307::set_pwr_en(false);
 
     // チャタリングで離れた瞬間を拾わないよう、離れた状態が続くまで待つ (GPIO を直接読む)
     std::uint32_t released_ms = 0;

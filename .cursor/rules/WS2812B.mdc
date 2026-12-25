@@ -4,7 +4,7 @@ alwaysApply: true
 
 # WS2812B (動作モード表示 LED)
 
-1Wire 方式のインテリジェント RGB LED。動作モードの表示に使う。実装は SoC 基板 D7。ピンは [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の PA8。
+1Wire 方式のインテリジェント RGB LED。動作モードの表示に使う。実装は SoC 基板 D7。ピンは [CH32V307RCT6.mdc](./CH32V307RCT6.mdc) の PA8。
 
 ## 回路
 

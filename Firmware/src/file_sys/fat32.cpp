@@ -1,5 +1,6 @@
-// FAT32 + VFAT のファイルシステムの実装 (fat32.hpp)。
-// 仕様: Microsoft FAT32 File System Specification (BPB / FSInfo / ディレクトリエントリ / LFN) に従う。
+// FAT32 + VFAT と exFAT (読み込みのみ) のファイルシステムの実装 (fat32.hpp)。
+// 仕様: Microsoft FAT32 File System Specification (BPB / FSInfo / ディレクトリエントリ / LFN) と
+//       Microsoft exFAT File System Specification (ブートセクタ / FAT / ディレクトリエントリセット) に従う。
 
 #include "fat32.hpp"
 
@@ -29,6 +30,18 @@ constexpr unsigned kEntriesPerSector = kSectorSize / kEntrySize;
 // LFN エントリ内で 13 文字が置かれるバイト位置
 constexpr std::uint8_t kLfnOffsets[13] = {1, 3, 5, 7, 9, 14, 16, 18, 20, 22, 24, 28, 30};
 
+// exFAT のディレクトリエントリ種別 (オフセット 0) と定数
+constexpr std::uint8_t kExBitmap = 0x81;     // 割り当てビットマップ
+constexpr std::uint8_t kExFile = 0x85;       // File (エントリセットの先頭)
+constexpr std::uint8_t kExStream = 0xC0;     // Stream Extension
+constexpr std::uint8_t kExName = 0xC1;       // File Name (15 文字ずつ)
+constexpr std::uint8_t kExInUse = 0x80;      // 種別の「使用中」ビット
+constexpr std::uint8_t kExSecondary = 0x40;  // 種別の「2 次エントリ」ビット
+constexpr std::uint8_t kExNoFatChain = 0x02;  // Stream の GeneralSecondaryFlags: クラスタが連続 (FAT を使わない)
+constexpr std::uint16_t kExAttrDir = 0x10;   // File の FileAttributes: ディレクトリ
+constexpr std::uint32_t kExBadMin = 0xFFFFFFF7;  // これ以上は不良クラスタ / チェーン終端
+constexpr std::uint32_t kExMaxClusters = kEocMin - 2;  // fat_get() で kEocMin 以上を終端扱いにするための上限
+
 // リトルエンディアンの 16bit 値を読む。
 // 引数: p = 2 バイト以上の読み出し元
 // 戻り値: 読んだ値
@@ -56,6 +69,13 @@ void put16(std::uint8_t *p, std::uint16_t v) {
 void put32(std::uint8_t *p, std::uint32_t v) {
     put16(p, static_cast<std::uint16_t>(v));
     put16(p + 2, static_cast<std::uint16_t>(v >> 16));
+}
+
+// リトルエンディアンの 64bit 値を読み、32bit に収まらなければ 0xFFFFFFFF に頭打ちにする (exFAT の長さ用)。
+// 引数: p = 8 バイト以上の読み出し元
+// 戻り値: 読んだ値 (最大 0xFFFFFFFF)
+std::uint32_t get64_sat(const std::uint8_t *p) {
+    return get32(p + 4) != 0 ? 0xFFFFFFFFu : get32(p);
 }
 
 // UTF-8 を UTF-16 に変換する。
@@ -283,6 +303,18 @@ bool is_fat32_boot_sector(const std::uint8_t *b) {
     return std::memcmp(b + 82, "FAT32", 5) == 0;
 }
 
+// ブートセクタが exFAT として妥当か調べる (署名 0xAA55、FileSystemName "EXFAT   "、512B セクタ、
+// クラスタは 32MB 以下、FAT は 1 または 2 面)。
+// 引数: b = セクタの内容 (512 バイト)
+// 戻り値: true = exFAT のブートセクタ
+bool is_exfat_boot_sector(const std::uint8_t *b) {
+    if (get16(b + 510) != 0xAA55) return false;
+    if (std::memcmp(b + 3, "EXFAT   ", 8) != 0) return false;
+    if (b[108] != 9) return false;  // BytesPerSectorShift: 512B のみ対応
+    if (b[109] > 16) return false;  // SectorsPerClusterShift: 9 + 16 = 32MB まで
+    return b[110] == 1 || b[110] == 2;
+}
+
 // dev の [lba, lba+count) をゼロ埋めする。
 // 引数: dev = 書き込み先、buf = 512 バイトの作業領域 (出力。内容は 0 になる)、lba = 先頭セクタ、count = セクタ数
 // 戻り値: true = 成功、false = 書き込み失敗
@@ -377,7 +409,12 @@ Error Fat32::fat_get(std::uint32_t c, std::uint32_t &next) {
     if (c < 2 || c >= cluster_count_ + 2) return Error::kBadFs;
     std::uint8_t *p = load(fat_lba_ + (c * 4) / kSectorSize);
     if (!p) return Error::kIo;
-    next = get32(p + (c * 4) % kSectorSize) & kFatMask;
+    const std::uint32_t v = get32(p + (c * 4) % kSectorSize);
+    if (exfat_) {
+        next = v >= kExBadMin ? kEoc : v;  // exFAT の FAT は 32 ビットすべて有効
+    } else {
+        next = v & kFatMask;
+    }
     return Error::kOk;
 }
 
@@ -435,11 +472,12 @@ Error Fat32::zero_cluster(std::uint32_t c) {
 // ディレクトリ
 // ---------------------------------------------------------------------------
 
-void Fat32::dir_seek(DirCursor &c, std::uint32_t first, std::uint32_t index) const {
+void Fat32::dir_seek(DirCursor &c, std::uint32_t first, std::uint32_t index, std::uint32_t contig) const {
     c.first = first;
     c.cluster = first;
     c.cl_idx = 0;
     c.index = index;
+    c.contig = contig;
 }
 
 // カーソル位置のエントリ (32 バイト) を指すポインタを返す。次のキャッシュ操作まで有効。
@@ -449,17 +487,23 @@ Error Fat32::dir_entry(DirCursor &c, bool extend, std::uint8_t *&e) {
     const std::uint32_t want = c.index / per_cluster;
     while (c.cl_idx < want) {
         std::uint32_t next;
-        Error err = fat_get(c.cluster, next);
-        if (err != Error::kOk) return err;
-        if (next >= kEocMin) {
-            if (!extend) return Error::kNotFound;
-            err = alloc_cluster(next);
+        if (c.contig) {
+            if (c.cl_idx + 1 >= c.contig) return Error::kNotFound;  // exFAT の連続ディレクトリの末尾
+            next = c.cluster + 1;
+        } else {
+            Error err = fat_get(c.cluster, next);
             if (err != Error::kOk) return err;
-            err = zero_cluster(next);
-            if (err != Error::kOk) return err;
-            err = fat_set(c.cluster, next);
-            if (err != Error::kOk) return err;
+            if (next >= kEocMin) {
+                if (!extend) return Error::kNotFound;
+                err = alloc_cluster(next);
+                if (err != Error::kOk) return err;
+                err = zero_cluster(next);
+                if (err != Error::kOk) return err;
+                err = fat_set(c.cluster, next);
+                if (err != Error::kOk) return err;
+            }
         }
+        if (next < 2 || next >= cluster_count_ + 2) return Error::kBadFs;
         c.cluster = next;
         ++c.cl_idx;
     }
@@ -472,6 +516,7 @@ Error Fat32::dir_entry(DirCursor &c, bool extend, std::uint8_t *&e) {
 
 // 次の有効エントリ (LFN 結合済み) を読む。終端は kNotFound
 Error Fat32::scan_next(DirCursor &c, Entry &out) {
+    if (exfat_) return scan_next_exfat(c, out);
     bool have = false;
     std::uint8_t chk = 0, expect = 0, total = 0;
     std::uint32_t lfn_start = 0;
@@ -516,6 +561,7 @@ Error Fat32::scan_next(DirCursor &c, Entry &out) {
         out.attr = attr;
         out.cluster = (static_cast<std::uint32_t>(get16(e + 20)) << 16) | get16(e + 26);
         out.size = get32(e + 28);
+        out.contig = 0;
         out.short_index = idx;
         // 直前の LFN が最後まで揃い、チェックサムも一致したときだけその名前を使う。それ以外は短縮名から復元する
         if (have && expect == 0 && short_checksum(e) == chk) {
@@ -532,9 +578,66 @@ Error Fat32::scan_next(DirCursor &c, Entry &out) {
     }
 }
 
-Error Fat32::find(std::uint32_t dir, const char16_t *name, unsigned len, Entry &out) {
+Error Fat32::scan_next_exfat(DirCursor &c, Entry &out) {
+    for (;;) {
+        std::uint8_t *e;
+        Error err = dir_entry(c, false, e);
+        if (err != Error::kOk) return err;
+        if (e[0] == 0) return Error::kNotFound;  // 以降は未使用
+        const std::uint32_t idx = c.index++;
+        if (e[0] != kExFile) continue;  // 削除済み・ビットマップ・アップケース表・ラベルなどは飛ばす
+
+        const unsigned secondary = e[1];
+        const bool is_dir = (get16(e + 4) & kExAttrDir) != 0;
+        if (secondary < 2) continue;  // Stream と File Name が最低 1 つずつ必要
+
+        // Stream Extension (エントリセットの 2 番目)。崩れていればこの位置から探し直す
+        err = dir_entry(c, false, e);
+        if (err != Error::kOk) return err;
+        if (e[0] != kExStream) continue;
+        ++c.index;
+        const std::uint8_t flags = e[1];
+        const unsigned name_len = e[3];
+        const std::uint32_t valid = get64_sat(e + 8);
+        const std::uint32_t first = get32(e + 20);
+        const std::uint32_t data_len = get64_sat(e + 24);
+
+        // File Name を集める。その後ろにあるベンダー拡張などの 2 次エントリは読み飛ばす
+        unsigned got = 0;
+        bool ok = true;
+        for (unsigned k = 1; k < secondary; ++k) {
+            err = dir_entry(c, false, e);
+            if (err != Error::kOk) return err;
+            if ((e[0] & (kExInUse | kExSecondary)) != (kExInUse | kExSecondary)) {
+                ok = false;
+                break;
+            }
+            ++c.index;
+            if (e[0] != kExName) continue;
+            for (unsigned i = 0; i < 15 && got < name_len && got < kNameBuf; ++i) out.name[got++] = get16(e + 2 + 2 * i);
+        }
+        if (!ok || name_len == 0 || got < name_len) continue;
+
+        std::memset(out.short11, ' ', sizeof out.short11);
+        out.name_len = static_cast<std::uint16_t>(got);
+        out.attr = is_dir ? kAttrDir : 0;
+        out.cluster = first;
+        out.size = is_dir ? 0 : (valid < data_len ? valid : data_len);
+        out.contig = 0;
+        if ((flags & kExNoFatChain) && first != 0) {
+            const std::uint32_t cluster_bytes = spc_ * kSectorSize;
+            out.contig = data_len / cluster_bytes + (data_len % cluster_bytes ? 1 : 0);
+            if (out.contig == 0) out.contig = 1;
+        }
+        out.start_index = idx;
+        out.short_index = idx;
+        return Error::kOk;
+    }
+}
+
+Error Fat32::find(std::uint32_t dir, std::uint32_t dir_contig, const char16_t *name, unsigned len, Entry &out) {
     DirCursor c;
-    dir_seek(c, dir, 0);
+    dir_seek(c, dir, 0, dir_contig);
     for (;;) {
         const Error e = scan_next(c, out);
         if (e != Error::kOk) return e;
@@ -678,6 +781,7 @@ Error Fat32::create_entry(std::uint32_t parent, const char *leaf, std::uint8_t a
     out.attr = attr;
     out.cluster = cluster;
     out.size = 0;
+    out.contig = 0;
     out.start_index = first_index;
     out.short_index = w.index;
     return flush_cache();
@@ -685,9 +789,10 @@ Error Fat32::create_entry(std::uint32_t parent, const char *leaf, std::uint8_t a
 
 // path の最後の要素 (leaf, UTF-8) とその親ディレクトリの先頭クラスタを求める。
 // 途中の要素はすべてディレクトリでなければならない。path がルートなら leaf は空
-Error Fat32::resolve_parent(const char *path, std::uint32_t &parent, char *leaf) {
+Error Fat32::resolve_parent(const char *path, std::uint32_t &parent, std::uint32_t &parent_contig, char *leaf) {
     if (!dev_) return Error::kNotMounted;
     parent = root_cluster_;
+    parent_contig = 0;
     leaf[0] = '\0';
     const char *p = path;
     for (;;) {
@@ -706,16 +811,23 @@ Error Fat32::resolve_parent(const char *path, std::uint32_t &parent, char *leaf)
         const int n = utf8_to_utf16(leaf, name, 255);
         if (n <= 0) return Error::kInvalidName;
         Entry ent;
-        const Error e = find(parent, name, static_cast<unsigned>(n), ent);
+        const Error e = find(parent, parent_contig, name, static_cast<unsigned>(n), ent);
         if (e != Error::kOk) return e;
         if (!(ent.attr & kAttrDir)) return Error::kNotDir;
-        parent = ent.cluster == 0 ? root_cluster_ : ent.cluster;
+        if (ent.cluster == 0) {  // FAT32 の ".." がルートを指すとき
+            parent = root_cluster_;
+            parent_contig = 0;
+        } else {
+            parent = ent.cluster;
+            parent_contig = ent.contig;
+        }
     }
 }
 
 Error Fat32::lookup(const char *path, Entry &out, std::uint32_t &parent) {
     char leaf[kMaxNameUtf8 + 1];
-    Error e = resolve_parent(path, parent, leaf);
+    std::uint32_t parent_contig;
+    Error e = resolve_parent(path, parent, parent_contig, leaf);
     if (e != Error::kOk) return e;
     if (leaf[0] == '\0') {
         // ルートディレクトリ自身
@@ -729,8 +841,11 @@ Error Fat32::lookup(const char *path, Entry &out, std::uint32_t &parent) {
     char16_t name[kNameBuf];
     const int n = utf8_to_utf16(leaf, name, 255);
     if (n <= 0) return Error::kInvalidName;
-    e = find(parent, name, static_cast<unsigned>(n), out);
-    if (e == Error::kOk && (out.attr & kAttrDir) && out.cluster == 0) out.cluster = root_cluster_;
+    e = find(parent, parent_contig, name, static_cast<unsigned>(n), out);
+    if (e == Error::kOk && (out.attr & kAttrDir) && out.cluster == 0) {
+        out.cluster = root_cluster_;
+        out.contig = 0;
+    }
     return e;
 }
 
@@ -757,17 +872,21 @@ Error Fat32::locate(File &f, std::uint32_t pos, bool alloc) {
     }
     while (f.cur_idx_ < idx) {
         std::uint32_t next;
-        Error e = fat_get(f.cur_, next);
-        if (e != Error::kOk) return e;
-        if (next >= kEocMin) {
-            if (!alloc) return Error::kBadFs;
-            e = alloc_cluster(next);
+        if (f.contig_) {
+            if (idx >= f.contig_) return Error::kBadFs;  // exFAT の連続ファイルは先頭から順に並ぶ
+            next = f.cur_ + 1;
+        } else {
+            Error e = fat_get(f.cur_, next);
             if (e != Error::kOk) return e;
-            e = fat_set(f.cur_, next);
-            if (e != Error::kOk) return e;
-        } else if (next < 2 || next >= cluster_count_ + 2) {
-            return Error::kBadFs;
+            if (next >= kEocMin) {
+                if (!alloc) return Error::kBadFs;
+                e = alloc_cluster(next);
+                if (e != Error::kOk) return e;
+                e = fat_set(f.cur_, next);
+                if (e != Error::kOk) return e;
+            }
         }
+        if (next < 2 || next >= cluster_count_ + 2) return Error::kBadFs;
         f.cur_ = next;
         ++f.cur_idx_;
     }
@@ -870,23 +989,45 @@ Error Fat32::mount(BlockDevice &dev) {
         return Error::kIo;
     }
     std::uint32_t part = 0;
-    if (!is_fat32_boot_sector(b)) {
-        // MBR のパーティションテーブルから FAT32 (0x0B / 0x0C) を探す
+    if (!is_fat32_boot_sector(b) && !is_exfat_boot_sector(b)) {
+        // MBR のパーティションテーブルから FAT32 (0x0B / 0x0C) か exFAT (0x07) を探す
         bool found = false;
         if (get16(b + 510) == 0xAA55) {
             for (unsigned i = 0; i < 4 && !found; ++i) {
                 const std::uint8_t *pe = b + 446 + 16 * i;
-                if (pe[4] == 0x0B || pe[4] == 0x0C) {
+                if (pe[4] == 0x0B || pe[4] == 0x0C || pe[4] == 0x07) {
                     part = get32(pe + 8);
                     found = true;
                 }
             }
         }
         b = found ? load(part) : nullptr;
-        if (!b || !is_fat32_boot_sector(b)) {
+        if (!b || (!is_fat32_boot_sector(b) && !is_exfat_boot_sector(b))) {
             dev_ = nullptr;
             return Error::kBadFs;
         }
+    }
+
+    exfat_ = is_exfat_boot_sector(b);
+    if (exfat_) {
+        // exFAT のブートセクタ。オフセットはすべてパーティション先頭からのセクタ数
+        spc_ = 1u << b[109];
+        num_fats_ = b[110];
+        fat_size_ = get32(b + 84);
+        fat_lba_ = part + get32(b + 80);
+        if (num_fats_ == 2 && (get16(b + 106) & 1)) fat_lba_ += fat_size_;  // VolumeFlags.ActiveFat = 2 面目
+        data_lba_ = part + get32(b + 88);
+        cluster_count_ = get32(b + 92);
+        root_cluster_ = get32(b + 96);
+        if (cluster_count_ == 0 || cluster_count_ > kExMaxClusters || fat_size_ == 0 ||
+            static_cast<std::uint64_t>(cluster_count_ + 2) * 4 > static_cast<std::uint64_t>(fat_size_) * kSectorSize ||
+            static_cast<std::uint64_t>(data_lba_) + static_cast<std::uint64_t>(cluster_count_) * spc_ > 0x100000000ull ||
+            root_cluster_ < 2 || root_cluster_ >= cluster_count_ + 2) {
+            dev_ = nullptr;
+            exfat_ = false;
+            return Error::kBadFs;
+        }
+        return Error::kOk;
     }
 
     const std::uint16_t reserved = get16(b + 14);  // 以下は BPB (ブートセクタ) の値
@@ -927,9 +1068,10 @@ Error Fat32::open(const char *path, std::uint8_t flags, File &file) {
     file.fs_ = nullptr;
 
     char leaf[kMaxNameUtf8 + 1];
-    std::uint32_t parent;
-    Error e = resolve_parent(path, parent, leaf);
+    std::uint32_t parent, parent_contig;
+    Error e = resolve_parent(path, parent, parent_contig, leaf);
     if (e != Error::kOk) return e;
+    if (exfat_ && (flags & kOpenWrite)) return Error::kDenied;  // exFAT は読み込みのみ
     if (leaf[0] == '\0') return Error::kIsDir;
 
     char16_t name[kNameBuf];
@@ -937,7 +1079,7 @@ Error Fat32::open(const char *path, std::uint8_t flags, File &file) {
     if (n <= 0) return Error::kInvalidName;
 
     Entry ent;
-    e = find(parent, name, static_cast<unsigned>(n), ent);
+    e = find(parent, parent_contig, name, static_cast<unsigned>(n), ent);
     bool dirty = false;
     if (e == Error::kOk) {
         if (ent.attr & kAttrDir) return Error::kIsDir;
@@ -964,6 +1106,7 @@ Error Fat32::open(const char *path, std::uint8_t flags, File &file) {
     file.pos_ = (flags & kOpenAppend) ? ent.size : 0;
     file.cur_ = 0;
     file.cur_idx_ = 0;
+    file.contig_ = ent.contig;
     file.flags_ = flags;
     file.dirty_ = dirty;
     file.fs_ = this;
@@ -977,22 +1120,23 @@ Error Fat32::open_dir(const char *path, Dir &dir) {
     if (e != Error::kOk) return e;
     if (!(ent.attr & kAttrDir)) return Error::kNotDir;
     dir.fs_ = this;
-    dir_seek(dir.cur_, ent.cluster, 0);
+    dir_seek(dir.cur_, ent.cluster, 0, ent.contig);
     return Error::kOk;
 }
 
 Error Fat32::mkdir(const char *path) {
     char leaf[kMaxNameUtf8 + 1];
-    std::uint32_t parent;
-    Error e = resolve_parent(path, parent, leaf);
+    std::uint32_t parent, parent_contig;
+    Error e = resolve_parent(path, parent, parent_contig, leaf);
     if (e != Error::kOk) return e;
+    if (exfat_) return Error::kDenied;  // exFAT は読み込みのみ
     if (leaf[0] == '\0') return Error::kExists;
 
     char16_t name[kNameBuf];
     const int n = utf8_to_utf16(leaf, name, 255);
     if (n <= 0) return Error::kInvalidName;
     Entry ent;
-    e = find(parent, name, static_cast<unsigned>(n), ent);
+    e = find(parent, parent_contig, name, static_cast<unsigned>(n), ent);
     if (e == Error::kOk) return Error::kExists;
     if (e != Error::kNotFound) return e;
 
@@ -1025,6 +1169,7 @@ Error Fat32::remove(const char *path) {
     std::uint32_t parent;
     Error e = lookup(path, ent, parent);
     if (e != Error::kOk) return e;
+    if (exfat_) return Error::kDenied;  // exFAT は読み込みのみ
     if (ent.short_index == kNoIndex) return Error::kInvalidArg;  // ルートは消せない
     if ((ent.name_len == 1 && ent.name[0] == u'.') || (ent.name_len == 2 && ent.name[0] == u'.' && ent.name[1] == u'.')) {
         return Error::kInvalidArg;
@@ -1068,11 +1213,48 @@ Error Fat32::stat(const char *path, FileInfo &info) {
 Error Fat32::free_bytes(std::uint64_t &bytes) {
     if (!dev_) return Error::kNotMounted;
     std::uint32_t free_clusters = 0;
-    for (std::uint32_t c = 2; c < cluster_count_ + 2; ++c) {
-        std::uint32_t v;
-        const Error e = fat_get(c, v);
-        if (e != Error::kOk) return e;
-        if (v == 0) ++free_clusters;
+    if (exfat_) {
+        // exFAT は FAT を使わないファイルがあるので、ルートにある割り当てビットマップの 0 のビットを数える
+        DirCursor c;
+        dir_seek(c, root_cluster_, 0);
+        File bm;
+        for (;;) {
+            std::uint8_t *e;
+            const Error err = dir_entry(c, false, e);
+            if (err == Error::kNotFound) return Error::kBadFs;
+            if (err != Error::kOk) return err;
+            if (e[0] == 0) return Error::kBadFs;
+            ++c.index;
+            if (e[0] != kExBitmap) continue;
+            bm.first_ = get32(e + 20);
+            bm.size_ = get64_sat(e + 24);
+            break;
+        }
+        const std::uint32_t need = (cluster_count_ + 7) / 8;
+        if (bm.size_ < need) return Error::kBadFs;
+        bm.size_ = need;
+        bm.flags_ = kOpenRead;
+        bm.fs_ = this;
+        std::uint32_t bit = 0;
+        while (bit < cluster_count_) {
+            std::uint8_t buf[64];
+            std::uint32_t n = 0;
+            const Error err = file_read(bm, buf, sizeof buf, n);
+            if (err != Error::kOk) return err;
+            if (n == 0) return Error::kBadFs;
+            for (std::uint32_t i = 0; i < n && bit < cluster_count_; ++i) {
+                for (unsigned k = 0; k < 8 && bit < cluster_count_; ++k, ++bit) {
+                    if (!(buf[i] & (1u << k))) ++free_clusters;
+                }
+            }
+        }
+    } else {
+        for (std::uint32_t c = 2; c < cluster_count_ + 2; ++c) {
+            std::uint32_t v;
+            const Error e = fat_get(c, v);
+            if (e != Error::kOk) return e;
+            if (v == 0) ++free_clusters;
+        }
     }
     bytes = static_cast<std::uint64_t>(free_clusters) * spc_ * kSectorSize;
     return Error::kOk;

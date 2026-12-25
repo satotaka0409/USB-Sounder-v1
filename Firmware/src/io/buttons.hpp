@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-// タクトスイッチ 3 個 (PA0=MAIN / PA1=UP / PA2=DOWN。GND 接地 + 内蔵プルアップ) をポーリングで読む。
+// タクトスイッチ 3 個 (PB0=MAIN / PB1=UP / PB4=DOWN。GND 接地 + 内蔵プルアップ) をポーリングで読む。
 // update() を 5ms 程度の間隔で呼び続けること。戻り値のビットは game/host_api.h の GAME_BTN_* と同じ。
 namespace io {
 

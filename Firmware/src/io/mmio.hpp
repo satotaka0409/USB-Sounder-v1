@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-// CH32V305 のレジスタ直接アクセス用の共通定義 (SoC 内蔵周辺機能 io 用)。
+// CH32V307 のレジスタ直接アクセス用の共通定義 (SoC 内蔵周辺機能 io 用)。
 // RCC / AFIO のクロック許可ビットと、GPIO の設定・書き込みヘルパーを持つ。
 namespace io::hw {
 

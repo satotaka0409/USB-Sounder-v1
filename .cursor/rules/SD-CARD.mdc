@@ -4,29 +4,29 @@ alwaysApply: true
 
 # SDカード (Micro SD、SPI モード)
 
-検出スイッチ付きの Micro SD。スロットは SoC 基板 J3、Hirose DM3AT-SF-PEJM5。CH32V305CCT6 は 48 ピン品で SDIO が無いため、SPI1 でアクセスする想定。ドライバは `Firmware/src/chips/sd_card.cpp`。ファイルシステムは `Firmware/src/file_sys/` (`SdBlockDevice` → `Fat32`)。曲再生とファイルシステムの制限は [USB-Sounder.mdc](./USB-Sounder.mdc) の「SDカードスロット」。SPI バスの共有は [W25Q16JV.mdc](./W25Q16JV.mdc)。ピンは [CH32V305CCT6.mdc](./CH32V305CCT6.mdc)。
+検出スイッチ付きの Micro SD。スロットは SoC 基板 J3、Hirose DM3AT-SF-PEJM5。CH32V307RCT6 (64 ピン品) には SDIO もあるが、回路は SPI1 でアクセスする。ドライバは `Firmware/src/chips/sd_card.cpp`。ファイルシステムは `Firmware/src/file_sys/` (`SdBlockDevice` → `Fat32`)。曲再生とファイルシステムの制限は [USB-Sounder.mdc](./USB-Sounder.mdc) の「SDカードスロット」。SPI バスの共有は [W25Q16JV.mdc](./W25Q16JV.mdc)。ピンは [CH32V307RCT6.mdc](./CH32V307RCT6.mdc)。
 
-## CH32V305 との接続
+## CH32V307 との接続
 
-CH32V305CCT6 が SPI マスタ、カードがスレーブ。SPI1 のデフォルト配置 (リマップなし)。ハードウェア NSS は使わず、CS は PA4 を GPIO で制御する。SCK / MISO / MOSI はフォント用 SPI Flash (W25Q16JV、CS=PB2) と共有する。
+CH32V307RCT6 が SPI マスタ、カードがスレーブ。SPI1 のデフォルト配置 (リマップなし)。ハードウェア NSS は使わず、CS は PA4 を GPIO で制御する。SCK / MISO / MOSI はフォント用 SPI Flash (W25Q16JV、CS=PC4) と共有する。
 
-| スロット | 名称 | SPI | CH32V305 | 番号 | 接続 |
+| スロット | 名称 | SPI | CH32V307 | 番号 | 接続 |
 |---|---|---|---|---|---|
 | 1 | DAT2 | 未使用 | 未接続 | | R13 10kΩ で +D3.3V にプルアップ |
-| 2 | DAT3/CD | CS | PA4 (GPIO) | 14 | SD_CS。R19 10kΩ で +D3.3V にプルアップ |
-| 3 | CMD | MOSI | PA7 (SPI1_MOSI) | 17 | Flash の DI と共有。R18 10kΩ で +D3.3V にプルアップ |
+| 2 | DAT3/CD | CS | PA4 (GPIO) | 20 | SD_CS。R19 10kΩ で +D3.3V にプルアップ |
+| 3 | CMD | MOSI | PA7 (SPI1_MOSI) | 23 | Flash の DI と共有。R18 10kΩ で +D3.3V にプルアップ |
 | 4 | VDD | 電源 | +D3.3V | | MCU の VDD と同じデジタル 3.3V。5V は加えない |
-| 5 | CLK | SCK | PA5 (SPI1_SCK) | 15 | Flash の CLK と共有 |
+| 5 | CLK | SCK | PA5 (SPI1_SCK) | 21 | Flash の CLK と共有 |
 | 6 | VSS | GND | DGND | | |
-| 7 | DAT0 | MISO | PA6 (SPI1_MISO) | 16 | Flash の DO と共有。R16 10kΩ で +D3.3V にプルアップ |
+| 7 | DAT0 | MISO | PA6 (SPI1_MISO) | 22 | Flash の DO と共有。R16 10kΩ で +D3.3V にプルアップ |
 | 8 | DAT1 | 未使用 | 未接続 | | R17 10kΩ で +D3.3V にプルアップ |
-| 9 | CD | 検出 | PC4 | 18 | R12 10kΩ で +D3.3V、R32 1kΩ 経由で PC4 |
+| 9 | CD | 検出 | PC3 | 11 | R12 10kΩ で +D3.3V、R30 1kΩ 経由で PC3 |
 | 10 | CD | 検出 | DGND | | |
 | SH | SHIELD | シールド | DGND | | |
 
 - CMD、CLK、DAT0 は Flash と共有しているが、回路図上は互いに別ネット。以下のアクセス手順を前提にできる。
 - SPI は Mode 0 (CPOL=0, CPHA=0)、MSB first、8bit。
-- CS を Low にするのは SD か Flash のどちらか一方のみ。SD を選ぶ前に Flash の CS (PB2) を High にし、切り替え前に SCK を Mode 0 のアイドル (Low) にする。
+- CS を Low にするのは SD か Flash のどちらか一方のみ。SD を選ぶ前に Flash の CS (PC4) を High にし、切り替え前に SCK を Mode 0 のアイドル (Low) にする。
 - カードが CS=High で MISO を開放しない場合がある。Flash を読むときは SD の CS=High を確認し、問題があれば MISO に直列抵抗または 74LVC1G125 等のバッファを追加する (要実機確認)。
 - 初期化は 400kHz 以下、その後の転送は SPI モードの上限 25MHz まで。PCLK2 は 72MHz なので、初期化は 72MHz / 256 = 281kHz、初期化後は 72MHz / 4 = 18MHz。
 
@@ -41,14 +41,14 @@ CH32V305CCT6 が SPI マスタ、カードがスレーブ。SPI1 のデフォル
 
 - セクタは 512 バイト。読み出しは CMD17、書き込みは CMD24。容量は CMD9 の CSD から求める。SDHC/SDXC は LBA、SDv1/SDv2 はバイトアドレスにドライバが変換する。
 - SPI モードで CRC を検査するのは CMD0 と CMD8 だけ。データブロックの CRC は送受信するが検査しない。
-- 上位は `file_sys::SdBlockDevice` がこのドライバを包み、`Fat32` が FAT32 と VFAT 長いファイル名を読む。曲の再生は読み出し。ユーザー操作でカードへ書く機能は未対応。フォントとゲームの書き込みは、カード上のファイルを読んで外付け Flash へ書く。
+- 上位は `file_sys::SdBlockDevice` がこのドライバを包み、`Fat32` が FAT32 と VFAT 長いファイル名、exFAT (読み込みのみ) を読む。曲の再生は読み出し。ユーザー操作でカードへ書く機能は未対応。フォントとゲームの書き込みは、カード上のファイルを読んで外付け Flash へ書く。
 
 ## 抜き差し検出
 
-カードの抜き差しは、スロットの検出スイッチ (J3 の pin9 と pin10) で検出する。pin10 は DGND。pin9 は R12 10kΩ で +D3.3V にプルアップし、R32 1kΩ を経由して PC4 (SD_DET、48 ピンの 18 番) へ入る。スロット pin2 の "DAT3/CD" は CS に使っており、カード検出には使わない。PB1 は検出に使わない。
+カードの抜き差しは、スロットの検出スイッチ (J3 の pin9 と pin10) で検出する。pin10 は DGND。pin9 は R12 10kΩ で +D3.3V にプルアップし、R30 1kΩ を経由して PC3 (SD_DET、64 ピンの 11 番。EXTI3) へ入る。スロット pin2 の "DAT3/CD" は CS に使っており、カード検出には使わない。
 
-- 挿入の有無は PC4 の論理レベルで判定する。Low アクティブ: カード挿入でスイッチが閉じ、PC4 は Low。抜くと High。極性は `io/pins.hpp` の `kSdDetActiveLow` (true)。ファームウェアは PC4 を内蔵プルアップ入力にもする。
-- `chips::sd_card::card_present()` が PC4 を読む。`chips::sd_card::init()` は未挿入なら SPI に触れず `kNone` を返し、挿入済みなら初期化する。CMD0 がアイドルを返さなければ通信失敗として扱う。
+- 挿入の有無は PC3 の論理レベルで判定する。Low アクティブ: カード挿入でスイッチが閉じ、PC3 は Low。抜くと High。極性は `io/pins.hpp` の `kSdDetActiveLow` (true)。ファームウェアは PC3 を内蔵プルアップ入力にもする。
+- `chips::sd_card::card_present()` が PC3 を読む。`chips::sd_card::init()` は未挿入なら SPI に触れず `kNone` を返し、挿入済みなら初期化する。CMD0 がアイドルを返さなければ通信失敗として扱う。
 - 検出ピンによる割り込みはしない。ポーリングで見る。抜けを検出したら `Fat32::unmount()` し、次に使う前に init からやり直す。
 - フォント書き込みモードは、マウントに失敗すると黄色の点滅で挿入を待ち、成功するまで再試行する (`app/flash_mode.cpp`)。書き込み中に読めなくなった場合はエラー (赤の点滅) にする。
 

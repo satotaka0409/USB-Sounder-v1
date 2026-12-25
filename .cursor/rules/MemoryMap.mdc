@@ -2,11 +2,11 @@
 alwaysApply: true
 ---
 
-# CH32V305 のメモリマップと IO
+# CH32V307 のメモリマップと IO
 
-MCU (CH32V305CCT6) の内蔵 Flash / RAM / 周辺レジスタの使い方。外付け SPI Flash (W25Q16) の中身は [外付けFlash.mdc](./外付けFlash.mdc) が正で、ここには書かない。ピン割り当ては [CH32V305CCT6.mdc](./CH32V305CCT6.mdc)、割り込み番号とタイマーも同じ文書が正。
+MCU (CH32V307RCT6) の内蔵 Flash / RAM / 周辺レジスタの使い方。外付け SPI Flash (W25Q16) の中身は [外付けFlash.mdc](./外付けFlash.mdc) が正で、ここには書かない。ピン割り当ては [CH32V307RCT6.mdc](./CH32V307RCT6.mdc)、割り込み番号とタイマーも同じ文書が正。
 
-実測値は Debug ビルド (`Firmware/build/debug/usb_sounder_fw.elf`、`riscv-none-elf-objdump -h` と `nm -S`) と、`sizeof` から得たもの。形が変わったら測り直して更新する。リンカスクリプトは `Firmware/ld/ch32v305.ld`。
+実測値は Debug ビルド (`Firmware/build/debug/usb_sounder_fw.elf`、`riscv-none-elf-objdump -h` と `nm -S`) と、`sizeof` から得たもの。形が変わったら測り直して更新する。リンカスクリプトは `Firmware/ld/ch32v307.ld`。
 
 ## 全体の配置
 
@@ -73,7 +73,7 @@ OLED (SSD1306 / SSD1309、[SSD1306.mdc](./SSD1306.mdc)) は I2C で表示 RAM (G
 
 SD プレイヤー: `PlayerMem`
 - 曲の一覧用バッファ `list_buf` 8,192B (`file_sys::TrackList::kRecommendedBufferSize`)。降順の曲パスを詰め、入りきらなければ打ち切って「+」を表示する
-- `file_sys::SdBlockDevice` 8B、`file_sys::Fat32` 552B (セクタキャッシュ 512B を含む)、`file_sys::TrackList` 20B
+- `file_sys::SdBlockDevice` 8B、`file_sys::Fat32` 556B (セクタキャッシュ 512B を含む)、`file_sys::TrackList` 20B
 - 残りの約 31KB は空き。現状はデコーダを使わず、再生は未実装
 
 ゲーム
@@ -87,7 +87,7 @@ SD プレイヤー: `PlayerMem`
 
 書き込みモード・裏モード: `FlashMem`
 - Flash 書き込み用の作業バッファ 4,096B (`flash_store::kChunkBytes`。W25Q16 のセクタ 1 つ分)。SD から 4KB 読んでは Flash へ書く
-- `SdBlockDevice` と `Fat32`。SD の FAT32 をここでマウントして FONT.BIN / GAME.BIN / FIRM.BIN を読む
+- `SdBlockDevice` と `Fat32`。SD の FAT32 / exFAT をここでマウントして FONT.BIN / GAME.BIN / FIRM.BIN を読む
 - 本体 FW 更新の 1 段階目 (SD → 外付け Flash の退避領域) は、この作業バッファを使う
 - 2 段階目は、RAM から実行する関数 (`.ramfunc`、`.data` に入る) で内蔵 Flash を書き換える。外付け Flash の退避領域から 256B ページを 1 つずつ読み、そのページ用の 256B はスタックに取る (`flash_store/self_update.cpp`)。このとき `.arena` の内容は使わない
 
@@ -119,7 +119,7 @@ DAC/ADC: `DacAdcMem` (33,596B)
 | I2C1 | 0x40005400 | PB8 / PB9 にリマップ。TAC5212 と MCP4651 | `io/i2c_master.cpp` |
 | I2C2 | 0x40005800 | OLED (SSD1306) | `io/i2c_master.cpp` |
 | AFIO | 0x40010000 | PCFR1 は +0x04 (I2C1 リマップ)、EXTICR2 は +0x0C | `io/mmio.hpp`、`io/sd_detect.cpp` |
-| EXTI | 0x40010400 | PC4 (SD_DET) の両エッジ | `io/sd_detect.cpp` |
+| EXTI | 0x40010400 | PC3 (SD_DET) の両エッジ | `io/sd_detect.cpp` |
 | GPIOA / B / C | 0x40010800 / 0x40010C00 / 0x40011000 | ポートごとに 0x400 間隔。出力は BSHR (+0x10) でアトミックに書く | `io/mmio.hpp` |
 | TIM1 | 0x40012C00 | PA8 (CH1) の PWM で WS2812B を駆動 | `chips/ws2812.cpp` |
 | SPI1 | 0x40013000 | SD と W25Q16 で共有 | `io/spi1.cpp` |
@@ -131,7 +131,7 @@ DAC/ADC: `DacAdcMem` (33,596B)
 | PFIC | 0xE000E000 | IENR1 は 0xE000E100、IENR2 は 0xE000E104、IENR3 は 0xE000E108、IRER2 は 0xE000E184、CFGR は 0xE000E048 (ソフトウェアリセットに使う) | 各 `io/*.cpp`、`app/boot_request.cpp` |
 | SysTick | 0xE000F000 | `board::millis()` の時間計測 | `board.cpp` |
 
-- I2S3 (受信 = ADC 出力、0x40003C00) は `io/i2s_in.cpp`。内蔵 ADC (PA3) は未実装で、レジスタは触っていない。TIM3 は ADC の変換トリガ用に予約 ([CH32V305CCT6.mdc](./CH32V305CCT6.mdc))
+- I2S3 (受信 = ADC 出力、0x40003C00) は `io/i2s_in.cpp`。内蔵 ADC (PA3) は未実装で、レジスタは触っていない。TIM3 は ADC の変換トリガ用に予約 ([CH32V307RCT6.mdc](./CH32V307RCT6.mdc))
 - レジスタは `io::hw::reg(addr)` の `volatile` 参照で直接読み書きする (`io/mmio.hpp`)。ペリフェラルを使う前に RCC のクロック許可ビットを立てる
 
 ### DMA
@@ -147,4 +147,4 @@ DAC/ADC: `DacAdcMem` (33,596B)
 
 ### GPIO とピン
 
-ポートは A / B / C だけ (48 ピン品)。ピンの割り当ては [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の表が正。ファームウェア側の定数は `Firmware/src/io/pins.hpp` にある (PWR_EN = PB4、コーデックの GPO = PB0、SD_CS = PA4、FLASH_CS = PB2、SD_DET = PC4、VUSB_DET = PC0、SD LED = PC2、LED_DATA = PA8、ボタン = PA0 / PA1 / PA2)。
+ファームウェアが使うポートは A / B / C だけ (64 ピン品の PD2 は未接続)。ピンの割り当ては [CH32V307RCT6.mdc](./CH32V307RCT6.mdc) の表が正。ファームウェア側の定数は `Firmware/src/io/pins.hpp` にある (PWR_EN = PC7、コーデックの GPO = PC6、SD_CS = PA4、FLASH_CS = PC4、SD_DET = PC3、VUSB_DET = PC10、SD LED = PC2、LED_DATA = PA8、ボタン = PB0 / PB1 / PB4)。

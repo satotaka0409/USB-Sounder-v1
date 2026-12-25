@@ -4,7 +4,7 @@ alwaysApply: true
 
 # TI TAC5212 の接続ピンとモード設定について
 
-TAC5212 はアナログ基板の U5。回路の正は `Circuit/USB-Sounder-v1_analog.kicad_sch`。MCU 側のピンは [CH32V305CCT6.mdc](./CH32V305CCT6.mdc)。基板間コネクタ (SoC 基板 J8 とアナログ基板 J3) はピン番号どおりに繋ぐ前提で、対応は [USB-Sounder.mdc](./USB-Sounder.mdc) の「基板間コネクタ」。DIN は MCU の PB15 (I2S2 送信)、DOUT は PB5 (I2S3 受信) に繋がる。製品仕様は [USB-Sounder.mdc](./USB-Sounder.mdc)。
+TAC5212 はアナログ基板の U5。回路の正は `Circuit/USB-Sounder-v1_analog.kicad_sch`。MCU 側のピンは [CH32V307RCT6.mdc](./CH32V307RCT6.mdc)。基板間コネクタ (SoC 基板 J7 とアナログ基板 J3) はピン番号どおりに繋ぐ前提で、対応は [USB-Sounder.mdc](./USB-Sounder.mdc) の「基板間コネクタ」。DIN は MCU の PB15 (I2S2 送信)、DOUT は PB5 (I2S3 受信) に繋がる。製品仕様は [USB-Sounder.mdc](./USB-Sounder.mdc)。
 
 性能の公称値は、差動入力の ADC ダイナミックレンジ 119 dB、差動ライン出力の DAC 120 dB (A 特性、標準値)。型番は `TAC5212IRGER` (VQFN-24)。
 
@@ -20,7 +20,7 @@ TAC5212 はアナログ基板の U5。回路の正は `Circuit/USB-Sounder-v1_an
 | GPI1 | アナログ基板 Y1 (SiT8008) の OUT | CCLK 入力。R14 22Ω 経由。後述 |
 | GPIO1 | IOVDD (+D3.3V) | R17 10kΩ でプルアップ。MCU には出さない |
 | GPIO2 | IOVDD (+D3.3V) | R13 10kΩ でプルアップ。MCU には出さない |
-| GPO1 | アナログ基板 J3 の 11 番 (MCU の PB0) | R18 22Ω 経由 |
+| GPO1 | アナログ基板 J3 の 11 番 (MCU の PC6) | R18 22Ω 経由 |
 | ADDR | AGND 直結 | I2C アドレス 0x50 |
 
 - I2C アドレス (7bit): ADDR ピンで決まる。GND 直結=0x50 / 4.7kΩ pull-down=0x51 / 22kΩ pull-up (AVDD)=0x52 / 4.7kΩ pull-up (AVDD)=0x53。MCP4651 (0x28) とは衝突しない。
@@ -71,11 +71,11 @@ MEMS、LVCMOS。データシート: [SiT8008B-datasheet.pdf](./UsedChips/SiT8008
 
 - GPI1: CCLK 入力 (24.576MHz)。`CCLK_SEL` (INTF_CFG0 bit6:5) = 11b (3 = GPI1)。`GPI1_CFG` (P0_R13 bit1) = 1 にして入力機能を有効にする。
 - GPIO1 / GPIO2: R17 / R13（各 10kΩ）で +D3.3V（IOVDD と同じネット）にプルアップし、Hi-Z のとき High に保つ。MCU には出さない。
-- GPO1: R18 22Ω を経由して J3 の 11 番へ出し、SoC 基板 J8 の 11 番から MCU の PB0 に届く。機能は `GPO1_CFG` (P0_R12 bit7:4) で選ぶ。外付けプルアップは無い。GPO1 が Hi-Z の間は PB0 を内蔵プルアップ入力にする。
+- GPO1: R18 22Ω を経由して J3 の 11 番へ出し、SoC 基板 J7 の 11 番から MCU の PC6 に届く。機能は `GPO1_CFG` (P0_R12 bit7:4) で選ぶ。外付けプルアップは無い。GPO1 が Hi-Z の間は PC6 を内蔵プルアップ入力にする。
 
 ### 割り込み (IRQ)
 
-MCU に届く汎用ピンは GPO1 (PB0) だけなので、割り込みを出すときは GPO1 に割り当てる。GPIO1 の初期機能は IRQ だが、回路はプルアップのみで MCU には出ていない。要因とレジスタはデータシート 7.3.10 (`INT_MASK0〜5` / `INT_LTCH0〜2` / `INT_LIVE0〜2`)。
+MCU に届く汎用ピンは GPO1 (PC6) だけなので、割り込みを出すときは GPO1 に割り当てる。GPIO1 の初期機能は IRQ だが、回路はプルアップのみで MCU には出ていない。要因とレジスタはデータシート 7.3.10 (`INT_MASK0〜5` / `INT_LTCH0〜2` / `INT_LIVE0〜2`)。
 
 - 用途は故障通知のみで、オーディオデータ転送とは無関係。
   - ASI クロック異常 (`INT_LTCH0` bit7): FSYNC 周波数不正、BCLK/FSYNC 比の不正、BCLK/FSYNC の長時間停止。

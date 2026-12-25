@@ -1,7 +1,7 @@
 // モード選択 (run_menu) の実装。項目の表示と、USB / SD の状態に応じた選択可否の判定をする。
 #include "../board.hpp"
 #include "../flash_store/flash_store.hpp"
-#include "../io/ch32v305.hpp"
+#include "../io/ch32v307.hpp"
 #include "../io/sd_detect.hpp"
 #include "boot_request.hpp"
 #include "modes.hpp"
@@ -147,7 +147,7 @@ void draw(display::Display &d, const Inputs &in, int selected) {
 // 入口の宣言は modes.hpp。UP/DOWN で選べる項目を巡り、メインのクリックで決定する。
 void run_menu(Env &env) {
     Inputs in;
-    in.usb = io::ch32v305::vbus_present();
+    in.usb = io::ch32v307::vbus_present();
     in.sd = io::sd_detect::present();
     in.game = flash_store::present(flash_store::kGame);
     int selected = next_selectable(in, -1, +1);
@@ -162,7 +162,7 @@ void run_menu(Env &env) {
         Inputs cur = in;
         cur.sd = io::sd_detect::present();
         if (now - last_usb_poll >= kUsbPollMs) {
-            cur.usb = io::ch32v305::vbus_present();
+            cur.usb = io::ch32v307::vbus_present();
             last_usb_poll = board::millis();
         }
         if (cur.usb != in.usb || cur.sd != in.sd) {

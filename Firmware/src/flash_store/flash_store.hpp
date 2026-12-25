@@ -47,7 +47,7 @@ bool header_valid(const Region &region, const std::uint8_t *h);
 
 // region.file を SD から読んで検証し、Flash の領域へ書き込む (消去 → 書き込み → ベリファイ → ヘッダの順)。
 // 検証が済むまでは Flash を消さない。時間がかかるので、呼び出し側で他の処理が止まることに注意。
-// 引数: region = 書き込み先の領域、fs = マウント済みの FAT32 (SD カード)、
+// 引数: region = 書き込み先の領域、fs = マウント済みの FAT32 / exFAT (SD カード)、
 //       buf = 作業バッファ (kChunkBytes 以上、NULL 不可)
 // 戻り値: Result (kOk = 成功、kNoCard / kNoFile / kBadFile / kFlashFail = 失敗の種類)
 Result write_from_sd(const Region &region, file_sys::Fat32 &fs, std::uint8_t *buf);

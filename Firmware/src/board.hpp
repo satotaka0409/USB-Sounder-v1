@@ -4,7 +4,7 @@
 
 #include "io/uart.hpp"
 
-// 基板 (CH32V305CCT6 + 周辺回路) 全体の基本機能。クロック・UART(stdio)・LED・時間待ちをまとめる。
+// 基板 (CH32V307RCT6 + 周辺回路) 全体の基本機能。クロック・UART(stdio)・LED・時間待ちをまとめる。
 namespace board {
 
 // クロック。HSE 8MHz (Y1) を PLL で ×18 にして SYSCLK = HCLK = 144MHz にする (Board::init() の最初で設定)。
@@ -20,7 +20,7 @@ static_assert(kAdcClockHz <= 14'000'000, "ADC クロックは 14MHz 以下");
 // 仮割り当て（基板確定後に変更する）
 constexpr std::uint32_t kUartBaud = 115200;       // USART1: TX=PA9 / RX=PA10
 constexpr unsigned kLedPort = 2;                  // 0=A, 1=B, 2=C
-constexpr unsigned kLedPin = 1;                   // PC1 (CH32V305CCT6 に PC13 は無い。デバッグ用 LED/テストパッド)
+constexpr unsigned kLedPin = 1;                   // PC1 (デバッグ用 LED/テストパッド)
 
 // ミリ秒カウンタ (SysTick を積算する)。Board::init() の後に使い、約 29 秒より短い間隔で呼ぶこと。
 // 引数: なし

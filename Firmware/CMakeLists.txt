@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 # ツールチェーン指定は project() より前に必要（プリセットでも指定）
 if (NOT CMAKE_TOOLCHAIN_FILE)
-    set(CMAKE_TOOLCHAIN_FILE ${CMAKE_CURRENT_LIST_DIR}/cmake/ch32v305.cmake)
+    set(CMAKE_TOOLCHAIN_FILE ${CMAKE_CURRENT_LIST_DIR}/cmake/ch32v307.cmake)
 endif ()
 
 # VERSION ファイルを唯一のバージョン元とする
@@ -40,11 +40,11 @@ function(usb_sounder_add_firmware name)
     target_compile_options(${name} PRIVATE -Wall -Wextra)
     target_link_libraries(${name} PRIVATE usb_sounder_board)
     target_link_options(${name} PRIVATE
-        -T${CMAKE_SOURCE_DIR}/ld/ch32v305.ld
+        -T${CMAKE_SOURCE_DIR}/ld/ch32v307.ld
         -nostartfiles --specs=nano.specs
         -Wl,--gc-sections -Wl,--no-warn-rwx-segments -Wl,-Map=${name}.map)
     set_target_properties(${name} PROPERTIES SUFFIX ".elf"
-        LINK_DEPENDS ${CMAKE_SOURCE_DIR}/ld/ch32v305.ld)
+        LINK_DEPENDS ${CMAKE_SOURCE_DIR}/ld/ch32v307.ld)
     add_custom_command(TARGET ${name} POST_BUILD
         COMMAND ${CMAKE_OBJCOPY} -O binary $<TARGET_FILE:${name}> $<TARGET_FILE_DIR:${name}>/${name}.bin
         COMMAND ${CMAKE_OBJCOPY} -O ihex $<TARGET_FILE:${name}> $<TARGET_FILE_DIR:${name}>/${name}.hex
@@ -60,7 +60,7 @@ add_library(usb_sounder_chips STATIC
     src/io/i2s_in.cpp
     src/io/i2s_out.cpp
     src/io/usb_hs.cpp
-    src/io/ch32v305.cpp
+    src/io/ch32v307.cpp
     src/io/sd_detect.cpp
     src/chips/chips.cpp
     src/chips/tac5212.cpp

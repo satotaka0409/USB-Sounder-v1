@@ -52,7 +52,7 @@ public:
     virtual void on_resume() {}
 };
 
-// USB デバイスコントローラの抽象。SoC 固有の実装 (例: CH32V305 の USBHS) がこれを継承する。
+// USB デバイスコントローラの抽象。SoC 固有の実装 (例: CH32V307 の USBHS) がこれを継承する。
 // EP0 (制御) はコントローラ初期化時に自動で開き、SETUP を on_setup() で通知する
 class UsbPort {
 public:

@@ -1,4 +1,4 @@
-// io::UsbHs の実装 (CH32V305 内蔵 USBHS デバイスコントローラのレジスタ操作と割り込み処理)。
+// io::UsbHs の実装 (CH32V307 内蔵 USBHS デバイスコントローラのレジスタ操作と割り込み処理)。
 #include "usb_hs.hpp"
 
 #include <cstddef>

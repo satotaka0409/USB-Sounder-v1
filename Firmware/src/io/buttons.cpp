@@ -1,4 +1,4 @@
-// io::Buttons の実装 (GPIOA の PA0〜PA2 をポーリングしてデバウンスする)。
+// io::Buttons の実装 (GPIOB の PB0 / PB1 / PB4 をポーリングしてデバウンスする)。
 #include "buttons.hpp"
 
 #include <initializer_list>
@@ -15,7 +15,7 @@ constexpr std::uintptr_t kGpioIndr = 0x08;  // GPIO 入力データレジスタ 
 }
 
 void Buttons::init() {
-    reg(kRccApb2Enr) |= kApb2IopA;
+    reg(kRccApb2Enr) |= kApb2IopB;
     for (const unsigned pin : {pins::kSwMainPin, pins::kSwUpPin, pins::kSwDownPin}) {
         gpio_config(pins::kSwPort, pin, kGpioInPull);
         gpio_write(pins::kSwPort, pin, true);  // ODR=1 でプルアップ

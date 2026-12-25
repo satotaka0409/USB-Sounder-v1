@@ -6,7 +6,7 @@
 
 namespace io {
 
-// CH32V305 内蔵 USBHS (480Mbps、内蔵 PHY: PB6=DM / PB7=DP) のデバイスコントローラ。
+// CH32V307 内蔵 USBHS (480Mbps、内蔵 PHY: PB6=DM / PB7=DP) のデバイスコントローラ。
 // usb::UsbPort を実装する。インスタンスは 1 つだけで、割り込みハンドラから handle_irq() が呼ばれる。
 //   - エンドポイントは EP1〜kMaxEndpoint (IN / OUT 独立)。バッファは内部に静的確保 (各 kEpBufSize)
 //   - IN / OUT ともソフトウェアのダブルバッファ (各 2 面)

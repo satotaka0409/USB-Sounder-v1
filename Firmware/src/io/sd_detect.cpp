@@ -1,4 +1,4 @@
-// io::sd_detect の実装 (EXTI4 で挿抜を検出し、TIM2 のワンショットで LED を消灯する)。
+// io::sd_detect の実装 (EXTI3 で挿抜を検出し、TIM2 のワンショットで LED を消灯する)。
 #include "sd_detect.hpp"
 
 #include "../board.hpp"
@@ -12,10 +12,11 @@ using namespace hw;
 
 constexpr std::uintptr_t kGpioIndr = 0x08;  // GPIO 入力データレジスタ (INDR) のオフセット
 
-// AFIO_EXTICR2: PC4 を EXTI4 に割り当てる (EXTICR2 の bit3:0 が EXTI4、ポート C = 2)
-constexpr std::uintptr_t kAfioExticr2 = 0x40010000 + 0x0C;
+// AFIO_EXTICR1: PC3 を EXTI3 に割り当てる (EXTICR1 の bit15:12 が EXTI3、ポート C = 2)
+constexpr std::uintptr_t kAfioExticr1 = 0x40010000 + 0x08;
+constexpr unsigned kExticrShift = (pins::kSdDetPin % 4) * 4;
 
-// EXTI のレジスタ。kExtiLine は PC4 のライン (bit4)
+// EXTI のレジスタ。kExtiLine は PC3 のライン (bit3)
 constexpr std::uintptr_t kExti = 0x40010400;
 constexpr std::uintptr_t kExtiIntenr = kExti + 0x00;  // 割り込み許可
 constexpr std::uintptr_t kExtiRtenr = kExti + 0x08;   // 立ち上がりエッジ許可
@@ -39,13 +40,13 @@ constexpr std::uint32_t kCtlrCen = 1u << 0;  // TIM2_CTLR1: カウンタ有効
 constexpr std::uint32_t kCtlrOpm = 1u << 3;  // TIM2_CTLR1: ワンパルスモード (更新イベントで停止)
 constexpr std::uint32_t kCtlrUrs = 1u << 2;  // 更新イベントはオーバーフローだけを割り込みにする
 
-// PFIC: IENR1 は IRQ 0〜31、IENR2 は IRQ 32〜63。EXTI4 = 26、TIM2 = 44
+// PFIC: IENR1 は IRQ 0〜31、IENR2 は IRQ 32〜63。EXTI3 = 25、TIM2 = 44
 constexpr std::uintptr_t kPficIenr1 = 0xE000E100;
 constexpr std::uintptr_t kPficIenr2 = 0xE000E104;
-constexpr unsigned kIrqExti4 = 26;
+constexpr unsigned kIrqExti3 = 25;
 constexpr unsigned kIrqTim2 = 44;
 
-volatile bool g_removed = false;  // 取り外しを検出した (EXTI4 ハンドラが立て、take_removed() が下ろす)
+volatile bool g_removed = false;  // 取り外しを検出した (EXTI3 ハンドラが立て、take_removed() が下ろす)
 
 // SD アクセス LED を点灯 / 消灯する。
 // 引数: on = true で点灯 (High)、false で消灯
@@ -86,19 +87,19 @@ void init() {
     reg(kTimIntfr) = 0;
     reg(kTimDmaIntenr) = 1;
 
-    reg(kAfioExticr2) = (reg(kAfioExticr2) & ~0xFu) | 0x2u;
+    reg(kAfioExticr1) = (reg(kAfioExticr1) & ~(0xFu << kExticrShift)) | (0x2u << kExticrShift);
     reg(kExtiRtenr) |= kExtiLine;
     reg(kExtiFtenr) |= kExtiLine;
     reg(kExtiIntfr) = kExtiLine;
     reg(kExtiIntenr) |= kExtiLine;
 
-    reg(kPficIenr1) = 1u << kIrqExti4;
+    reg(kPficIenr1) = 1u << kIrqExti3;
     reg(kPficIenr2) = 1u << (kIrqTim2 - 32);
 }
 
 namespace {
 
-// EXTI4 (PC4 の両エッジ) の処理。割り込みコンテキストで呼ばれる。
+// EXTI3 (PC3 の両エッジ) の処理。割り込みコンテキストで呼ばれる。
 // 挿入なら LED を kInsertLedMs 点灯し、取り外しなら LED を消してフラグを立てる。
 // 引数: なし
 // 戻り値: なし
@@ -126,8 +127,8 @@ void on_led_timeout() {
 }  // namespace io::sd_detect
 
 // startup.S の入口 (HPE + mret) から呼ばれる割り込みハンドラ (割り込みコンテキスト)。interrupt 属性は付けない。
-// EXTI4 は on_edge()、TIM2 は on_led_timeout() に処理を渡す。
+// EXTI3 は on_edge()、TIM2 は on_led_timeout() に処理を渡す。
 // 引数: なし
 // 戻り値: なし
-extern "C" void EXTI4_IRQHandler() { io::sd_detect::on_edge(); }
+extern "C" void EXTI3_IRQHandler() { io::sd_detect::on_edge(); }
 extern "C" void TIM2_IRQHandler() { io::sd_detect::on_led_timeout(); }

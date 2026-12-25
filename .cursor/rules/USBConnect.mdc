@@ -7,9 +7,9 @@ alwaysApply: true
 ## DAC/ADC モード
 
 - PCの周辺機器モードとして動作する
-- USB-Hispeed モードで動作(480Mbps)。CH32V305 内蔵 USB-HS PHY を使用 (PB6=USBHS_DM / PB7=USBHS_DP)
+- USB-Hispeed モードで動作(480Mbps)。CH32V307 内蔵 USB-HS PHY を使用 (PB6=USBHS_DM / PB7=USBHS_DP)
 - USB Audio Class 2.0 (UAC2) の同期方式は Asynchronous。I2S のクロック (TAC5212 または MCU) は USB とは別クロックのため、フィードバックエンドポイントで実サンプルレートを PC に通知する
-- 1 つの USB 構成にスピーカー (再生) とマイク (録音) の両方を持たせる (全二重)。I2S は単方向のため、再生は I2S2 の送信、録音は I2S3 の受信で受ける ([CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の「I2S」)
+- 1 つの USB 構成にスピーカー (再生) とマイク (録音) の両方を持たせる (全二重)。I2S は単方向のため、再生は I2S2 の送信、録音は I2S3 の受信で受ける ([CH32V307RCT6.mdc](./CH32V307RCT6.mdc) の「I2S」)
 - OS 標準ドライバ: Linux / macOS は標準 UAC2 ドライバ。Windows 10 (1703 以降) は標準 UAC2 ドライバ (ただし高解像度/ASIO は専用ドライバ推奨、要確認)
 - サンプリング周波数の切り替えは、PC のクロック設定 (Clock Source) で行い、切り替え時に I2S/TAC5212 のクロックを再設定する (`app/dac_adc_mode.cpp` の `switch_rate()`。ミュート → I2S 停止 → TAC5212 再設定 → I2S 再開)
   - 48 / 96 / 192kHz: TAC5212 がコントローラ。アナログ基板の 24.576MHz (CCLK) から BCLK / FSYNC を作り、MCU の I2S2 / I2S3 はスレーブ
@@ -112,7 +112,7 @@ DAC/ADC モードの USB 構成には、オーディオ (インターフェー�
 
 ### 入力 (オシロスコープ)
 
-- 入力は内蔵 ADC の 1ch のみ (PA3、12bit、0〜3.3V)。アッテネータとバイアスは SoC 基板。回路は [USB-Sounder.mdc](./USB-Sounder.mdc) の「測定入力 (LABO)」、ADC の仕様は [CH32V305CCT6.mdc](./CH32V305CCT6.mdc) の内蔵ADC節
+- 入力は内蔵 ADC の 1ch のみ (PA3、12bit、0〜3.3V)。アッテネータとバイアスは SoC 基板。回路は [USB-Sounder.mdc](./USB-Sounder.mdc) の「測定入力 (LABO)」、ADC の仕様は [CH32V307RCT6.mdc](./CH32V307RCT6.mdc) の内蔵ADC節
 - サンプリング周波数: 最大 1MS/s (ADC 仕様)。PC アプリで 1k〜1MS/s の範囲から選ぶ。TIM トリガ + DMA 取り込み
 - データ形式: 16bit (上位詰め 12bit) のリトルエンディアン。1MS/s で約 2MB/s (16Mbps) で、Bulk IN の HS 帯域に十分収まる
 - 取り込みデータはパケット (例: 512B 単位) にタイムスタンプ/シーケンス番号を付けて Bulk IN で送る。バッファがオーバーランした場合はフラグで通知する
@@ -133,7 +133,7 @@ DAC/ADC モードの USB 構成には、オーディオ (インターフェー�
 
 ### コマンド体系
 
-#### パケット形式 (Bulk OUT / Bulk IN 共通、リトルエンディアン。複数バイトの値は下位バイトが先。CH32V305 のネイティブ順なので変換不要)
+#### パケット形式 (Bulk OUT / Bulk IN 共通、リトルエンディアン。複数バイトの値は下位バイトが先。CH32V307 のネイティブ順なので変換不要)
 
 | オフセット | サイズ | 名前 | 内容 |
 |---|---|---|---|

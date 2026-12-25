@@ -1,6 +1,6 @@
 #pragma once
 
-// SD カードの抜き差し検出 (PC4 = SD_DET、Low アクティブ)。EXTI4 の両エッジ割り込みで受ける。
+// SD カードの抜き差し検出 (PC3 = SD_DET、Low アクティブ)。EXTI3 の両エッジ割り込みで受ける。
 // 割り込みでは SD にも FAT にも触れない。挿入で LED を 200ms 点灯 (TIM2 ワンショット)、
 // 取り外しでフラグを立てるだけ。作業領域の初期化は take_removed() を見た側が行う。
 namespace io::sd_detect {
@@ -13,13 +13,13 @@ constexpr unsigned kAccessLedMs = 40;  // 最後のアクセスからこの時�
 // 戻り値: なし
 void pulse_led(unsigned ms);
 
-// TIM2 (LED 消灯用ワンショット) と EXTI4 (PC4 の両エッジ) を設定して割り込みを許可する。
-// PC4 は io::ch32v305::init() で入力にしておくこと。保留中の割り込みを捨ててから許可する
+// TIM2 (LED 消灯用ワンショット) と EXTI3 (PC3 の両エッジ) を設定して割り込みを許可する。
+// PC3 は io::ch32v307::init() で入力にしておくこと。保留中の割り込みを捨ててから許可する
 // 引数: なし
 // 戻り値: なし
 void init();
 
-// 現在カードが挿入されているか (PC4 の論理レベル)
+// 現在カードが挿入されているか (PC3 の論理レベル)
 // 引数: なし
 // 戻り値: true = 挿入されている、false = 挿入されていない
 bool present();

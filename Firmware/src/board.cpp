@@ -43,7 +43,7 @@ constexpr std::uint32_t kCfgrPllMask = (1u << 16) | (1u << 17) | (0xFu << 18);
 constexpr std::uint32_t kCfgrPpre1Div4 = 0x5u << 8;   // PCLK1 = HCLK / 4
 constexpr std::uint32_t kCfgrPpre2Div2 = 0x4u << 11;  // PCLK2 = HCLK / 2
 constexpr std::uint32_t kCfgrAdcPreDiv6 = 0x2u << 14; // ADC = PCLK2 / 6
-constexpr std::uint32_t kCfgrPllSrcHse = 1u << 16;    // PLLXTPRE = 0 (HSE を分周しない)、PLLMUL = 0000 (CH32V305 は ×18)
+constexpr std::uint32_t kCfgrPllSrcHse = 1u << 16;    // PLLXTPRE = 0 (HSE を分周しない)、PLLMUL = 0000 (CH32V307 は ×18)
 
 // HSE を起動し、PLL (×18) 経由で SYSCLK = 144MHz に切り替える。各待ちは kSpinLimit 回までで、
 // HSE 起動待ちの上限は HSI 8MHz で数十 ms。どこかで時間切れになったらそこで中断する (途中まで設定済みのことがある)。

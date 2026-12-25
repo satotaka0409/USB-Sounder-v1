@@ -13,7 +13,7 @@ alwaysApply: true
 - 回路の部品番号と接続
   - SoC 基板: `Circuit/USB-Sounder-v1_soc.kicad_sch`
   - アナログ基板: `Circuit/USB-Sounder-v1_analog.kicad_sch`
-  - 仕様への反映先: 基板間コネクタと電源とアナログ経路は `.cursor/rules/USB-Sounder.mdc`、MCU ピンは `.cursor/rules/CH32V305CCT6.mdc`
+  - 仕様への反映先: 基板間コネクタと電源とアナログ経路は `.cursor/rules/USB-Sounder.mdc`、MCU ピンは `.cursor/rules/CH32V307RCT6.mdc`
 - 製品の動作、モード、書き込みモード、コネクタ
   - `.cursor/rules/USB-Sounder.mdc`
 - 外に出ているコネクタのピン配列
@@ -22,7 +22,7 @@ alwaysApply: true
 - コネクタのデータシート
   - `.cursor/rules/UsedConnector/` (FH-2xXXRG.pdf、PH-2xXXRG.pdf を含む)
 - MCU のピン番号
-  - `.cursor/rules/CH32V305CCT6.mdc`
+  - `.cursor/rules/CH32V307RCT6.mdc`
 - チップとバス
   - TAC5212 / SiT8008: `.cursor/rules/TAC5212.mdc`
   - W25Q16JV の回路と SPI 命令: `.cursor/rules/W25Q16JV.mdc`
