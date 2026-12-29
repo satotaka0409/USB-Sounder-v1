@@ -1,4 +1,6 @@
 .mcp-backups/
 .history
-ERC.rpt
 *.lck
+DRC.rpt
+ERC.rpt
+report.txt
