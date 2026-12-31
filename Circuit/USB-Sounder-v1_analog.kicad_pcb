@@ -20598,7 +20598,7 @@
 		(locked yes)
 		(layer "F.Cu")
 		(uuid "ddf1d0c1-268c-4792-9e98-2ee15b5286e4")
-		(at 108.04 114.05 180)
+		(at 108.04 109.05 180)
 		(descr "Useconn PH-2x8RG 2.54mm dual-row right-angle pin header, 2x8. Body 20.32x5.00mm, pin 0.64mm square, recommended hole 1.02mm. Pin 1 is the row nearer the mating pins (x=2.54); pin 2 is the rear row (x=0). Odd pins 1-15 on the pin-1 row. Mating pins extend 6.0mm toward +X.")
 		(tags "pin header male right-angle 2.54mm 2x8 PH-2x8RG")
 		(property "Reference" "J3"
