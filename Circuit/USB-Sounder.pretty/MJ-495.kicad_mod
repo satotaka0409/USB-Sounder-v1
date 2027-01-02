@@ -134,4 +134,15 @@
 		(layers "*.Cu" "*.Mask")
 		(uuid "c031b72e-e6fc-421b-8688-32d074ba3723")
 	)
+	(model "${KIPRJMOD}/USB-Sounder.3dshapes/MJ-495.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

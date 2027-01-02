@@ -4,7 +4,7 @@ alwaysApply: true
 
 # SDカード (Micro SD、SPI モード)
 
-検出スイッチ付きの Micro SD。スロットは SoC 基板 J3、Hirose DM3AT-SF-PEJM5。CH32V307RCT6 (64 ピン品) には SDIO もあるが、回路は SPI1 でアクセスする。ドライバは `Firmware/src/chips/sd_card.cpp`。ファイルシステムは `Firmware/src/file_sys/` (`SdBlockDevice` → `Fat32`)。曲再生とファイルシステムの制限は [USB-Sounder.mdc](./USB-Sounder.mdc) の「SDカードスロット」。SPI バスの共有は [W25Q16JV.mdc](./W25Q16JV.mdc)。ピンは [CH32V307RCT6.mdc](./CH32V307RCT6.mdc)。
+検出スイッチ付きの Micro SD。スロットは SoC 基板 J3、Hirose DM3AT-SF-PEJM5 (LCSC C114218)。CH32V307RCT6 (64 ピン品) には SDIO もあるが、回路は SPI1 でアクセスする。ドライバは `Firmware/src/chips/sd_card.cpp`。ファイルシステムは `Firmware/src/file_sys/` (`SdBlockDevice` → `Fat32`)。曲再生とファイルシステムの制限は [USB-Sounder.mdc](./USB-Sounder.mdc) の「SDカードスロット」。SPI バスの共有は [W25Q16JV.mdc](./W25Q16JV.mdc)。ピンは [CH32V307RCT6.mdc](./CH32V307RCT6.mdc)。
 
 ## CH32V307 との接続
 
@@ -54,7 +54,7 @@ CH32V307RCT6 が SPI マスタ、カードがスレーブ。SPI1 のデフォル
 
 ## アクセス LED
 
-オレンジのチップ LED D1 (APTD1608SECK) を PC2 (SD_LED、6 番) で点灯する。MCU の電流を抑えるため、Q1 (MMBT3904) を挟んで +12V で駆動する。
+オレンジのチップ LED D1 (APTD1608SECK) を PC2 (SD_LED、6 番) で点灯する。MCU の電流を抑えるため、Q1 (MMBT3904LT1G、LCSC C81464) を挟んで +12V で駆動する。
 
 - +12V → R1 2.2kΩ → LED アノード、LED カソード → Q1 のコレクタ、Q1 のエミッタ → DGND。LED の Vf を約 2.1V として電流は (12 − 2.1 − Vce(sat)) / 2.2kΩ ≒ 4.5mA。
 - PC2 → R3 4.7kΩ → Q1 のベース。ベースと DGND の間に R2 100kΩ を入れ、リセット中や起動中の誤点灯を防ぐ。

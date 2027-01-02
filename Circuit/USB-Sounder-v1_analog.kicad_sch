@@ -7925,12 +7925,6 @@
 		(uuid "65955f7a-ff86-4971-a666-d7f03c715a7b")
 	)
 	(junction
-		(at 454.66 261.62)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "67f02b8e-c6bf-46f7-8d35-03556bd4a733")
-	)
-	(junction
 		(at 104.14 196.85)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8465,6 +8459,12 @@
 		(uuid "d35231f5-c09e-4459-89b7-6f7e7f8948b1")
 	)
 	(junction
+		(at 454.66 261.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d69ff058-2a9b-43d5-9921-4acef990cfac")
+	)
+	(junction
 		(at 415.29 153.67)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8976,7 +8976,7 @@
 	)
 	(wire
 		(pts
-			(xy 424.18 171.45) (xy 416.56 171.45)
+			(xy 422.91 171.45) (xy 416.56 171.45)
 		)
 		(stroke
 			(width 0)
@@ -9753,6 +9753,16 @@
 			(type default)
 		)
 		(uuid "215a7cbc-79c1-4d57-bbaa-3cfd01f9561c")
+	)
+	(wire
+		(pts
+			(xy 454.66 266.7) (xy 450.85 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "215df11d-23b1-4ff2-844b-a92e995cc00c")
 	)
 	(wire
 		(pts
@@ -10576,6 +10586,16 @@
 	)
 	(wire
 		(pts
+			(xy 429.26 171.45) (xy 427.99 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f5767d6-8cbc-4d74-9aa1-3ca951458a2a")
+	)
+	(wire
+		(pts
 			(xy 74.93 298.45) (xy 69.85 298.45)
 		)
 		(stroke
@@ -10756,7 +10776,7 @@
 	)
 	(wire
 		(pts
-			(xy 429.26 166.37) (xy 425.45 166.37)
+			(xy 425.45 166.37) (xy 429.26 166.37)
 		)
 		(stroke
 			(width 0)
@@ -11556,7 +11576,7 @@
 	)
 	(wire
 		(pts
-			(xy 449.58 266.7) (xy 443.23 266.7)
+			(xy 445.77 266.7) (xy 443.23 266.7)
 		)
 		(stroke
 			(width 0)
@@ -12823,6 +12843,16 @@
 			(type default)
 		)
 		(uuid "90b74f6c-6497-462a-a85f-6cf9501aa06f")
+	)
+	(wire
+		(pts
+			(xy 454.66 261.62) (xy 452.12 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90ef3bb2-0175-43df-9aa8-475c4d8af25d")
 	)
 	(wire
 		(pts
@@ -15133,16 +15163,6 @@
 			(type default)
 		)
 		(uuid "e28249a4-c1c0-421c-9e07-8e52a244ebde")
-	)
-	(wire
-		(pts
-			(xy 454.66 261.62) (xy 452.12 261.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2a6dfff-5fa5-4be2-85ec-4f4701de2f02")
 	)
 	(wire
 		(pts
@@ -27823,7 +27843,40 @@
 				)
 			)
 		)
-		(property "Description" "double coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "Same Sky RCJ-2123 dual RCA jack, right-angle. X1 red, X2 white."
+			(at 90.17 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Same Sky"
+			(at 90.17 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RCJ-2123"
+			(at 90.17 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4991847"
 			(at 90.17 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -28045,7 +28098,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 426.72 171.45 90)
+		(at 425.45 171.45 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28055,7 +28108,7 @@
 		(dnp no)
 		(uuid "108e70a2-0547-4840-9f77-a89914271bea")
 		(property "Reference" "C59"
-			(at 425.196 167.772 90)
+			(at 423.926 167.772 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28066,7 +28119,7 @@
 			)
 		)
 		(property "Value" "22p"
-			(at 425.196 169.672 90)
+			(at 423.926 169.672 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28077,7 +28130,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 426.72 171.45 0)
+			(at 425.45 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28088,7 +28141,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 426.72 171.45 0)
+			(at 425.45 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28099,7 +28152,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 436.88 171.45 0)
+			(at 435.61 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28110,7 +28163,7 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
-			(at 426.72 171.45 0)
+			(at 425.45 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28120,8 +28173,8 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN271"
-			(at 426.72 171.45 0)
+		(property "MPN" "CC0603JRNPO9BN220"
+			(at 425.45 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28131,8 +28184,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C107046"
-			(at 426.72 171.45 0)
+		(property "LCSC" "C105620"
+			(at 425.45 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29512,6 +29565,39 @@
 			)
 		)
 		(property "Description" "Dual Low-Noise Operational Amplifiers, DIP-8/SOIC-8"
+			(at 450.85 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 450.85 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NE5532P"
+			(at 450.85 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5326"
 			(at 450.85 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -36061,6 +36147,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C38558"
+			(at 508 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5b30c143-59e2-491e-ba43-12cabbcdd283")
 		)
@@ -38177,7 +38274,40 @@
 				)
 			)
 		)
-		(property "Description" "double coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+		(property "Description" "Same Sky RCJ-2123 dual RCA jack, right-angle. X1 red, X2 white."
+			(at 339.09 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Same Sky"
+			(at 339.09 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RCJ-2123"
+			(at 339.09 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4991847"
 			(at 339.09 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -39399,6 +39529,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 424.18 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NE5532P"
+			(at 424.18 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5326"
+			(at 424.18 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "2eb3b626-8d9f-4ae8-a920-b98303a2f640")
 		)
@@ -39689,6 +39852,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 137.16 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NE5532P"
+			(at 137.16 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5326"
+			(at 137.16 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "ceab4a87-e039-496c-b657-713b8377fe8d")
 		)
@@ -39801,6 +39997,17 @@
 		)
 		(property "MPN" "PESD12VL1BA,115"
 			(at 320.04 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C38558"
+			(at 309.88 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40626,6 +40833,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Diodes Incorporated"
+			(at 199.39 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AZ1117CH2-3.3TRG1"
+			(at 199.39 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C108492"
+			(at 199.39 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "09379022-9e0c-4693-b67c-052903f663f2")
 		)
@@ -40800,6 +41040,17 @@
 		)
 		(property "MPN" "PESD12VL1BA,115"
 			(at 104.14 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C38558"
+			(at 93.98 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42188,7 +42439,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 452.12 266.7 90)
+		(at 448.31 266.7 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -42198,7 +42449,7 @@
 		(dnp no)
 		(uuid "8c09e932-90eb-4a32-94b2-7755c8f0310c")
 		(property "Reference" "C63"
-			(at 450.596 263.022 90)
+			(at 453.136 265.43 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42209,7 +42460,7 @@
 			)
 		)
 		(property "Value" "22p"
-			(at 450.596 264.922 90)
+			(at 453.136 268.224 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42220,7 +42471,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 452.12 266.7 0)
+			(at 448.31 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42231,7 +42482,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 452.12 266.7 0)
+			(at 448.31 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42242,7 +42493,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 462.28 266.7 0)
+			(at 458.47 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42253,7 +42504,7 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
-			(at 452.12 266.7 0)
+			(at 448.31 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42263,8 +42514,8 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603JRNPO9BN271"
-			(at 452.12 266.7 0)
+		(property "MPN" "CC0603JRNPO9BN220"
+			(at 448.31 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42274,8 +42525,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C107046"
-			(at 452.12 266.7 0)
+		(property "LCSC" "C105620"
+			(at 448.31 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42910,6 +43161,39 @@
 			)
 		)
 		(property "Description" "Dual Low-Noise Operational Amplifiers, DIP-8/SOIC-8"
+			(at 137.16 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 137.16 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NE5532P"
+			(at 137.16 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5326"
 			(at 137.16 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -45800,6 +46084,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C38558"
+			(at 316.23 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "83881936-71fc-48f7-97de-ed74295e008c")
 		)
@@ -46061,6 +46356,39 @@
 			)
 		)
 		(property "Description" "Dual Low-Noise Operational Amplifiers, DIP-8/SOIC-8"
+			(at 450.85 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 450.85 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NE5532P"
+			(at 450.85 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5326"
 			(at 450.85 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -50717,6 +51045,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 137.16 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NE5532P"
+			(at 137.16 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5326"
+			(at 137.16 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "ceab4a87-e039-496c-b657-713b8377fe8f")
 		)
@@ -52947,6 +53308,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C38558"
+			(at 90.17 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4a36918f-b90c-497d-97c8-9f2569c441ac")
 		)
@@ -53153,6 +53525,17 @@
 		)
 		(property "MPN" "PESD12VL1BA,115"
 			(at 511.81 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C38558"
+			(at 501.65 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

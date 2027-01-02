@@ -1,0 +1,55 @@
+USB-Sounder 3D models
+=====================
+
+Downloaded models (CC BY 4.0)
+----------------------------
+The following STEP files come from 電子部品 3Dライブラリ / sin1's studio
+(https://sin1.studio/electronic-parts-3d), licensed CC BY 4.0.
+They are unofficial models and were not measured on the actual kit parts.
+
+- usbc5077.step : USB Type-C receptacle 5077CR-16-SMC2-BK-TR
+- usbc5077_pins.step : generated shell tabs and locating pegs that pass through the board; the downloaded model stops these pins inside the PCB
+- sk12d11vg3.step : slide switch SK-12D11VG3
+- mj179ph.step : DC jack MJ-179PH
+- mj179ph_pins.step : generated sleeve and switch blades for MJ-179PH; the downloaded model leaves those slots looking empty from the bottom
+- tvdp01.step : downloaded for reference; the 6 mm tact uses the KiCad library model instead
+
+Manufacturer model
+------------------
+- QFN_3225_4pins.step : SiTime QFN 3225 4-pin package STEP, used for the analog board SiT8008 oscillator.
+  Source: https://www.sitime.com/support/resource-library/3d-step-models/qfn-3225-4-pins
+  SiTime provides the file for design preview. SiTime retains the rights to the model.
+
+KiCad library models used in place of envelopes
+----------------------------------------------
+The board-to-board connectors and the 3x4 mm tact switches use KiCad 10 package STEP files.
+These are generic library models, not the Useconn or kit drawings.
+
+- SoC J5 PH-2x10RG : Connector_PinHeader_2.54mm / PinHeader_2x10_P2.54mm_Horizontal
+- Analog J3 PH-2x8RG : Connector_PinHeader_2.54mm / PinHeader_2x08_P2.54mm_Horizontal
+- Analog J2 FH-2x10RG : Connector_PinSocket_2.54mm / PinSocket_2x10_P2.54mm_Horizontal, offset X +2.54 mm
+- SoC J7 FH-2x8RG : Connector_PinSocket_2.54mm / PinSocket_2x08_P2.54mm_Horizontal, offset X +2.54 mm
+- SoC J8 FH-1x4SG/RH : Connector_PinSocket_2.54mm / PinSocket_1x04_P2.54mm_Vertical
+- SoC SW6 / SW7 : Button_Switch_SMD / SW_SPST_TS-1088-xR020
+  Pad positions match. The library body is 3.9 x 3.0 mm; the kit drawing is 3.9 x 3.3 mm.
+
+The FH right-angle socket library body is about 5.1 mm above the board. The FH-2xXXRG drawing gives insulator height 8.5 mm and dip 3.2 mm. The library model is used because the pins are visible.
+
+Generated models still in use
+-----------------------------
+RCJ-2123.step is a colored model made from the connector drawing. Same Sky's official STEP requires CAD terms that were not accepted.
+MJ-495.step is a colored model of the AVVICON MJ-495-A headphone jack, made from the MJ-495-A drawing and the product photo.
+No public MJ-495 STEP was found, and a different jack model was not substituted.
+Housing 12 x 11 x 5 mm, bushing OD 6 mm, bore 3.6 mm, bushing length 3.3 mm, bushing centre 3.5 mm above the board.
+The plug faces footprint -X. Solder pins and locating pegs sit on the MJ-495 footprint holes.
+
+Unused envelopes
+----------------
+PH-2x10RG.step, PH-2x8RG.step, FH-2x8RG.step, FH-2x10RG.step,
+FH-1x4SG_RH.step and TACT_3x4x2_2P.step remain in this folder but are no longer assigned.
+
+Other stand-ins
+---------------
+SoC Y1 keeps the KiCad Crystal_SMD_3225-4Pin_3.2x2.5mm model.
+SoC L1 keeps the KiCad L_Wuerth_HCI-1040 model. No freely redistributable BCIHP1040 STEP was used.
+SoC SW1 keeps the KiCad piano DIP STEP. No exact 73D-06E STEP was found.

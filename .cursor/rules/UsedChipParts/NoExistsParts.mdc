@@ -6,6 +6,8 @@ alwaysApply: false
 
 以前 `UsedChipParts` に格納できなかった部品と、MPN が決まっていなかった部品の記録。2026-12-23 にすべて解決した。データシートは JLCPCB のミラーから取得して、このフォルダに置いてある。
 
+2027-01-02 に、回路図で空いていた MPN / LCSC を書いた。一覧の正本は [USB-Sounder.mdc](../USB-Sounder.mdc) の「回路図で確定した品番」。下の表は、そのうちこのフォルダの記録と関係するもの。
+
 新しく取得できない部品が出たら、この表に行を追加する。
 
 ## 採用した部品
@@ -23,8 +25,19 @@ alwaysApply: false
 | D1, D2, D5, D10, D11, D12, D13 | analog | 1N4148W | 1N4148W / Semtech Electronics | C81598 (Basic) | `Diode_SMD:D_SOD-123` (DO-35 THT から変更) | Semtech_1N4148W_C81598.pdf |
 | D2 | soc | PESD3V3L1BA | PESD3V3L1BA,115 / Nexperia | C51450 | SOD-323 | Nexperia_PESD3V3L1BA_C51450.pdf |
 | D3, D4, D8, D9, D14, D15 | analog | PESD12VL1BA | PESD12VL1BA,115 / Nexperia | C38558 | SOD-323 | Nexperia_PESD12VL1BA_C38558.pdf |
+| D4 (soc), D6, D7 (analog) | soc / analog | BAT54S | BAT54SLT1G / onsemi | C19726 | SOT-23 | onsemi_BAT54SLT1G_C19726.pdf |
+| Q1, Q2 | soc | MMBT3904 | MMBT3904LT1G / onsemi | C81464 | SOT-23 | onsemi_MMBT3904_PZT3904.pdf |
+| D5 | soc | SS34 | SS34 / MDD | C8678 | SMA (DO-214AC) | 回路図の Datasheet は LCSC C8678。このフォルダの Vishay_SS34.pdf は SMC で、採用品ではない |
+| C21, C22 | soc | 12p | CL10C120JB8NNNC / Samsung Electro-Mechanics | C38523 | 0603 | Samsung_CL_series_MLCC.pdf |
+| U2 | soc | LMC6482 | LMC6482IM/NOPB / TI | C1346073 | SOIC-8 | 回路図の Datasheet は TI lmc6482.pdf |
+| U4 | soc | MC34063AD | MC34063AD / TI | C2873086 | SOIC-8 | `../UsedChips/MC34063AD.pdf` は onsemi の MC34063A。回路図の Datasheet は TI |
+| U5 | soc | AP63203WU | AP63203WU-7 / Diodes Incorporated | C780769 | TSOT-23-6 | `../UsedChips/AP63203.pdf` |
+| U7 | soc | USBLC6-2SC6 | USBLC6-2SC6 / STMicroelectronics | C7519 | SOT-23-6 | 回路図の Datasheet は ST usblc6-2.pdf |
+| U3, U10 | analog | NE5532 | NE5532P / TI | C5326 | DIP-8 | `../UsedChips/NE5532.pdf` |
+| U4 | analog | AZ1117CH2-3.3 | AZ1117CH2-3.3TRG1 / Diodes Incorporated | C108492 | SOT-223 TabPin2 | `../UsedChips/AZ1117C.pdf` |
+| D7 | soc | WS2812B | WS2812B / Worldsemi | なし | PLCC4 5.0x5.0mm | `../UsedChips/WS2812B-datasheet.pdf`。LCSC の派生は未確定 |
 
-PESD の 2 品種は、データシートを取得しただけで、回路図に LCSC 番号は書いていない。
+PESD の 2 品種は、回路図に LCSC 番号 C51450 / C38558 を書いてある。
 
 ## 選定の理由
 
@@ -35,6 +48,7 @@ PESD の 2 品種は、データシートを取得しただけで、回路図に
 - D3: 元の B230 そのもの。30V 2A、Vf 0.5V@2A。MSKSEMI の互換品は Vf が 0.7V あるので見送った。
 - D6: 4.3V ±5%、300mW。消費は約 40mW ((12 − 4.3) ÷ 820Ω × 4.3V)。
 - 1N4148 → 1N4148W: DO-35 の THT をやめて、SOD-123 のチップ品にした。100V 150mA。JLCPCB の Basic 部品。
+- D5: 回路図のフットプリントは SMA。40V 3A の SS34 で、SMA の MDD SS34 (LCSC C8678) を書いた。Vishay SS34-E3/57T は SMC。
 
 ## 基板の変更点
 

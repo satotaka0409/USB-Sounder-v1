@@ -363,7 +363,18 @@
 		(uuid "e6fa3427-1bd4-4771-845f-bf8f39594a3e")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Connector_BarrelJack.3dshapes/BarrelJack_Horizontal.step"
+	(model "${KIPRJMOD}/USB-Sounder.3dshapes/mj179ph.step"
+		(offset
+			(xyz -13.7 0 0)
+		)
+		(scale
+			(xyz 1 -1 1)
+		)
+		(rotate
+			(xyz 0 0 270)
+		)
+	)
+	(model "${KIPRJMOD}/USB-Sounder.3dshapes/mj179ph_pins.step"
 		(offset
 			(xyz 0 0 0)
 		)

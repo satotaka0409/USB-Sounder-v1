@@ -120,4 +120,15 @@
 		(uuid "c5d6e7f8-a9b0-1234-8901-345678901234")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/USB-Sounder.3dshapes/sk12d11vg3.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

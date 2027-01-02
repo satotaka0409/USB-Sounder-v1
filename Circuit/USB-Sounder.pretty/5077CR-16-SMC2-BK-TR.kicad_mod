@@ -245,4 +245,26 @@
 		(remove_unused_layers no)
 		(uuid "c85c7bdb-9867-4222-9144-c610d339319f")
 	)
+	(model "${KIPRJMOD}/USB-Sounder.3dshapes/usbc5077.step"
+		(offset
+			(xyz 0 -3.65 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/USB-Sounder.3dshapes/usbc5077_pins.step"
+		(offset
+			(xyz 0 -3.65 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
